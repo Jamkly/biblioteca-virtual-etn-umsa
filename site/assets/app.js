@@ -1,13 +1,19 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const query = $('query'), subjectFilter = $('subjectFilter'), typeFilter = $('typeFilter'), sort = $('sort');
-const root = $('documents'), grid = $('subjectGrid');
+const root = $('documents'), grid = $('subjectGrid'), semesterGrid = $('semesterGrid'), availableOnly=$('availableOnly');
 const catalog = window.ETN_CATALOG;
-const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const compare = (a,b) => a.localeCompare(b,'es',{numeric:true,sensitivity:'base'});
 const formatBytes = bytes => bytes >= 1024*1024
   ? (bytes/(1024*1024)).toLocaleString('es',{maximumFractionDigits:1})+' MB'
-  : (bytes/1024).toLocaleString('es',{maximumFractionDigits:0})+' KB';
+  : Math.max(1,Math.round(bytes/1024)).toLocaleString('es')+' KB';
+const hoverCapable = matchMedia('(hover: hover) and (pointer: fine)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let semester = '', subjects=[], counts=new Map(), subjectByCode=new Map();
+let previewTimer=null, closeTimer=null, currentPreview=null, pinned=false, prevTrigger=null;
+const preview=$('quickPreview'), frame=$('previewFrame');
+
 function node(tag, className, text) {
   const el=document.createElement(tag);
   if(className) el.className=className;
@@ -17,69 +23,187 @@ function node(tag, className, text) {
 function option(select, value, name) {
   const el=node('option','',name); el.value=value; select.append(el);
 }
-function reset() {
-  query.value='';subjectFilter.value='';typeFilter.value='';sort.value='name';render();
-}
 function action(label,url,cls,filename) {
   const a=node('a',cls,label);a.href=url;
   if(filename) a.download=filename;
   else {a.target='_blank';a.rel='noopener noreferrer';}
   return a;
 }
+function scrollToCatalog(){
+  if(matchMedia('(max-width: 760px)').matches) $('catalogo').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
+}
+function clearTimers(){clearTimeout(previewTimer);clearTimeout(closeTimer);previewTimer=null;closeTimer=null;}
+function closePreview(restoreFocus=false){
+  clearTimers();
+  if(currentPreview){currentPreview.row.classList.remove('preview-active');currentPreview.button.setAttribute('aria-expanded','false');}
+  const previous=prevTrigger;
+  preview.hidden=true;frame.removeAttribute('src');currentPreview=null;pinned=false;prevTrigger=null;
+  if(restoreFocus&&previous?.isConnected)previous.focus();
+}
+function positionPreview(anchor) {
+  if(preview.hidden||!anchor?.isConnected)return;
+  const box=anchor.getBoundingClientRect(), width=preview.offsetWidth, height=preview.offsetHeight;
+  const margin=12;
+  let left=box.right-width, top=box.bottom+8;
+  // Colocar al lado solo cuando cabe; en caso contrario, encima o debajo de la fila.
+  if(box.left-width-12>=margin){left=box.left-width-12;top=box.top;}
+  else if(box.right+width+12<=innerWidth-margin){left=box.right+12;top=box.top;}
+  else if(box.bottom+height+8>innerHeight-margin)top=box.top-height-8;
+  preview.style.left=Math.max(margin,Math.min(left,innerWidth-width-margin))+'px';
+  preview.style.top=Math.max(margin,Math.min(top,innerHeight-height-margin))+'px';
+}
+function showPreview(doc,row,button,explicit=false){
+  clearTimers();
+  if(currentPreview?.doc.id===doc.id&&!preview.hidden){
+    if(explicit){pinned=true;prevTrigger=button;$('previewClose').focus();}
+    positionPreview(row);return;
+  }
+  if(pinned&&!explicit)return;
+  closePreview();
+  currentPreview={doc,row,button};pinned=explicit;prevTrigger=button;
+  $('previewTitle').textContent=doc.title;
+  $('previewOpen').href=doc.url;
+  $('previewDownload').href=doc.url;$('previewDownload').download=doc.filename;
+  frame.src=doc.url+'#page=1&view=FitH&toolbar=0&navpanes=0&scrollbar=0';
+  preview.hidden=false;row.classList.add('preview-active');button.setAttribute('aria-expanded','true');
+  positionPreview(row);
+  if(explicit)$('previewClose').focus();
+}
+function schedulePreview(doc,row,button){
+  if(!hoverCapable.matches||pinned)return;
+  clearTimers();previewTimer=setTimeout(()=>showPreview(doc,row,button),300);
+}
+function scheduleClose(){
+  clearTimeout(previewTimer);
+  if(!pinned){clearTimeout(closeTimer);closeTimer=setTimeout(()=>closePreview(),230);}
+}
+preview.addEventListener('mouseenter',()=>clearTimeout(closeTimer));
+preview.addEventListener('mouseleave',scheduleClose);
+$('previewClose').addEventListener('click',()=>closePreview(pinned));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!preview.hidden){e.preventDefault();closePreview(pinned);}});
+document.addEventListener('pointerdown',e=>{if(!preview.hidden&&!preview.contains(e.target)&&!currentPreview?.row.contains(e.target))closePreview();});
+window.addEventListener('resize',()=>positionPreview(currentPreview?.row));
+window.addEventListener('scroll',()=>{if(currentPreview){if(pinned)positionPreview(currentPreview.row);else closePreview();}},{passive:true});
+
 function row(doc) {
   const el=node('article','document');
   const main=node('div','doc-main');
   const icon=node('span','doc-icon'+(doc.format==='PDF'?'':' other'),doc.format);icon.setAttribute('aria-hidden','true');
   const desc=node('div','doc-text');
   desc.append(node('strong','',doc.title),node('small','',doc.subject+' · '+doc.type));
-  main.append(icon,desc);
-  const meta=node('div','doc-meta');
-  meta.append(node('span','format',doc.format),node('span','',formatBytes(doc.bytes)));
+  const details=node('div','doc-details');details.append(node('span','',doc.format),node('span','',formatBytes(doc.bytes)));
+  if(doc.pages)details.append(node('span','',doc.pages+' '+(doc.pages===1?'página':'páginas')));
+  desc.append(details);main.append(icon,desc);
   const actions=node('div','actions');
-  if(['PDF','TXT','PNG','JPG','JPEG','MP4','CSV'].includes(doc.format)){
-    const open=action('Ver ↗',doc.url,'');open.setAttribute('aria-label','Ver '+doc.title);actions.append(open);
+  if(doc.format==='PDF'){
+    const quick=node('button','secondary','◉ Vista rápida');quick.type='button';quick.setAttribute('aria-expanded','false');quick.setAttribute('aria-controls','quickPreview');quick.setAttribute('aria-label','Vista rápida de '+doc.title);
+    quick.addEventListener('click',()=>{if(pinned&&currentPreview?.doc.id===doc.id)closePreview(true);else showPreview(doc,el,quick,true);});
+    el.addEventListener('mouseenter',()=>schedulePreview(doc,el,quick));
+    el.addEventListener('mouseleave',scheduleClose);
+    actions.append(quick);
+  }else if(['TXT','PNG','JPG','JPEG','MP4','CSV'].includes(doc.format)){
+    const open=action('Ver ↗',doc.url,'secondary');open.setAttribute('aria-label','Ver '+doc.title);actions.append(open);
   }
   const download=action('Descargar ↓',doc.url,'download',doc.filename);
-  download.setAttribute('aria-label','Descargar '+doc.title); actions.append(download);
-  el.append(main,meta,actions);return el;
+  download.setAttribute('aria-label','Descargar '+doc.title);actions.append(download);
+  el.append(main,actions);return el;
 }
-function render() {
+function matches(value,terms){
+  const text=normalize(value), compact=text.replace(/ /g,'');
+  return terms.every(term=>text.includes(term)||compact.includes(term));
+}
+function docMatches(doc,terms){return matches([doc.title,doc.subject,doc.subjectName,doc.type,doc.format].join(' '),terms);}
+function subjectMatches(s,terms){
+  return matches(s.code+' '+s.name,terms)||catalog.documents.some(d=>d.subject===s.code&&docMatches(d,terms));
+}
+function semesterMatches(s){return !semester||String(s.semester)===semester;}
+function renderSubjectOptions(){
+  const selected=subjectFilter.value;
+  subjectFilter.replaceChildren();option(subjectFilter,'','Todas las materias');
+  for(const s of subjects.filter(semesterMatches))option(subjectFilter,s.code,s.code+' · '+s.name);
+  if([...subjectFilter.options].some(o=>o.value===selected))subjectFilter.value=selected;
+}
+function renderSubjects(terms){
+  const filtered=subjects.filter(s=>semesterMatches(s)&&(!availableOnly.checked||counts.get(s.code)>0)&&subjectMatches(s,terms));
+  const sections=new Map();
+  if(!semester&&!terms.length&&!availableOnly.checked){
+    const active=filtered.filter(s=>counts.get(s.code)>0);
+    if(active.length)sections.set('Con material',active);
+    for(const s of filtered.filter(s=>!counts.get(s.code))){
+      const label=s.semester?'Semestre '+s.semester:'Otras materias';
+      if(!sections.has(label))sections.set(label,[]);
+      sections.get(label).push(s);
+    }
+  }else{
+    for(const s of filtered){
+      const label=s.semester?'Semestre '+s.semester:'Otras materias';
+      if(!sections.has(label))sections.set(label,[]);
+      sections.get(label).push(s);
+    }
+  }
+  grid.replaceChildren();
+  for(const [label,items] of sections){
+    grid.append(node('div','subject-heading',label));
+    for(const s of items){
+      const count=counts.get(s.code)||0;
+      const card=node('button','subject-card');card.type='button';card.dataset.code=s.code;
+      card.setAttribute('aria-pressed',String(subjectFilter.value===s.code));
+      card.title=s.name+' · '+count+' '+(count===1?'documento':'documentos');
+      const text=node('span','subject-text');text.append(node('strong','',s.code),node('small','',s.name));
+      card.append(text,node('span','subject-count'+(count?' has-docs':''),String(count)));
+      card.addEventListener('click',()=>{
+        query.value='';typeFilter.value='';subjectFilter.value=s.code;render();scrollToCatalog();
+      });
+      grid.append(card);
+    }
+  }
+  if(!filtered.length)grid.append(node('p','subject-empty','No hay materias que coincidan con los filtros.'));
+  $('subjectMatches').textContent=filtered.length+' / '+subjects.length;
+  for(const button of semesterGrid.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.semester===semester));
+}
+function render(){
+  closePreview();
   const terms=normalize(query.value).split(' ').filter(Boolean);
-  const results=catalog.documents.filter(d=>{
-    const haystack=normalize([d.title,d.subject,d.subjectName,d.type,d.format].join(' '));
-    return terms.every(t=>haystack.includes(t)) && (!subjectFilter.value || subjectFilter.value===d.subject) && (!typeFilter.value||typeFilter.value===d.type);
-  });
-  results.sort((a,b)=>sort.value==='size' ? b.bytes-a.bytes || compare(a.title,b.title) : (sort.value==='reverse'?-1:1)*compare(a.title,b.title));
+  const results=catalog.documents.filter(d=>docMatches(d,terms)&&(!semester||String(d.semester)===semester)&&(!subjectFilter.value||subjectFilter.value===d.subject)&&(!typeFilter.value||typeFilter.value===d.type));
+  results.sort((a,b)=>sort.value==='size'?b.bytes-a.bytes||compare(a.title,b.title):(sort.value==='reverse'?-1:1)*compare(a.title,b.title));
   root.replaceChildren(...results.map(row));
-  $('resultCount').textContent=results.length+' de '+catalog.documents.length+' documentos';
+  $('resultCount').textContent=results.length+' / '+catalog.documents.length;
+  const selected=subjectByCode.get(subjectFilter.value);
+  $('catalogContext').textContent=selected?(selected.code+' · '+(selected.semester?'SEMESTRE '+selected.semester:'OTRAS MATERIAS')):(semester?'SEMESTRE '+semester:'TODOS LOS SEMESTRES');
+  $('catalog-title').textContent=selected?selected.name:'Documentos';
+  $('catalogSubtitle').textContent=selected?'Recursos de esta materia.':'Consulta y descarga los recursos disponibles.';
   $('empty').hidden=results.length!==0;
-  for(const card of grid.querySelectorAll('.subject-card')) card.setAttribute('aria-pressed',String(card.dataset.code===subjectFilter.value));
+  const noMaterials=selected && !counts.get(selected.code);
+  $('emptyTitle').textContent=noMaterials?'Todavía no hay material para esta materia':'No hay documentos para esta selección';
+  $('emptyText').textContent=noMaterials?'La materia forma parte del pensum. Los recursos aparecerán cuando sean publicados.':'Prueba otra búsqueda o cambia los filtros.';
+  renderSubjects(terms);
 }
-function showCatalog(){ $('catalogo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
-if(!catalog || !Array.isArray(catalog.documents) || !Array.isArray(catalog.subjects)){
+function reset(){query.value='';semester='';availableOnly.checked=false;typeFilter.value='';sort.value='name';subjectFilter.value='';renderSubjectOptions();render();}
+function chooseSemester(value){semester=value;query.value='';subjectFilter.value='';typeFilter.value='';renderSubjectOptions();render();}
+
+if(!catalog||!Array.isArray(catalog.documents)||!Array.isArray(catalog.subjects)){
   $('loadError').hidden=false;
   $('searchForm').addEventListener('submit',e=>e.preventDefault());
-  for(const control of [query,subjectFilter,typeFilter,sort,$('reset'),$('allSubjects'),...$('searchForm').querySelectorAll('button')]) control.disabled=true;
+  for(const control of [query,subjectFilter,typeFilter,sort,$('reset'),$('allSubjects'),availableOnly,...$('searchForm').querySelectorAll('button')])control.disabled=true;
 }else{
-  const subjects=[...catalog.subjects].sort((a,b)=>compare(a.code,b.code));
-  $('subjectCount').textContent=subjects.length;
-  $('documentCount').textContent=catalog.documents.length;
-  for(const s of subjects){
-    option(subjectFilter,s.code,s.code+' · '+s.name);
-    const count=catalog.documents.filter(d=>d.subject===s.code).length;
-    const card=node('button','subject-card');card.type='button';card.dataset.code=s.code;card.setAttribute('aria-pressed','false');
-    const icon=node('span','subject-icon',s.code.replace(/^[A-Z]+-/,'').slice(0,5));icon.setAttribute('aria-hidden','true');
-    const info=node('span','subject-text');info.append(node('strong','',s.code),node('small','',s.name+' · '+count+' '+(count===1?'documento':'documentos')));
-    const arrow=node('span','subject-arrow','→');arrow.setAttribute('aria-hidden','true');card.append(icon,info,arrow);
-    card.addEventListener('click',()=>{query.value='';typeFilter.value='';subjectFilter.value=s.code;render();showCatalog();});grid.append(card);
+  subjects=[...catalog.subjects].sort((a,b)=>(a.semester??99)-(b.semester??99)||compare(a.code,b.code));
+  subjectByCode=new Map(subjects.map(s=>[s.code,s]));
+  for(const doc of catalog.documents)counts.set(doc.subject,(counts.get(doc.subject)||0)+1);
+  const semesters=[...new Set(subjects.map(s=>s.semester).filter(Number.isInteger))].sort((a,b)=>a-b);
+  $('subjectCount').textContent=subjects.length;$('documentCount').textContent=catalog.documents.length;$('semesterCount').textContent=semesters.length;
+  $('planName').textContent=catalog.plan||'Plan de estudios';
+  for(const [value,label] of [['','Todos'],...semesters.map(n=>[String(n),String(n)])]){
+    const button=node('button',value?'':'sem-all',label);button.type='button';button.dataset.semester=value;
+    button.setAttribute('aria-label',value?'Semestre '+value:'Todos los semestres');
+    button.addEventListener('click',()=>chooseSemester(value));semesterGrid.append(button);
   }
-  if(!subjects.length) grid.append(node('p','','Todavía no hay materias con material publicado.'));
-  for(const type of [...new Set(catalog.documents.map(d=>d.type))].sort(compare)) option(typeFilter,type,type);
-  query.addEventListener('input',render);
-  $('searchForm').addEventListener('submit',e=>{e.preventDefault();render();showCatalog();});
-  for(const control of [subjectFilter,typeFilter,sort]) control.addEventListener('change',render);
+  renderSubjectOptions();
+  for(const type of [...new Set(catalog.documents.map(d=>d.type))].sort(compare))option(typeFilter,type,type);
+  query.addEventListener('input',()=>{semester='';subjectFilter.value='';typeFilter.value='';renderSubjectOptions();render();});
+  $('searchForm').addEventListener('submit',e=>{e.preventDefault();render();$('catalogo').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth'});});
+  for(const control of [subjectFilter,typeFilter,sort,availableOnly])control.addEventListener('change',render);
   $('reset').addEventListener('click',reset);
   $('emptyReset').addEventListener('click',reset);
-  $('allSubjects').addEventListener('click',()=>{reset();showCatalog();});
+  $('allSubjects').addEventListener('click',reset);
   render();
 }
