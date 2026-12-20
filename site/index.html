@@ -7,6 +7,7 @@
   <meta name="description" content="Biblioteca virtual estudiantil de Ingeniería Electrónica de la UMSA. Material académico gratuito, organizado por materia y semestre.">
   <title>Biblioteca ETN · UMSA</title>
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/motion.css">
   <script src="./assets/catalog.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </head>
@@ -19,14 +20,17 @@
         <span><strong>Biblioteca<span class="brand-accent">ETN</span></strong><small>INGENIERÍA ELECTRÓNICA · UMSA</small></span>
       </a>
       <nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#materias">Materias</a><a href="#catalogo">Documentos</a></nav>
-      <a class="nav-action" href="#colabora">Colaborar <span aria-hidden="true">↗</span></a>
+      <div class="nav-tools">
+        <button id="motionToggle" class="motion-toggle" type="button" aria-label="Pausar animaciones" aria-pressed="false" title="Pausar animaciones"><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></button>
+        <a class="nav-action" href="#colabora">Colaborar <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
   <main id="inicio" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
         <p class="eyebrow"><span class="live-dot"></span> BIBLIOTECA ESTUDIANTIL DE INGENIERÍA ELECTRÓNICA</p>
-        <h1 id="hero-title">El conocimiento<br><em>es de todos.</em></h1>
+        <h1 id="hero-title"><span class="headline-line"><span>El conocimiento</span></span><span class="headline-line"><em>es de todos.</em></span></h1>
         <p>Explora las materias de la carrera y encuentra guías, apuntes y recursos para avanzar en cada semestre.</p>
         <form id="searchForm" class="search" role="search">
           <span class="magnifier" aria-hidden="true"></span>
@@ -36,12 +40,24 @@
         </form>
       </div>
       <div class="hero-side" aria-hidden="true">
+        <div class="board-stage">
         <div class="board">
-          <div class="circuit c1"></div><div class="circuit c2"></div><div class="circuit c3"></div><div class="circuit c4"></div>
-          <div class="circuit c5"></div><div class="circuit c6"></div><div class="circuit c7"></div>
-          <div class="terminal p1"></div><div class="terminal p2"></div><div class="terminal p3"></div><div class="terminal p4"></div><div class="terminal p5"></div>
+          <svg class="signal-board" viewBox="0 0 480 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="signal-traces">
+              <path d="M12 45H98L139 86H198M28 110H106L132 136H198M8 211H76L139 174H198M468 45H388L347 86H282M456 110H388L351 136H282M470 220H401L345 174H282"/>
+              <path d="M240 8V48M240 212V252"/>
+            </g>
+            <g class="signal-pulses">
+              <path d="M12 45H98L139 86H198M28 110H106L132 136H198M8 211H76L139 174H198M468 45H388L347 86H282M456 110H388L351 136H282M470 220H401L345 174H282"/>
+              <path d="M240 8V48M240 212V252"/>
+            </g>
+            <g class="signal-nodes"><circle cx="12" cy="45" r="4"/><circle cx="28" cy="110" r="4"/><circle cx="8" cy="211" r="4"/><circle cx="468" cy="45" r="4"/><circle cx="456" cy="110" r="4"/><circle cx="470" cy="220" r="4"/><circle cx="240" cy="8" r="4"/><circle cx="240" cy="252" r="4"/></g>
+          </svg>
           <div class="chip"><div class="pins top"></div><div class="pins bottom"></div><div class="pins left"></div><div class="pins right"></div><span>ETN</span><small>UMSA</small></div>
-          <div class="wave"></div>
+        </div>
+        </div>
+        <div class="scope-display">
+          <svg viewBox="0 0 500 50" preserveAspectRatio="none" fill="none"><path class="scope-baseline" d="M0 25H500"/><path class="scope-trace" d="M0 25 Q12.5 -12 25 25 T50 25 T75 25 T100 25 T125 25 T150 25 T175 25 T200 25 T225 25 T250 25 T275 25 T300 25 T325 25 T350 25 T375 25 T400 25 T425 25 T450 25 T475 25 T500 25"/></svg>
         </div>
       </div>
       <div class="hero-stats">
@@ -53,7 +69,7 @@
     <aside class="free-banner" aria-label="Material gratuito">
       <span class="free-mark" aria-hidden="true">$<i></i></span>
       <div><strong>ESTE MATERIAL ES GRATUITO. NO SE COBRA.</strong><p>Si alguien te lo vendió, solicita la devolución de tu dinero. Compartir conocimiento no tiene precio.</p></div>
-      <span class="free-label">ACCESO LIBRE</span>
+
     </aside>
     <div class="workspace" id="explorar">
       <aside id="materias" class="subjects panel" aria-labelledby="subjects-title">
@@ -71,8 +87,14 @@
           <label>Ordenar<select id="sort"><option value="name">Nombre (A–Z)</option><option value="reverse">Nombre (Z–A)</option><option value="size">Mayor tamaño</option></select></label>
           <button id="reset" class="reset" type="button">Limpiar</button>
         </div>
-        <div class="doc-hint"><span class="eye" aria-hidden="true">◉</span> Pasa el cursor por un PDF para ver una vista rápida.</div>
-        <div id="documents" class="documents"></div>
+        <div class="catalog-toolbar">
+          <p class="doc-hint"><span class="eye" aria-hidden="true">◉</span> <span class="hint-hover">Pasa el cursor por un PDF para ver una vista rápida.</span><span class="hint-touch">Toca «Vista rápida» para visualizar un PDF.</span></p>
+          <div class="view-switch" role="group" aria-label="Vista de documentos">
+            <button type="button" id="gridView" aria-label="Vista de tarjetas" aria-pressed="true" title="Vista de tarjetas"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="12" y="3" width="5" height="5"/><rect x="3" y="12" width="5" height="5"/><rect x="12" y="12" width="5" height="5"/></svg></button>
+            <button type="button" id="listView" aria-label="Vista de lista" aria-pressed="false" title="Vista de lista"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17"/></svg></button>
+          </div>
+        </div>
+        <div id="documents" class="documents" data-view="grid"></div>
         <div id="empty" class="empty" hidden><div class="empty-icon" aria-hidden="true">⌕</div><strong id="emptyTitle">No hay documentos para esta selección</strong><p id="emptyText">Prueba otra búsqueda o cambia los filtros.</p><button class="secondary" id="emptyReset" type="button">Ver todos los documentos</button></div>
         <p id="loadError" class="error" hidden>No pudimos cargar el catálogo. Recarga la página o comprueba la compilación.</p>
         <noscript><p class="error">Activa JavaScript para utilizar el buscador y el catálogo.</p></noscript>

@@ -63,3 +63,30 @@ archivo completo.
 ## Próximas etapas
 
 R2 para archivos grandes, D1 para metadatos y un panel de carga autenticado.
+
+## Interfaz animada (rama de prueba redesign-v2)
+
+La animación de la portada y las tarjetas está en `site/assets/motion.css`.
+`site/index.html` contiene la estructura; `site/assets/app.js` mantiene los
+filtros y controla las transiciones del catálogo. No se agregan dependencias
+de animación ni se modifican los documentos, el pensum o `build.mjs`.
+
+- Portada: entrada progresiva de los títulos, pulsos en el circuito, oscilograma,
+  profundidad suave con el puntero y contadores de las cifras reales.
+- Documentos: vista de tarjetas y vista compacta de lista, ambas con las mismas
+  acciones. Las ilustraciones de tarjetas representan el formato, no son
+  capturas reales de los PDF. La vista rápida abre el PDF marcado de siempre.
+- Las tarjetas existentes conservan sus nodos cuando cambia su orden; las
+  transiciones de posición usan Web Animations API y las nuevas aparecen
+  de forma escalonada.
+- El botón junto a «Colaborar» permite pausar el movimiento. Se respeta
+  `prefers-reduced-motion` del dispositivo y se recuerdan las preferencias
+  de movimiento y vista en el navegador.
+- La rama de prueba puede revisarse sin integrar los cambios en `main`.
+  Si se habilitan deployments de vista previa por rama en Cloudflare Pages,
+  se podrá consultar sin modificar el sitio de producción.
+
+Comprobaciones recomendadas: ejecutar `npm run build`, abrir el resultado
+en un servidor local, probar búsqueda, filtros, orden, vista de lista y
+tarjetas, descarga y vista rápida, y repetir en pantalla pequeña y con
+movimiento reducido.
