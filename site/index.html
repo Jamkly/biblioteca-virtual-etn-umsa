@@ -3,90 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#081315">
+  <meta name="theme-color" content="#10263e">
   <meta name="description" content="Biblioteca virtual estudiantil de Ingeniería Electrónica de la UMSA. Material académico gratuito, organizado por materia y semestre.">
   <title>Biblioteca ETN · UMSA</title>
-  <link rel="stylesheet" href="./assets/styles.css">
-  <link rel="stylesheet" href="./assets/motion.css">
+  <link rel="stylesheet" href="./assets/campus.css">
   <script src="./assets/catalog.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogo">Saltar al catálogo</a>
-  <header class="header">
+  <header class="header" id="header">
     <div class="shell nav">
       <a href="#inicio" class="brand" aria-label="Biblioteca ETN, inicio">
         <span class="mark"><b>ETN</b><i></i></span>
         <span><strong>Biblioteca<span class="brand-accent">ETN</span></strong><small>INGENIERÍA ELECTRÓNICA · UMSA</small></span>
       </a>
-      <nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#materias">Materias</a><a href="#catalogo">Documentos</a></nav>
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <button id="semesterMenuToggle" type="button" aria-expanded="false" aria-controls="semesterMenu">Semestres <span class="nav-chevron" aria-hidden="true">⌄</span></button>
+        <a href="#catalogo">Documentos</a>
+        <a href="#recursos">Pensum</a>
+      </nav>
       <div class="nav-tools">
         <button id="motionToggle" class="motion-toggle" type="button" aria-label="Pausar animaciones" aria-pressed="false" title="Pausar animaciones"><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></button>
         <a class="nav-action" href="#colabora">Colaborar <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </header>
-  <main id="inicio" class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> BIBLIOTECA ESTUDIANTIL DE INGENIERÍA ELECTRÓNICA</p>
-        <h1 id="hero-title"><span class="headline-line"><span>El conocimiento</span></span><span class="headline-line"><em>es de todos.</em></span></h1>
-        <p>Explora las materias de la carrera y encuentra guías, apuntes y recursos para avanzar en cada semestre.</p>
-        <form id="searchForm" class="search" role="search">
-          <span class="magnifier" aria-hidden="true"></span>
-          <label class="sr-only" for="query">Buscar materias y documentos</label>
-          <input id="query" type="search" placeholder="Buscar por materia, sigla o documento…" autocomplete="off">
-          <button type="submit">Buscar <span aria-hidden="true">→</span></button>
-        </form>
+    <div class="semester-menu" id="semesterMenu" hidden>
+      <div class="shell menu-inner">
+        <div class="menu-sidebar">
+          <h2>Explora por semestre</h2>
+          <div id="menuSemesterGrid" class="menu-semesters" aria-label="Seleccionar semestre"></div>
+        </div>
+        <div class="menu-content">
+          <div class="menu-title"><h3 id="menuTitle">Materias</h3><button id="menuExplore" class="text-button" type="button">Ver semestre completo →</button></div>
+          <div id="menuSubjects" class="menu-subjects"></div>
+        </div>
       </div>
-      <div class="hero-side" aria-hidden="true">
-        <div class="board-stage">
-        <div class="board">
-          <svg class="signal-board" viewBox="0 0 480 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g class="signal-traces">
-              <path d="M12 45H98L139 86H198M28 110H106L132 136H198M8 211H76L139 174H198M468 45H388L347 86H282M456 110H388L351 136H282M470 220H401L345 174H282"/>
-              <path d="M240 8V48M240 212V252"/>
-            </g>
-            <g class="signal-pulses">
-              <path d="M12 45H98L139 86H198M28 110H106L132 136H198M8 211H76L139 174H198M468 45H388L347 86H282M456 110H388L351 136H282M470 220H401L345 174H282"/>
-              <path d="M240 8V48M240 212V252"/>
-            </g>
-            <g class="signal-nodes"><circle cx="12" cy="45" r="4"/><circle cx="28" cy="110" r="4"/><circle cx="8" cy="211" r="4"/><circle cx="468" cy="45" r="4"/><circle cx="456" cy="110" r="4"/><circle cx="470" cy="220" r="4"/><circle cx="240" cy="8" r="4"/><circle cx="240" cy="252" r="4"/></g>
-          </svg>
-          <div class="chip"><div class="pins top"></div><div class="pins bottom"></div><div class="pins left"></div><div class="pins right"></div><span>ETN</span><small>UMSA</small></div>
+    </div>
+    <div class="header-progress" aria-hidden="true"></div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="live-dot"></span> INGENIERÍA ELECTRÓNICA · UMSA</p>
+          <h1 id="hero-title"><span class="headline-line"><span>Material para</span></span><span class="headline-line"><em>avanzar.</em></span></h1>
+          <p>Tu biblioteca estudiantil. Explora el pensum, encuentra guías y apunta más alto, semestre a semestre.</p>
+          <form id="searchForm" class="search" role="search">
+            <span class="magnifier" aria-hidden="true"></span>
+            <label class="sr-only" for="query">Buscar materias y documentos</label>
+            <input id="query" type="search" placeholder="Materia, sigla o documento…" autocomplete="off">
+            <button type="submit">Buscar <span aria-hidden="true">→</span></button>
+          </form>
+          <a class="hero-link" href="#materias">Explorar los semestres <span aria-hidden="true">↓</span></a>
         </div>
-        </div>
-        <div class="scope-display">
-          <svg viewBox="0 0 500 50" preserveAspectRatio="none" fill="none"><path class="scope-baseline" d="M0 25H500"/><path class="scope-trace" d="M0 25 Q12.5 -12 25 25 T50 25 T75 25 T100 25 T125 25 T150 25 T175 25 T200 25 T225 25 T250 25 T275 25 T300 25 T325 25 T350 25 T375 25 T400 25 T425 25 T450 25 T475 25 T500 25"/></svg>
+        <div class="hero-side" aria-hidden="true">
+          <div class="board-stage">
+            <div class="instrument">
+              <div class="instrument-top"><span>ETN / UMSA</span><i></i></div>
+              <div class="scope-display">
+                <svg viewBox="0 0 320 112" preserveAspectRatio="none" fill="none">
+                  <path class="scope-baseline" d="M0 56H320"/>
+                  <path class="scope-trace" d="M0 56 Q10 3 20 56 T40 56 T60 56 T80 56 T100 56 T120 56 T140 56 T160 56 T180 56 T200 56 T220 56 T240 56 T260 56 T280 56 T300 56 T320 56"/>
+                </svg>
+                <div class="scope-scan"></div>
+              </div>
+              <div class="instrument-bottom"><span class="instrument-chip">ETN</span><span>EL CONOCIMIENTO<br>ES DE TODOS</span></div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="hero-stats">
-        <div><strong id="subjectCount">—</strong><span>Materias del pensum</span></div>
-        <div><strong id="documentCount">—</strong><span>Documentos disponibles</span></div>
-        <div><strong id="semesterCount">—</strong><span>Semestres</span></div>
+        <div class="shell stats-inner">
+          <div><strong id="subjectCount">—</strong><span>Materias del pensum</span></div>
+          <div><strong id="semesterCount">—</strong><span>Semestres</span></div>
+          <div><strong id="documentCount">—</strong><span>Documentos disponibles</span></div>
+        </div>
       </div>
     </section>
+    <div class="shell content-shell">
     <aside class="free-banner" aria-label="Material gratuito">
       <span class="free-mark" aria-hidden="true">$<i></i></span>
       <div><strong>ESTE MATERIAL ES GRATUITO. NO SE COBRA.</strong><p>Si alguien te lo vendió, solicita la devolución de tu dinero. Compartir conocimiento no tiene precio.</p></div>
 
     </aside>
+    <section id="recursos" class="resources" aria-label="Recursos académicos">
+      <a class="resource-link" href="#materias">
+        <span class="resource-icon" aria-hidden="true">▤</span>
+        <span><strong>Plan de estudios</strong><small>Consulta las materias de cada semestre</small></span>
+        <span class="resource-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="resource-link" href="https://sites.google.com/view/ramironinayujra/inicio" target="_blank" rel="noopener noreferrer">
+        <span class="resource-icon" aria-hidden="true">↗</span>
+        <span><strong>Biblioteca anterior</strong><small>Consulta el sitio y sus materiales históricos</small></span>
+        <span class="resource-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="resource-link" href="#colabora">
+        <span class="resource-icon" aria-hidden="true">+</span>
+        <span><strong>Comparte material</strong><small>Contribuye con recursos propios o autorizados</small></span>
+        <span class="resource-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
     <div class="workspace" id="explorar">
-      <aside id="materias" class="subjects panel" aria-labelledby="subjects-title">
-        <div class="panel-heading"><div><h2 id="subjects-title">Materias</h2><p id="planName">Plan de estudios</p></div><span class="count" id="subjectMatches"></span></div>
-        <div class="semester-header"><span>SEMESTRE</span><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>
+      <section id="materias" class="subjects panel" aria-labelledby="subjects-title">
+        <div class="section-heading">
+          <div><p class="overline" id="planName">PLAN DE ESTUDIOS</p><h2 id="subjects-title">Encuentra tu semestre</h2></div><a class="text-button source-pensum" href="https://drive.google.com/file/d/1Q7GnDZbWHq6_wco77kLqSyFtZwNLaJjh/preview" target="_blank" rel="noopener noreferrer">Pensum de referencia ↗</a>
+        </div>
         <div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
-        <label class="available-toggle"><input type="checkbox" id="availableOnly"> Solo materias con material</label>
+        <div class="subject-toolbar"><div><h3 id="subjectListTitle">Materias con material</h3><span class="count" id="subjectMatches"></span></div><label class="available-toggle"><input type="checkbox" id="availableOnly" checked> Solo materias con material</label><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>
         <div class="subject-list" id="subjectGrid"></div>
-      </aside>
+      </section>
       <section id="catalogo" class="catalog panel" aria-labelledby="catalog-title">
-        <div class="panel-heading"><div><p class="overline" id="catalogContext">TODOS LOS SEMESTRES</p><h2 id="catalog-title">Documentos</h2><p id="catalogSubtitle">Consulta y descarga los recursos disponibles.</p></div><span class="count" id="resultCount" role="status" aria-live="polite"></span></div>
+        <div class="catalog-banner">
+          <div class="catalog-banner-content"><p class="overline" id="catalogContext">TODOS LOS SEMESTRES</p><h2 id="catalog-title" tabindex="-1">Biblioteca de documentos</h2><p id="catalogSubtitle">Consulta y descarga los recursos disponibles.</p></div>
+          <div class="catalog-banner-side"><span class="count" id="resultCount" role="status" aria-live="polite"></span><button type="button" id="shareSubject" class="secondary" hidden>Copiar enlace ↗</button></div>
+        </div>
         <div class="filters">
           <label>Materia<select id="subjectFilter"><option value="">Todas las materias</option></select></label>
           <label>Tipo de recurso<select id="typeFilter"><option value="">Todos los tipos</option></select></label>
           <label>Ordenar<select id="sort"><option value="name">Nombre (A–Z)</option><option value="reverse">Nombre (Z–A)</option><option value="size">Mayor tamaño</option></select></label>
           <button id="reset" class="reset" type="button">Limpiar</button>
         </div>
+        <div id="typePills" class="type-pills" role="group" aria-label="Filtrar por tipo de material"></div>
         <div class="catalog-toolbar">
           <p class="doc-hint"><span class="eye" aria-hidden="true">◉</span> <span class="hint-hover">Pasa el cursor por un PDF para ver una vista rápida.</span><span class="hint-touch">Toca «Vista rápida» para visualizar un PDF.</span></p>
           <div class="view-switch" role="group" aria-label="Vista de documentos">
@@ -104,8 +145,9 @@
       <div><h2>Construyamos la biblioteca entre todos.</h2><p>Comparte material propio o autorizado con los responsables del repositorio.</p></div>
       <a href="https://github.com/Jamkly/biblioteca-virtual-etn-umsa/issues/new" target="_blank" rel="noopener noreferrer" class="secondary">Proponer material <span aria-hidden="true">↗</span></a>
     </section>
+    </div>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><div><strong>BibliotecaETN · UMSA</strong><p>Iniciativa estudiantil independiente · Mención Control</p></div><a href="https://github.com/Jamkly/biblioteca-virtual-etn-umsa" target="_blank" rel="noopener noreferrer">Repositorio en GitHub ↗</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><div><strong>BibliotecaETN · UMSA</strong><p>Iniciativa estudiantil independiente · Ingeniería Electrónica</p></div><a href="https://github.com/Jamkly/biblioteca-virtual-etn-umsa" target="_blank" rel="noopener noreferrer">Repositorio en GitHub ↗</a></div></footer>
 
   <div id="quickPreview" class="quick-preview" role="dialog" aria-labelledby="previewTitle" hidden>
     <div class="preview-header"><div><span class="overline">VISTA RÁPIDA · PDF</span><strong id="previewTitle"></strong></div><button id="previewClose" type="button" aria-label="Cerrar vista rápida">×</button></div>

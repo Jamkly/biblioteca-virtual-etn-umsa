@@ -90,3 +90,22 @@ Comprobaciones recomendadas: ejecutar `npm run build`, abrir el resultado
 en un servidor local, probar búsqueda, filtros, orden, vista de lista y
 tarjetas, descarga y vista rápida, y repetir en pantalla pequeña y con
 movimiento reducido.
+
+## Alternativa Campus ETN (rama campus-v3)
+
+Variante independiente de `redesign-v2`. No cambia la rama main ni la
+configuración de Cloudflare. Conserva el catálogo, sus filtros, la vista rápida
+y la marca de agua. La portada de `site/index.html` utiliza
+`site/assets/campus.css`, y la foto original generada como ilustración de un
+laboratorio está en `site/assets/campus-lab.webp` (no es una foto de la UMSA).
+
+- Menú de semestres y fichas de materia con URL compartible, por ejemplo
+  `?materia=ETN-902#catalogo`. Los datos provienen del mismo catálogo.
+- Portada panorámica, oscilograma animado, entrada escalonada, seguimiento suave
+  del puntero, barra de avance de lectura y transiciones en las tarjetas.
+- El control de pausa conserva su preferencia en el navegador y se respeta
+  `prefers-reduced-motion`. Las funciones de búsqueda y descarga siguen
+  disponibles sin animaciones.
+- Se enlaza al sitio histórico y al pensum de referencia, sin importar su
+  material, datos de contacto ni horarios antiguos. Verifica el pensum con la
+  carrera antes de usarlo como información oficial.
