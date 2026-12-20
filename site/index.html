@@ -6,7 +6,20 @@
   <meta name="theme-color" content="#10263e">
   <meta name="description" content="Biblioteca virtual estudiantil de Ingeniería Electrónica de la UMSA. Material académico gratuito, organizado por materia y semestre.">
   <title>Biblioteca ETN · UMSA</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      try {
+        const theme=localStorage.getItem('etn-theme');
+        if(['light','dark','violet','pcb','amber'].includes(theme))root.dataset.theme=theme;
+        if(localStorage.getItem('etn-motion')==='paused')root.classList.add('motion-off');
+        if(localStorage.getItem('etn-effects')==='subtle')root.dataset.effects='subtle';
+      } catch {}
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)root.classList.add('motion-off');
+    })();
+  </script>
   <link rel="stylesheet" href="./assets/campus.css">
+  <link rel="stylesheet" href="./assets/lab.css">
   <script src="./assets/catalog.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </head>
@@ -25,6 +38,9 @@
         <a href="#recursos">Pensum</a>
       </nav>
       <div class="nav-tools">
+        <button id="appearanceToggle" class="appearance-toggle" type="button" aria-label="Apariencia y visualización" aria-haspopup="dialog" title="Apariencia y visualización">
+          <span class="settings-icon" aria-hidden="true">☷</span><span class="appearance-label">Apariencia</span><span class="theme-indicator" aria-hidden="true"></span>
+        </button>
         <button id="motionToggle" class="motion-toggle" type="button" aria-label="Pausar animaciones" aria-pressed="false" title="Pausar animaciones"><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></button>
         <a class="nav-action" href="#colabora">Colaborar <span aria-hidden="true">↗</span></a>
       </div>
@@ -47,6 +63,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-image" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
+      <div class="pcb-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="shell hero-inner">
         <div class="hero-content">
           <p class="eyebrow"><span class="live-dot"></span> INGENIERÍA ELECTRÓNICA · UMSA</p>
@@ -63,7 +80,7 @@
         <div class="hero-side" aria-hidden="true">
           <div class="board-stage">
             <div class="instrument">
-              <div class="instrument-top"><span>ETN / UMSA</span><i></i></div>
+              <div class="instrument-top"><span id="scopeTitle">OSCILOSCOPIO · SENOIDAL</span><i></i></div>
               <div class="scope-display">
                 <svg viewBox="0 0 320 112" preserveAspectRatio="none" fill="none">
                   <path class="scope-baseline" d="M0 56H320"/>
@@ -71,7 +88,7 @@
                 </svg>
                 <div class="scope-scan"></div>
               </div>
-              <div class="instrument-bottom"><span class="instrument-chip">ETN</span><span>EL CONOCIMIENTO<br>ES DE TODOS</span></div>
+              <div class="instrument-bottom"><span class="instrument-chip">ETN</span><span id="scopeLabel">SEÑAL SIMULADA<br>INSTRUMENTACIÓN</span></div>
             </div>
           </div>
         </div>
@@ -132,6 +149,7 @@
           <p class="doc-hint"><span class="eye" aria-hidden="true">◉</span> <span class="hint-hover">Pasa el cursor por un PDF para ver una vista rápida.</span><span class="hint-touch">Toca «Vista rápida» para visualizar un PDF.</span></p>
           <div class="view-switch" role="group" aria-label="Vista de documentos">
             <button type="button" id="gridView" aria-label="Vista de tarjetas" aria-pressed="true" title="Vista de tarjetas"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="12" y="3" width="5" height="5"/><rect x="3" y="12" width="5" height="5"/><rect x="12" y="12" width="5" height="5"/></svg></button>
+            <button type="button" id="compactView" aria-label="Vista compacta" aria-pressed="false" title="Vista compacta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4H17M3 8H17M3 12H17M3 16H17"/></svg></button>
             <button type="button" id="listView" aria-label="Vista de lista" aria-pressed="false" title="Vista de lista"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17"/></svg></button>
           </div>
         </div>
@@ -155,5 +173,54 @@
     <div class="preview-note">Material gratuito · Si no se visualiza aquí, ábrelo completo.</div>
     <div class="preview-footer"><a id="previewOpen" target="_blank" rel="noopener noreferrer" class="secondary">Abrir PDF ↗</a><a id="previewDownload" class="download">Descargar ↓</a></div>
   </div>
+  <dialog id="appearanceDialog" class="appearance-dialog" aria-labelledby="appearanceTitle">
+    <div class="settings-head">
+      <div><p class="overline">PANEL DE CONTROL</p><h2 id="appearanceTitle">Apariencia</h2></div>
+      <button type="button" id="appearanceClose" class="settings-close" aria-label="Cerrar apariencia">×</button>
+    </div>
+    <div class="settings-content">
+      <fieldset class="setting-group">
+        <legend>Tema de la interfaz</legend>
+        <div class="theme-grid">
+          <button type="button" data-theme-choice="light" class="theme-choice" aria-pressed="true"><span class="theme-swatch sw-light" aria-hidden="true"><i></i><i></i><i></i></span><strong>Claro</strong><small>Campus</small></button>
+          <button type="button" data-theme-choice="dark" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-dark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Oscuro</strong><small>Laboratorio</small></button>
+          <button type="button" data-theme-choice="violet" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-violet" aria-hidden="true"><i></i><i></i><i></i></span><strong>Neón</strong><small>Violeta</small></button>
+          <button type="button" data-theme-choice="pcb" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-pcb" aria-hidden="true"><i></i><i></i><i></i></span><strong>PCB</strong><small>Verde circuito</small></button>
+          <button type="button" data-theme-choice="amber" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-amber" aria-hidden="true"><i></i><i></i><i></i></span><strong>Ámbar</strong><small>Instrumentación</small></button>
+        </div>
+      </fieldset>
+      <fieldset class="setting-group">
+        <legend>Visualización de documentos</legend>
+        <div class="setting-segments" role="group" aria-label="Visualización de documentos">
+          <button type="button" data-view-choice="grid" aria-pressed="true">Tarjetas</button>
+          <button type="button" data-view-choice="list" aria-pressed="false">Lista</button>
+          <button type="button" data-view-choice="compact" aria-pressed="false">Compacta</button>
+        </div>
+      </fieldset>
+      <fieldset class="setting-group">
+        <legend>Animaciones</legend>
+        <div class="setting-segments" role="group" aria-label="Intensidad de animaciones">
+          <button type="button" data-effect-choice="full" aria-pressed="true">Inmersivas</button>
+          <button type="button" data-effect-choice="subtle" aria-pressed="false">Suaves</button>
+          <button type="button" data-effect-choice="off" aria-pressed="false">Sin movimiento</button>
+        </div>
+        <p id="settingsMotionNote" class="setting-note">Activa o reduce los efectos de navegación y encendido.</p>
+      </fieldset>
+      <fieldset class="setting-group">
+        <legend>Señal del osciloscopio</legend>
+        <div class="setting-segments" role="group" aria-label="Señal del osciloscopio">
+          <button type="button" data-wave-choice="sine" aria-pressed="true">Senoidal</button>
+          <button type="button" data-wave-choice="square" aria-pressed="false">Cuadrada</button>
+          <button type="button" data-wave-choice="triangle" aria-pressed="false">Triangular</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="settings-foot"><span>Se guarda en este navegador.</span><button id="resetAppearance" type="button" class="text-button">Restablecer</button></div>
+  </dialog>
+  <div id="bootScreen" class="boot-screen" aria-hidden="true" hidden>
+    <div class="boot-grid"></div>
+    <div class="boot-core"><div class="boot-board"><i></i><i></i><i></i><i></i><b>ETN</b></div><strong>Biblioteca ETN</strong><span>INGENIERÍA ELECTRÓNICA · UMSA</span><div class="boot-meter"><i></i></div></div>
+  </div>
+  <div id="routeCurtain" class="route-curtain" aria-hidden="true" hidden><div class="route-core"><span class="route-chip">ETN</span><div class="route-signal"><i></i><i></i><i></i><i></i></div><strong id="routeLabel"></strong></div></div>
 </body>
 </html>

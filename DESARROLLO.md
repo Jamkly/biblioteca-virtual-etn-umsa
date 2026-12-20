@@ -109,3 +109,23 @@ laboratorio está en `site/assets/campus-lab.webp` (no es una foto de la UMSA).
 - Se enlaza al sitio histórico y al pensum de referencia, sin importar su
   material, datos de contacto ni horarios antiguos. Verifica el pensum con la
   carrera antes de usarlo como información oficial.
+
+## Laboratorio ETN (rama campus-v4)
+
+Variante independiente basada en campus-v3. El contenido, el sistema de
+compilación y los PDF originales se conservan.
+
+- `site/assets/lab.css`: temas Claro, Oscuro, Neón violeta, PCB verde e
+  Instrumentación ámbar; estilos de panel de apariencia y vista compacta;
+  encendido y barridos de circuito al navegar. El color del documento PDF
+  no se modifica.
+- `site/assets/app.js`: preferencias guardadas exclusivamente en localStorage
+  (tema, presentación de documentos, intensidad, señal del osciloscopio).
+  El oscilograma es ilustrativo, no una medición real.
+- Apariencia ofrece tarjetas, lista y compacta, efectos inmersivos, suaves o
+  sin movimiento, y señales senoidal, cuadrada o triangular. La interfaz
+  respeta la preferencia de movimiento reducido del sistema. El encendido
+  se omite para enlaces directos a materias o secciones.
+- Las transiciones no requieren bibliotecas externas ni dependen del servidor.
+  No se incorpora un contador global de visitas; las cifras del catálogo
+  corresponden a los recursos y materias reales.
