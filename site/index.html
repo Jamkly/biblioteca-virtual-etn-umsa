@@ -6,9 +6,26 @@
   <meta name="theme-color" content="#10263e">
   <meta name="description" content="Biblioteca virtual estudiantil de Ingeniería Electrónica de la UMSA. Material académico gratuito, organizado por materia y semestre.">
   <title>Biblioteca ETN · UMSA</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      try {
+        const theme=localStorage.getItem('etn-theme');
+        if(['light','dark','violet','pcb','amber'].includes(theme))root.dataset.theme=theme;
+        if(localStorage.getItem('etn-motion')==='paused')root.classList.add('motion-off');
+        if(localStorage.getItem('etn-effects')==='subtle')root.dataset.effects='subtle';
+      } catch {}
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)root.classList.add('motion-off');
+    })();
+  </script>
   <link rel="stylesheet" href="./assets/campus.css">
+  <link rel="stylesheet" href="./assets/lab.css">
+  <link rel="stylesheet" href="./assets/fusion.css">
   <script src="./assets/catalog.js" defer></script>
+  <script src="./assets/art.js" defer></script>
+  <script src="./assets/pdf/pdf.js" type="module"></script>
   <script src="./assets/app.js" defer></script>
+  <script src="./assets/extras.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogo">Saltar al catálogo</a>
@@ -22,9 +39,13 @@
         <a href="#inicio">Inicio</a>
         <button id="semesterMenuToggle" type="button" aria-expanded="false" aria-controls="semesterMenu">Semestres <span class="nav-chevron" aria-hidden="true">⌄</span></button>
         <a href="#catalogo">Documentos</a>
+        <a href="#horarios">Horarios</a>
         <a href="#recursos">Pensum</a>
       </nav>
       <div class="nav-tools">
+        <button id="appearanceToggle" class="appearance-toggle" type="button" aria-label="Apariencia y visualización" aria-haspopup="dialog" title="Apariencia y visualización">
+          <span class="settings-icon" aria-hidden="true">☷</span><span class="appearance-label">Apariencia</span><span class="theme-indicator" aria-hidden="true"></span>
+        </button>
         <button id="motionToggle" class="motion-toggle" type="button" aria-label="Pausar animaciones" aria-pressed="false" title="Pausar animaciones"><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg><svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></button>
         <a class="nav-action" href="#colabora">Colaborar <span aria-hidden="true">↗</span></a>
       </div>
@@ -46,7 +67,9 @@
   <main id="inicio">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-image" aria-hidden="true"></div>
+      <canvas id="ambientBg" class="ambient-bg" aria-hidden="true"></canvas>
       <div class="hero-shade" aria-hidden="true"></div>
+      <div class="pcb-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="shell hero-inner">
         <div class="hero-content">
           <p class="eyebrow"><span class="live-dot"></span> INGENIERÍA ELECTRÓNICA · UMSA</p>
@@ -60,10 +83,10 @@
           </form>
           <a class="hero-link" href="#materias">Explorar los semestres <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-side" aria-hidden="true">
+        <div class="hero-side">
           <div class="board-stage">
             <div class="instrument">
-              <div class="instrument-top"><span>ETN / UMSA</span><i></i></div>
+              <div class="instrument-top"><span id="scopeTitle">OSCILOSCOPIO · SENOIDAL</span><i></i></div>
               <div class="scope-display">
                 <svg viewBox="0 0 320 112" preserveAspectRatio="none" fill="none">
                   <path class="scope-baseline" d="M0 56H320"/>
@@ -71,9 +94,10 @@
                 </svg>
                 <div class="scope-scan"></div>
               </div>
-              <div class="instrument-bottom"><span class="instrument-chip">ETN</span><span>EL CONOCIMIENTO<br>ES DE TODOS</span></div>
+              <div class="instrument-bottom"><span class="instrument-chip">ETN</span><span id="scopeLabel">SEÑAL SIMULADA<br>INSTRUMENTACIÓN</span></div>
             </div>
           </div>
+          <div class="visit-counter" aria-live="polite"><div class="counter-top"><span class="counter-led"></span><span>VISITAS A LA BIBLIOTECA</span></div><strong id="visitDigits" aria-label="Visitas registradas">—</strong><small id="visitStatus">Conecta Cloudflare D1 para activar el contador</small></div>
         </div>
       </div>
       <div class="hero-stats">
@@ -107,12 +131,20 @@
         <span class="resource-arrow" aria-hidden="true">↗</span>
       </a>
     </section>
+    <section id="horarios" class="schedules panel" aria-labelledby="schedules-title">
+      <div class="section-heading"><div><p class="overline">I / 2026 · TEORÍA Y LABORATORIO</p><h2 id="schedules-title">Horarios por semestre</h2></div><a class="text-button" id="scheduleDownload" download="Horario-UMSA-2026.pdf" href="./horarios/horarios-I-2026.pdf">Descargar horario ↧</a></div>
+      <p class="schedule-intro">Consulta los últimos horarios proporcionados de Ingeniería Electrónica. Elige el semestre y, si corresponde, la mención.</p>
+      <div class="schedule-controls"><div class="schedule-term-picker"><label for="scheduleTerm">Semestre</label><select id="scheduleTerm"><option value="1">1.º semestre</option><option value="2">2.º semestre</option><option value="3">3.º semestre</option><option value="4">4.º semestre</option><option value="5">5.º semestre</option><option value="6">6.º semestre</option><option value="7">7.º semestre</option><option value="8">8.º semestre</option><option value="9">9.º semestre</option><option value="10">10.º semestre</option></select></div><div class="schedule-term-picker" id="scheduleTrackWrap" hidden><label for="scheduleTrack">Mención</label><select id="scheduleTrack"><option value="control">Control</option><option value="computacion">Sistemas de Computación</option><option value="telecom">Telecomunicaciones</option></select></div><span class="schedule-current" id="scheduleCurrent">1.º semestre</span></div>
+      <div class="schedule-viewer"><div class="schedule-loading" id="scheduleLoading">Cargando horario…</div><canvas id="scheduleCanvas" role="img" aria-label="Horario semanal del semestre seleccionado"></canvas></div>
+      <div class="schedule-actions"><button type="button" id="schedulePrev" class="secondary">← Anterior</button><span id="schedulePageLabel">Página 1 de 18 · I / 2026</span><button type="button" id="scheduleNext" class="secondary">Siguiente →</button><a id="scheduleFull" href="./horarios/horarios-I-2026.pdf" target="_blank" rel="noopener noreferrer" class="secondary">Ver PDF completo ↗</a></div>
+    </section>
     <div class="workspace" id="explorar">
       <section id="materias" class="subjects panel" aria-labelledby="subjects-title">
         <div class="section-heading">
           <div><p class="overline" id="planName">PLAN DE ESTUDIOS</p><h2 id="subjects-title">Encuentra tu semestre</h2></div><a class="text-button source-pensum" href="https://drive.google.com/file/d/1Q7GnDZbWHq6_wco77kLqSyFtZwNLaJjh/preview" target="_blank" rel="noopener noreferrer">Pensum de referencia ↗</a>
         </div>
         <div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
+        <div class="semester-signal-wrap" aria-hidden="true"><svg id="semesterSignal" class="semester-signal" preserveAspectRatio="none"><path id="semesterSignalPath" /></svg><span>SEÑAL · SEMESTRE SELECCIONADO</span></div>
         <div class="subject-toolbar"><div><h3 id="subjectListTitle">Materias con material</h3><span class="count" id="subjectMatches"></span></div><label class="available-toggle"><input type="checkbox" id="availableOnly" checked> Solo materias con material</label><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>
         <div class="subject-list" id="subjectGrid"></div>
       </section>
@@ -132,6 +164,7 @@
           <p class="doc-hint"><span class="eye" aria-hidden="true">◉</span> <span class="hint-hover">Pasa el cursor por un PDF para ver una vista rápida.</span><span class="hint-touch">Toca «Vista rápida» para visualizar un PDF.</span></p>
           <div class="view-switch" role="group" aria-label="Vista de documentos">
             <button type="button" id="gridView" aria-label="Vista de tarjetas" aria-pressed="true" title="Vista de tarjetas"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="12" y="3" width="5" height="5"/><rect x="3" y="12" width="5" height="5"/><rect x="12" y="12" width="5" height="5"/></svg></button>
+            <button type="button" id="compactView" aria-label="Vista compacta" aria-pressed="false" title="Vista compacta"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4H17M3 8H17M3 12H17M3 16H17"/></svg></button>
             <button type="button" id="listView" aria-label="Vista de lista" aria-pressed="false" title="Vista de lista"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17"/></svg></button>
           </div>
         </div>
@@ -141,6 +174,7 @@
         <noscript><p class="error">Activa JavaScript para utilizar el buscador y el catálogo.</p></noscript>
       </section>
     </div>
+    <section class="contributors" aria-labelledby="contributors-title"><div class="section-heading"><div><p class="overline">HECHO POR ESTUDIANTES</p><h2 id="contributors-title">Contribuidores</h2></div></div><div class="contributors-grid"><article><span>01 · CONTRIBUIDOR</span><h3>Ramiro Nina Yujra</h3><p>Biblioteca estudiantil</p></article><article><span>02 · CONTRIBUIDOR</span><h3>Benjamin Gabriel Mamani Villca</h3><p>Biblioteca estudiantil</p></article><article><span>03 · CONTRIBUIDORA</span><h3>Alejandra Heidi Escobar Mamani</h3><p>Biblioteca estudiantil</p></article></div></section>
     <section id="colabora" class="collab">
       <div><h2>Construyamos la biblioteca entre todos.</h2><p>Comparte material propio o autorizado con los responsables del repositorio.</p></div>
       <a href="https://github.com/Jamkly/biblioteca-virtual-etn-umsa/issues/new" target="_blank" rel="noopener noreferrer" class="secondary">Proponer material <span aria-hidden="true">↗</span></a>
@@ -155,5 +189,54 @@
     <div class="preview-note">Material gratuito · Si no se visualiza aquí, ábrelo completo.</div>
     <div class="preview-footer"><a id="previewOpen" target="_blank" rel="noopener noreferrer" class="secondary">Abrir PDF ↗</a><a id="previewDownload" class="download">Descargar ↓</a></div>
   </div>
+  <dialog id="appearanceDialog" class="appearance-dialog" aria-labelledby="appearanceTitle">
+    <div class="settings-head">
+      <div><p class="overline">PANEL DE CONTROL</p><h2 id="appearanceTitle">Apariencia</h2></div>
+      <button type="button" id="appearanceClose" class="settings-close" aria-label="Cerrar apariencia">×</button>
+    </div>
+    <div class="settings-content">
+      <fieldset class="setting-group">
+        <legend>Tema de la interfaz</legend>
+        <div class="theme-grid">
+          <button type="button" data-theme-choice="light" class="theme-choice" aria-pressed="true"><span class="theme-swatch sw-light" aria-hidden="true"><i></i><i></i><i></i></span><strong>Claro</strong><small>Campus</small></button>
+          <button type="button" data-theme-choice="dark" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-dark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Oscuro</strong><small>Laboratorio</small></button>
+          <button type="button" data-theme-choice="violet" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-violet" aria-hidden="true"><i></i><i></i><i></i></span><strong>Neón</strong><small>Violeta</small></button>
+          <button type="button" data-theme-choice="pcb" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-pcb" aria-hidden="true"><i></i><i></i><i></i></span><strong>PCB</strong><small>Verde circuito</small></button>
+          <button type="button" data-theme-choice="amber" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-amber" aria-hidden="true"><i></i><i></i><i></i></span><strong>Ámbar</strong><small>Instrumentación</small></button>
+        </div>
+      </fieldset>
+      <fieldset class="setting-group">
+        <legend>Visualización de documentos</legend>
+        <div class="setting-segments" role="group" aria-label="Visualización de documentos">
+          <button type="button" data-view-choice="grid" aria-pressed="true">Tarjetas</button>
+          <button type="button" data-view-choice="list" aria-pressed="false">Lista</button>
+          <button type="button" data-view-choice="compact" aria-pressed="false">Compacta</button>
+        </div>
+      </fieldset>
+      <fieldset class="setting-group">
+        <legend>Animaciones</legend>
+        <div class="setting-segments" role="group" aria-label="Intensidad de animaciones">
+          <button type="button" data-effect-choice="full" aria-pressed="true">Inmersivas</button>
+          <button type="button" data-effect-choice="subtle" aria-pressed="false">Suaves</button>
+          <button type="button" data-effect-choice="off" aria-pressed="false">Sin movimiento</button>
+        </div>
+        <p id="settingsMotionNote" class="setting-note">Activa o reduce los efectos de navegación y encendido.</p>
+      </fieldset>
+      <fieldset class="setting-group">
+        <legend>Señal del osciloscopio</legend>
+        <div class="setting-segments" role="group" aria-label="Señal del osciloscopio">
+          <button type="button" data-wave-choice="sine" aria-pressed="true">Senoidal</button>
+          <button type="button" data-wave-choice="square" aria-pressed="false">Cuadrada</button>
+          <button type="button" data-wave-choice="triangle" aria-pressed="false">Triangular</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="settings-foot"><span>Se guarda en este navegador.</span><button id="resetAppearance" type="button" class="text-button">Restablecer</button></div>
+  </dialog>
+  <div id="bootScreen" class="boot-screen" aria-hidden="true" hidden>
+    <div class="boot-grid"></div>
+    <div class="boot-core"><div class="boot-board"><i></i><i></i><i></i><i></i><b>ETN</b></div><strong>Biblioteca ETN</strong><span>INGENIERÍA ELECTRÓNICA · UMSA</span><div class="boot-meter"><i></i></div></div>
+  </div>
+  <div id="routeCurtain" class="route-curtain" aria-hidden="true" hidden><div class="route-core"><span class="route-chip">ETN</span><div class="route-signal"><i></i><i></i><i></i><i></i></div><strong id="routeLabel"></strong></div></div>
 </body>
 </html>

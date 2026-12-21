@@ -92,6 +92,14 @@ async function scan(dir, code, name, type) {
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 await cp(join(root,'site'),out,{recursive:true});
+// Motor PDF.js (versión ESM, empaquetado sin bundler adicional).
+const pdfRoot=join(dirname(require.resolve('pdfjs-dist/package.json')),'legacy','build');
+await mkdir(join(out,'assets','pdf'),{recursive:true});
+await cp(join(pdfRoot,'pdf.min.mjs'),join(out,'assets','pdf','pdf.js'));
+await cp(join(pdfRoot,'pdf.worker.min.mjs'),join(out,'assets','pdf','pdf.worker.js'));
+// Publicar el horario adjunto sin modificarlo cuando esté en la carpeta de entrada.
+const scheduleDir=join(root,'horarios');
+if((await entries(scheduleDir)).length)await cp(scheduleDir,join(out,'horarios'),{recursive:true});
 for(const source of config.sources) await scan(safeSrc(source.folder),source.code,source.name,source.type);
 
 const materials=safeSrc('material');
