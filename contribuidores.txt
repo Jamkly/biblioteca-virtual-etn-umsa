@@ -1,0 +1,3 @@
+# Un contribuidor por línea. Si quieres, agrega su rol después de una barra:
+# Nombre Apellido | Mención Control
+# Las líneas que empiezan con # no aparecen en la página.

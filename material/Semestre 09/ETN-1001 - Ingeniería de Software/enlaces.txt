@@ -1,0 +1,2 @@
+# Un enlace por línea; la página crea el QR sola. Ejemplo:
+# Clases en Telegram | https://t.me/nombre-del-canal
