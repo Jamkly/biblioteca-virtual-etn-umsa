@@ -44,3 +44,21 @@
 @media(max-width:760px){.hero-side{display:block!important;width:min(100%,360px);margin-top:15px}.visit-counter{margin:12px 0 9px}.subject-list{grid-template-columns:1fr 1fr}.subject-art{width:48px;height:60px;flex-basis:48px}.subject-card{gap:5px;padding:7px;min-height:92px}.subject-count{min-width:20px;padding:3px}.schedules{margin-top:22px;padding:16px}.schedule-current{margin:0;flex-basis:100%;padding:3px}.schedule-viewer{padding:5px}.contributors-grid{grid-template-columns:1fr}.contributors{margin-top:30px}.ambient-bg{opacity:.42}.semester-signal-wrap{height:49px}}
 @media(max-width:390px){.subject-art{width:40px;height:52px;flex-basis:40px}.subject-card{padding:5px}.subject-count{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.subject-card,.contributors-grid article{transition:none}}
+
+/* Fondo electrónico vivo: un lienzo fijo detrás de toda la biblioteca
+   y otro, más luminoso, dentro de la portada. */
+.page-ambient{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+main#inicio,.footer{position:relative;z-index:1}
+.hero-image{z-index:-3}
+.hero-shade{z-index:-2}
+.hero .ambient-bg{z-index:-1;opacity:.95}
+.hero-inner,.hero-stats{position:relative;z-index:1}
+[data-effects=subtle] .page-ambient,[data-effects=subtle] .hero .ambient-bg{opacity:.55}
+.pensum-controls{align-items:center;justify-content:space-between}
+.pensum-controls .schedule-term-picker{max-width:430px;min-width:min(100%,270px)}
+.pensum-pagination{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pensum-pagination span{font:650 12px var(--mono);color:var(--muted);white-space:nowrap}
+.pensum-viewer{display:flex;justify-content:center;align-items:flex-start;min-height:260px;max-height:76vh;overscroll-behavior-y:auto}
+#pensumCanvas{display:block;width:min(100%,780px);height:auto;background:#fff;border-radius:4px;box-shadow:0 10px 25px #0002}
+.pensum .schedule-actions{margin-top:12px}
+@media(max-width:760px){.pensum-controls .schedule-term-picker{flex-basis:100%;max-width:none}.pensum-pagination{width:100%;justify-content:space-between;gap:6px}.pensum-pagination button{padding:9px}.pensum-viewer{max-height:78vh}.hero .ambient-bg{opacity:.85}}

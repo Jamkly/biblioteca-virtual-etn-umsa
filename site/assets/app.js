@@ -260,7 +260,7 @@ for(const a of document.querySelectorAll('nav a,.nav-action,.brand,.hero-link,.r
     if(!hash?.startsWith('#')||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
     const target=document.getElementById(hash.slice(1));if(!target)return;
     e.preventDefault();
-    const labels={'#inicio':'Inicio','#catalogo':'Documentos','#materias':'Semestres','#recursos':'Plan de estudios','#colabora':'Colaborar','#horarios':'Horarios'};
+    const labels={'#inicio':'Inicio','#catalogo':'Documentos','#materias':'Semestres','#recursos':'Recursos','#pensum':'Plan de estudios','#colabora':'Colaborar','#horarios':'Horarios'};
     runRoute(labels[hash]||'Biblioteca ETN',()=>{
       if(location.hash!==hash)history.pushState(null,'',hash);
       syncNavigation();

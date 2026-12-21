@@ -142,23 +142,57 @@ function draw(canvas, subject, t, c, scale = .47) {
   motifs[pick(subject.name)](g, t, c, (h < 100 ? .55 : 1) / s, random(subject.code || subject.name));
 }
 
-/* Fondo: una cinta de ondas finas que se mueve despacio, como seda */
-function background(canvas) {
-  const n = 26; let px = 0, mx = 0;
+/* Ondas de señal y pulsos digitales que recorren el fondo.
+   La portada y el resto de la página comparten la misma paleta, pero
+   mantienen contrastes distintos. No hay imágenes ni dependencias extra. */
+function background(canvas, hero = false) {
+  let px = 0, mx = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; }, { passive: true });
   return (t, c) => {
-    const [g, w, h, d] = fit(canvas); if (!w) return;
-    px += (mx - px) * .02; const s = t * .11, step = max(10, w / 90), drift = scrollY / h * .35;
-    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = 'round';
-    const tone = g.createLinearGradient(0, 0, w, 0); tone.addColorStop(0, c.blue); tone.addColorStop(.62, c.blue); tone.addColorStop(1, c.hot);
-    for (let i = 0; i < n; i++) {
-      const k = i / (n - 1), pts = [];
-      for (let x = -step; x <= w + step; x += step) { const u = x / w;
-        const twist = sin(u * 2.4 + s * .8 + drift + px * .5), center = .74 + .1 * sin(u * 3.1 - s + drift) + .035 * sin(u * 6.3 + s * 1.4);
-        pts.push([x, h * (center + (k - .5) * .34 * twist + .02 * sin(u * 9 + k * 4 + s * 2))]); }
-      line(g, pts, tone, 1.2, .07 + .17 * sin(k * PI) ** 2);
+    const [g, w, h, d] = fit(canvas); if (!w || !h) return;
+    px += (mx - px) * .035;
+    const light = !document.documentElement.dataset.theme || document.documentElement.dataset.theme === 'light';
+    const mobile = w < 700, n = hero ? (mobile ? 13 : 20) : (mobile ? 10 : 17);
+    const step = max(10, w / (mobile ? 60 : 100)), s = t * .72;
+    g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
+    g.lineJoin = g.lineCap = 'round';
+    const tone = g.createLinearGradient(0,0,w,h);
+    tone.addColorStop(0, hero ? c.ink : c.blue);
+    tone.addColorStop(.52, c.hot);
+    tone.addColorStop(1, hero ? c.ink : c.blue);
+    // Dos familias de ondas viajeras, visibles también en los espacios entre tarjetas.
+    for (let i=0;i<n;i++) {
+      const k=i/(n-1), points=[];
+      for (let x=-step;x<=w+step;x+=step) {
+        const u=x/w, phase=u*TAU*1.05-s;
+        const center=(hero ? .69:.52)+.13*sin(phase+px*.7)+.055*sin(u*TAU*2+s*.45);
+        points.push([x,h*(center+(k-.5)*.45*(.7+.3*cos(phase*.7))+.018*sin(phase*2+k*5))]);
+      }
+      line(g,points,tone,i%5===0?1.8:1,hero ? .16+.22*sin(k*PI): (light ? .14:.18)+.14*sin(k*PI));
     }
-    g.globalAlpha = 1;
+    // Pistas PCB en ambos bordes; pequeñas cargas recorren cada trayectoria.
+    const spacing=mobile?34:50, tracks=mobile?4:7;
+    for (const side of [-1,1]) for(let i=0;i<tracks;i++){
+      const x0=side<0?0:w, x1=x0-side*(18+i*spacing), x2=x1-side*(38+i*8);
+      const y0=h*(.06+i*.125), y1=y0+34+(i%3)*15;
+      const pts=[[x0,y0],[x1,y0],[x2,y1],[x2,min(h,y1+h*.19)]];
+      line(g,pts,c.blue,1,hero ? .23:light ? .17:.25);
+      dot(g,x2,pts[3][1],2,c.hot,hero ? .55:.45);
+      const lengths=pts.slice(1).map((p,j)=>Math.hypot(p[0]-pts[j][0],p[1]-pts[j][1]));
+      const total=lengths.reduce((a,b)=>a+b,0);
+      if(!total)continue;
+      let pos=((t*62+i*61+(side>0?93:0))%total+total)%total;
+      for(let j=0;j<lengths.length;j++){
+        if(pos<=lengths[j]&&lengths[j]>0){
+          const f=pos/lengths[j],a=pts[j],b=pts[j+1];
+          const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
+          dot(g,x,y,hero?3:2.6,hero?c.ink:c.hot,hero ? .9:.75);
+          break;
+        }
+        pos-=lengths[j];
+      }
+    }
+    g.globalAlpha=1;
   };
 }
 return { draw, background, colors };

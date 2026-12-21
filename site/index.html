@@ -27,6 +27,7 @@
   <script src="./assets/extras.js" defer></script>
 </head>
 <body>
+  <canvas id="pageAmbient" class="page-ambient" aria-hidden="true"></canvas>
   <a class="skip" href="#catalogo">Saltar al catálogo</a>
   <header class="header" id="header">
     <div class="shell nav">
@@ -39,7 +40,7 @@
         <button id="semesterMenuToggle" type="button" aria-expanded="false" aria-controls="semesterMenu">Semestres <span class="nav-chevron" aria-hidden="true">⌄</span></button>
         <a href="#catalogo">Documentos</a>
         <a href="#horarios">Horarios</a>
-        <a href="#recursos">Pensum</a>
+        <a href="#pensum">Pensum</a>
       </nav>
       <div class="nav-tools">
         <button id="appearanceToggle" class="appearance-toggle" type="button" aria-label="Apariencia y visualización" aria-haspopup="dialog" title="Apariencia y visualización">
@@ -114,9 +115,9 @@
 
     </aside>
     <section id="recursos" class="resources" aria-label="Recursos académicos">
-      <a class="resource-link" href="#materias">
+      <a class="resource-link" href="#pensum">
         <span class="resource-icon" aria-hidden="true">▤</span>
-        <span><strong>Plan de estudios</strong><small>Consulta las materias de cada semestre</small></span>
+        <span><strong>Plan de estudios</strong><small>Consulta el documento del plan de estudios</small></span>
         <span class="resource-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="resource-link" href="https://sites.google.com/view/ramironinayujra/inicio" target="_blank" rel="noopener noreferrer">
@@ -140,7 +141,7 @@
     <div class="workspace" id="explorar">
       <section id="materias" class="subjects panel" aria-labelledby="subjects-title">
         <div class="section-heading">
-          <div><p class="overline" id="planName">PLAN DE ESTUDIOS</p><h2 id="subjects-title">Encuentra tu semestre</h2></div><a class="text-button source-pensum" href="https://drive.google.com/file/d/1Q7GnDZbWHq6_wco77kLqSyFtZwNLaJjh/preview" target="_blank" rel="noopener noreferrer">Pensum de referencia ↗</a>
+          <div><p class="overline" id="planName">PLAN DE ESTUDIOS</p><h2 id="subjects-title">Encuentra tu semestre</h2></div><a class="text-button source-pensum" href="#pensum">Ver pensum ↗</a>
         </div>
         <div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
         <div class="semester-signal-wrap" aria-hidden="true"><svg id="semesterSignal" class="semester-signal" preserveAspectRatio="none"><path id="semesterSignalPath" /></svg><span>SEÑAL · SEMESTRE SELECCIONADO</span></div>
@@ -173,6 +174,32 @@
         <noscript><p class="error">Activa JavaScript para utilizar el buscador y el catálogo.</p></noscript>
       </section>
     </div>
+    <section id="pensum" class="schedules pensum panel" aria-labelledby="pensum-title">
+      <div class="section-heading">
+        <div><p class="overline">INGENIERÍA ELECTRÓNICA · UMSA</p><h2 id="pensum-title">Plan de estudios</h2></div>
+        <a class="text-button" href="./pensum/plan-de-estudios.pdf" download="Plan-de-estudios-ETN.pdf">Descargar pensum ↧</a>
+      </div>
+      <p class="schedule-intro">Consulta las asignaturas, horas y prerrequisitos del documento original, incluidos los semestres comunes y las tres menciones.</p>
+      <div class="schedule-controls pensum-controls">
+        <div class="schedule-term-picker"><label for="pensumPage">Semestres y mención</label><select id="pensumPage">
+          <optgroup label="Tronco común">
+            <option value="1">1.º y 2.º semestre</option><option value="2">3.º y 4.º semestre</option><option value="3">5.º y 6.º semestre</option>
+          </optgroup>
+          <optgroup label="Telecomunicaciones">
+            <option value="4">7.º y 8.º · Telecomunicaciones</option><option value="5">9.º y 10.º · Telecomunicaciones</option>
+          </optgroup>
+          <optgroup label="Control">
+            <option value="6">7.º y 8.º · Control</option><option value="7">9.º y 10.º · Control</option>
+          </optgroup>
+          <optgroup label="Sistemas de Computación">
+            <option value="8">7.º y 8.º · Computación</option><option value="9">9.º y 10.º · Computación</option>
+          </optgroup>
+        </select></div>
+        <div class="pensum-pagination"><button type="button" id="pensumPrev" class="secondary" disabled aria-label="Página anterior">← Anterior</button><span id="pensumPageLabel" role="status" aria-live="polite">Página 1 de 9</span><button type="button" id="pensumNext" class="secondary" aria-label="Página siguiente">Siguiente →</button></div>
+      </div>
+      <div class="schedule-viewer pensum-viewer" id="pensumViewer" aria-busy="false"><div class="schedule-loading" id="pensumLoading" role="status">Cargando pensum…</div><canvas id="pensumCanvas" width="595" height="842" role="img" aria-label="Página seleccionada del plan de estudios"></canvas></div>
+      <div class="schedule-actions"><span>Documento original · 9 páginas</span><a id="pensumFull" href="./pensum/plan-de-estudios.pdf#page=1" target="_blank" rel="noopener noreferrer" class="secondary">Ver PDF completo ↗</a></div>
+    </section>
     <section class="contributors" aria-labelledby="contributors-title"><div class="section-heading"><div><p class="overline">HECHO POR ESTUDIANTES</p><h2 id="contributors-title">Contribuidores</h2></div></div><div class="contributors-grid"><article><span>01 · CONTRIBUIDOR</span><h3>Ramiro Nina Yujra</h3><p>Biblioteca estudiantil</p></article><article><span>02 · CONTRIBUIDOR</span><h3>Benjamin Gabriel Mamani Villca</h3><p>Biblioteca estudiantil</p></article><article><span>03 · CONTRIBUIDORA</span><h3>Alejandra Heidi Escobar Mamani</h3><p>Biblioteca estudiantil</p></article></div></section>
     <section id="colabora" class="collab">
       <div><h2>Construyamos la biblioteca entre todos.</h2><p>Comparte material propio o autorizado con los responsables del repositorio.</p></div>

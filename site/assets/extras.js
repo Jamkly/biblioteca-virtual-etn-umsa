@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0, lastTime=0, palette=null, background=null, targetX=.5, markerX=.5;
+  let frame=0, lastTime=0, palette=null, background=null, pageBackground=null, heroVisible=true, targetX=.5, markerX=.5;
   let currentSemester=1, artCache=new Map(), rafActive=false, scheduleDoc=null, scheduleJob=0;
   const source='./horarios/horarios-I-2026.pdf';
   const pages={1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:10,9:13,10:16};
@@ -44,40 +44,57 @@
     if(n>=1&&n<=10) { $('scheduleTerm').value=String(n);syncSchedule(); }
     drawSemesterWave();
   });
+  // El fondo general existe en todas las secciones; la portada solo se
+  // redibuja cuando está en pantalla. Se detiene al pausar u ocultar la pestaña.
+  function drawAmbient(time){
+    if(!palette)return;
+    if(heroVisible)background?.(time,palette);
+    pageBackground?.(time,palette);
+    drawSemesterWave(time);
+  }
   function tick(ts){
-    if(ts-lastTime>=33){
+    if(!safeMotion()||document.hidden){rafActive=false;return;}
+    const subtle=document.documentElement.dataset.effects==='subtle';
+    if(ts-lastTime>=(subtle?66:33)){
       lastTime=ts;
-      if(safeMotion()){
-        if(background&&palette)background(ts/1000,palette);
-        drawSemesterWave(ts/1000);
-      } else if(!safeMotion()&&background&&palette){background(2,palette);drawSemesterWave(2);}
+      drawAmbient(ts/1000*(subtle ? .55:1));
     }
-    if(!reduced.matches)frame=requestAnimationFrame(tick);else rafActive=false;
+    frame=requestAnimationFrame(tick);
+  }
+  function syncAmbient(){
+    if(safeMotion()&&!document.hidden){
+      if(!rafActive){rafActive=true;frame=requestAnimationFrame(tick);}
+    }else{
+      cancelAnimationFrame(frame);rafActive=false;
+      if(!document.hidden)drawAmbient(2);
+    }
   }
   function startCanvas(){
     if(!window.ETN_ART)return;
     palette=getPalette();
-    background=window.ETN_ART.background($('ambientBg'));
+    background=window.ETN_ART.background($('ambientBg'),true);
+    pageBackground=window.ETN_ART.background($('pageAmbient'));
     redrawArts();
-    if(!rafActive){rafActive=true;frame=requestAnimationFrame(tick)}
-    if(reduced.matches||!safeMotion()){background(2,palette);drawSemesterWave(2)}
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(entries=>{
+        heroVisible=entries[0].isIntersecting;
+        if(heroVisible&&!safeMotion())drawAmbient(2);
+      }).observe(document.querySelector('.hero'));
+    }
+    drawAmbient(0);syncAmbient();
   }
   function observeUI(){
     const observer=new MutationObserver(()=>{
       palette=getPalette();
       redrawArts();
-      if(background&&!safeMotion())background(2,palette);
-      if(!safeMotion())drawSemesterWave(2);
+      syncAmbient();
     });
     observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','data-effects']});
     window.addEventListener('resize',()=>{
-      palette=getPalette();redrawArts();drawSemesterWave(0);
-      if(background&&!safeMotion())background(2,palette);
+      palette=getPalette();redrawArts();drawAmbient(safeMotion()?performance.now()/1000:2);
     },{passive:true});
-    reduced.addEventListener('change',()=>{
-      if(!reduced.matches&&!rafActive){rafActive=true;frame=requestAnimationFrame(tick)}
-      else{cancelAnimationFrame(frame);rafActive=false;background?.(2,palette);drawSemesterWave(0)}
-    });
+    reduced.addEventListener('change',syncAmbient);
+    document.addEventListener('visibilitychange',syncAmbient);
   }
   function numeral(n){return String(n).padStart(5,'0').replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
   async function visits(){
@@ -147,8 +164,72 @@
     },{rootMargin:'250px'});
     obs.observe($('horarios'));
   }
+  // El pensum conserva el PDF original y comparte el motor de Horarios.
+  const pensumSource='./pensum/plan-de-estudios.pdf';
+  let pensumDocPromise, pensumJob=0, pensumStarted=false, pensumResize;
+  async function pensumDocument(){
+    if(!pensumDocPromise){
+      pensumDocPromise=(async()=>{
+        const pdf=await pdfLib();
+        pdf.GlobalWorkerOptions.workerSrc='./assets/pdf/pdf.worker.js';
+        return pdf.getDocument(pensumSource).promise;
+      })().catch(error=>{pensumDocPromise=null;throw error;});
+    }
+    return pensumDocPromise;
+  }
+  async function renderPensum({resetScroll=true}={}){
+    pensumStarted=true;
+    const select=$('pensumPage'),n=Number(select.value),canvas=$('pensumCanvas');
+    const viewer=$('pensumViewer'),loading=$('pensumLoading'),job=++pensumJob;
+    $('pensumPageLabel').textContent='Página '+n+' de 9';
+    canvas.setAttribute('aria-label','Plan de estudios · '+select.selectedOptions[0].textContent);
+    $('pensumPrev').disabled=n<=1;$('pensumNext').disabled=n>=9;
+    $('pensumFull').href=pensumSource+'#page='+n;
+    if(resetScroll)viewer.scrollTop=0;
+    viewer.setAttribute('aria-busy','true');loading.textContent='Cargando pensum…';loading.hidden=false;
+    try{
+      const doc=await pensumDocument();if(job!==pensumJob)return;
+      const page=await doc.getPage(n);if(job!==pensumJob)return;
+      const base=page.getViewport({scale:1});
+      const width=Math.min(780,Math.max(1,viewer.clientWidth-28));
+      const viewport=page.getViewport({scale:width/base.width*Math.min(devicePixelRatio||1,2)});
+      const buffer=document.createElement('canvas');buffer.width=Math.ceil(viewport.width);buffer.height=Math.ceil(viewport.height);
+      await page.render({canvasContext:buffer.getContext('2d'),viewport}).promise;
+      if(job!==pensumJob)return;
+      canvas.width=buffer.width;canvas.height=buffer.height;canvas.getContext('2d').drawImage(buffer,0,0);
+      loading.hidden=true;
+    }catch(error){
+      if(job!==pensumJob)return;
+      loading.textContent='No se pudo mostrar el pensum. Utiliza «Ver PDF completo».';
+      console.warn('Pensum:',error);
+    }finally{if(job===pensumJob)viewer.setAttribute('aria-busy','false');}
+  }
+  function pensum(){
+    const select=$('pensumPage');
+    select.addEventListener('change',()=>renderPensum());
+    function go(delta){
+      select.value=String(Math.min(9,Math.max(1,Number(select.value)+delta)));
+      renderPensum();
+    }
+    $('pensumPrev').addEventListener('click',()=>go(-1));
+    $('pensumNext').addEventListener('click',()=>go(1));
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(e=>e.isIntersecting)){
+          observer.disconnect();if(!pensumStarted)renderPensum();
+        }
+      },{rootMargin:'200px'});
+      observer.observe($('pensum'));
+    }else renderPensum();
+    let oldWidth=window.innerWidth;
+    window.addEventListener('resize',()=>{
+      if(!pensumStarted||oldWidth===window.innerWidth)return;
+      oldWidth=window.innerWidth;
+      clearTimeout(pensumResize);pensumResize=setTimeout(()=>renderPensum({resetScroll:false}),180);
+    },{passive:true});
+  }
   function init(){
-    observeUI();startCanvas();visits();schedules();drawSemesterWave();
+    observeUI();startCanvas();visits();schedules();pensum();drawSemesterWave();
     // Selección inicial basada en la vista del catálogo, si existe.
     const selected=document.querySelector('#semesterGrid button[aria-pressed="true"]');
     if(selected?.dataset.semester)currentSemester=Number(selected.dataset.semester)||1;
