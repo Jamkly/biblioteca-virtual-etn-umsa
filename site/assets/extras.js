@@ -39,9 +39,14 @@
     }
     path.setAttribute('d',d);
   }
+  const scheduleMention={control:'control',telecomunicaciones:'telecom',sistemas:'computacion'};
   window.addEventListener('etn:semester-change',e=>{
-    const n=Number(e.detail.semester);if(n>=1&&n<=10)currentSemester=n;
+    const n=Number(e.detail.semester);
+    const track=scheduleMention[e.detail.mention];
+    if(track)$('scheduleTrack').value=track;
+    if(n>=1&&n<=10)currentSemester=n;
     if(n>=1&&n<=10) { $('scheduleTerm').value=String(n);syncSchedule(); }
+    else if(track&&Number($('scheduleTerm').value)>=7)syncSchedule();
     drawSemesterWave();
   });
   // El fondo general existe en todas las secciones; la portada solo se
@@ -229,6 +234,8 @@
     },{passive:true});
   }
   function init(){
+    const selectedTrack=scheduleMention[$('mentionFilter')?.value];if(selectedTrack)$('scheduleTrack').value=selectedTrack;
+    const initialSemester=document.querySelector('#semesterGrid button[aria-pressed="true"]')?.dataset.semester;if(initialSemester)$('scheduleTerm').value=initialSemester;
     observeUI();startCanvas();visits();schedules();pensum();drawSemesterWave();
     // Selección inicial basada en la vista del catálogo, si existe.
     const selected=document.querySelector('#semesterGrid button[aria-pressed="true"]');

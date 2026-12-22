@@ -54,6 +54,7 @@
       <div class="shell menu-inner">
         <div class="menu-sidebar">
           <h2>Explora por semestre</h2>
+          <div class="mention-filter menu-mention"><label for="menuMention">Mención</label><select id="menuMention"><option value="">Todas las menciones</option><option value="control">Control</option><option value="telecomunicaciones">Telecomunicaciones</option><option value="sistemas">Sistemas de Computación</option></select></div>
           <div id="menuSemesterGrid" class="menu-semesters" aria-label="Seleccionar semestre"></div>
         </div>
         <div class="menu-content">
@@ -143,6 +144,7 @@
         <div class="section-heading">
           <div><p class="overline" id="planName">PLAN DE ESTUDIOS</p><h2 id="subjects-title">Encuentra tu semestre</h2></div><a class="text-button source-pensum" href="#pensum">Ver pensum ↗</a>
         </div>
+        <div class="mention-filter main-mention"><div><label for="mentionFilter">Mención</label><select id="mentionFilter"><option value="">Todas las menciones</option><option value="control">Control</option><option value="telecomunicaciones">Telecomunicaciones</option><option value="sistemas">Sistemas de Computación</option></select></div><p id="mentionNote">Los semestres 1.º a 6.º son comunes a las tres menciones.</p></div>
         <div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
         <div class="semester-signal-wrap" aria-hidden="true"><svg id="semesterSignal" class="semester-signal" preserveAspectRatio="none"><path id="semesterSignalPath" /></svg><span>SEÑAL · SEMESTRE SELECCIONADO</span></div>
         <div class="subject-toolbar"><div><h3 id="subjectListTitle">Materias con material</h3><span class="count" id="subjectMatches"></span></div><label class="available-toggle"><input type="checkbox" id="availableOnly" checked> Solo materias con material</label><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>

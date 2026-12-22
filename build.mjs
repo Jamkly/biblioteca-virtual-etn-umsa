@@ -110,6 +110,6 @@ for(const entry of await entries(materials)) {
   const name=subjects.get(code)?.name || parts.join(' - ').trim() || code;
   await scan(join(materials,entry.name),code,name,null);
 }
-const catalog={plan:config.plan,subjects:[...subjects.values()],documents};
+const catalog={plan:config.plan,mentions:config.mentions,subjects:[...subjects.values()],documents};
 await writeFile(join(out,'assets','catalog.js'),'window.ETN_CATALOG = '+JSON.stringify(catalog,null,2)+';\n');
 console.log('Catálogo generado: '+catalog.subjects.length+' materias, '+documents.length+' documentos.');

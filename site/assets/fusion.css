@@ -62,3 +62,13 @@ main#inicio,.footer{position:relative;z-index:1}
 #pensumCanvas{display:block;width:min(100%,780px);height:auto;background:#fff;border-radius:4px;box-shadow:0 10px 25px #0002}
 .pensum .schedule-actions{margin-top:12px}
 @media(max-width:760px){.pensum-controls .schedule-term-picker{flex-basis:100%;max-width:none}.pensum-pagination{width:100%;justify-content:space-between;gap:6px}.pensum-pagination button{padding:9px}.pensum-viewer{max-height:78vh}.hero .ambient-bg{opacity:.85}}
+
+/* Selector de mención compartido por catálogo y menú de semestres. */
+.mention-filter label{display:block;margin-bottom:6px;font:750 11px var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--teal)}
+.mention-filter select{display:block;width:100%;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:10px 12px;font:650 14px system-ui,sans-serif}
+.main-mention{display:flex;gap:16px;align-items:end;padding:15px 17px;margin:0 0 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.main-mention>div{flex:1;max-width:390px;min-width:0}
+.main-mention p{font-size:12px;color:var(--muted);line-height:1.5;padding-bottom:10px}
+.menu-mention{margin-bottom:16px}
+.subject-text .subject-mention{font:600 10px system-ui,sans-serif;line-height:1.25;color:var(--muted)}
+@media(max-width:760px){.main-mention{align-items:stretch;flex-direction:column;gap:8px;padding:12px}.main-mention>div{max-width:none}.main-mention p{padding:0}.subject-text .subject-mention{font-size:9px}}
