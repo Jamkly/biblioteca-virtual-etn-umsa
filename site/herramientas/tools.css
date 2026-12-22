@@ -33,3 +33,30 @@ html.embedded .foot{margin-bottom:0}
 .pensum-next{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 15px;padding:11px 14px;background:var(--sub);border:1px solid var(--edge);border-radius:9px}
 .pensum-next p{margin:0;font-size:13px}
 @media print{.draft-panel,.pensum-next{display:none!important}}
+
+/* Las conexiones curriculares son independientes del color del estado académico. */
+:root{--rel-opens:#80bcff;--rel-needs:#f4ca77;--rel-coreq:#e0a5ff}
+:root[data-theme=light]{--rel-opens:#1759a6;--rel-needs:#895800;--rel-coreq:#8042a7}
+.rel-opens{--relation:var(--rel-opens)}
+.rel-needs{--relation:var(--rel-needs)}
+.rel-coreq{--relation:var(--rel-coreq)}
+.relationship-legend{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;padding:9px 0 7px;border-top:1px solid var(--edge);font-size:11px;color:var(--muted)}
+.relation-key,.floating-key{display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.relation-key i,.floating-key i{font-style:normal;font-size:14px;font-weight:800;line-height:1.1}
+.relation-key{color:var(--relation)}
+.floating-key i{color:var(--muted)}
+.relationship-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;margin:0 0 11px;padding:8px 10px;border:1px solid var(--edge);border-radius:7px;background:var(--sub);font-size:12px;color:var(--muted)}
+.relationship-summary strong{color:var(--accent);font-size:12px;white-space:nowrap}
+.course.selected{box-shadow:0 0 0 1px var(--accent),0 0 15px color-mix(in srgb,var(--accent) 20%,transparent)}
+.course.rel-opens,.course.rel-needs,.course.rel-coreq{
+ border-block-color:var(--relation);border-right-color:var(--relation);
+ border-left-color:var(--status);
+ background:color-mix(in srgb,var(--relation) 13%,var(--panel));
+}
+.course.rel-opens{box-shadow:0 0 0 1px color-mix(in srgb,var(--relation) 72%,transparent),0 0 12px color-mix(in srgb,var(--relation) 23%,transparent)}
+.course.rel-needs,.course.rel-coreq{box-shadow:0 0 0 1px color-mix(in srgb,var(--relation) 28%,transparent)}
+.course .course-tags{display:flex;align-items:flex-start;flex-wrap:wrap;gap:3px;margin-top:2px;max-width:100%}
+.course .relation-tag,.node .relation-tag{display:inline-block;color:var(--relation);font-size:10px;font-weight:750;line-height:1.2}
+.course .floating-tag{font-size:10px;line-height:1.2;padding:2px 4px;border:1px dashed color-mix(in srgb,var(--muted) 65%,var(--edge));border-radius:4px;color:var(--muted);font-weight:550}
+.node.rel-opens,.node.rel-needs,.node.rel-coreq{border-color:var(--relation);background:color-mix(in srgb,var(--relation) 10%,var(--sub))}
+.node.rel-opens{box-shadow:0 0 0 1px color-mix(in srgb,var(--relation) 40%,transparent)}

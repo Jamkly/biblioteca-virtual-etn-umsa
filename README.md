@@ -25,6 +25,8 @@ Para probar localmente: `npm install` y `npm run build`.
 
 ### Navegación y boceto automático
 
-La biblioteca usa vistas por hash: `#inicio`, `#materias`, `#catalogo`, `#horarios`, `#pensum` y `#colabora`. Los enlaces `#mi-horario` y `#pensum-interactivo` bajan directamente a las herramientas integradas debajo del PDF correspondiente. Se cargan cuando se visita esa vista; los enlaces a las herramientas independientes siguen funcionando.
+Inicio, Semestres, Documentos y Colaborar son secciones de la misma página (`#inicio`, `#materias`, `#catalogo` y `#colabora`). Solo `#horarios` y `#pensum` son vistas independientes. Los enlaces `#mi-horario` y `#pensum-interactivo` bajan directamente a las herramientas integradas debajo del PDF correspondiente. Se cargan cuando se visita esa vista; los enlaces a las herramientas independientes siguen funcionando.
 
 Mi horario calcula el boceto desde las materias aprobadas, las confirmaciones especiales y la mención del pensum. Incluye materias no aprobadas cuyos requisitos están cumplidos; los correquisitos deben poder cursarse simultáneamente. Si el PDF no contiene un horario o no se encuentra una combinación compatible, mantiene la materia como pendiente de asignar. Los cambios manuales se conservan como horario personalizado y no son sustituidos por el avance: al aplicar el boceto se guarda una copia recuperable del horario de trabajo. Las propuestas guardadas por nombre permanecen intactas.
+
+En el mapa curricular, los colores y etiquetas de las conexiones distinguen prerrequisitos, materias que habilita la seleccionada y correquisitos; el borde izquierdo conserva el color del estado académico. La etiqueta «Flotante» identifica asignaturas con condiciones especiales de avance (cantidad de materias aprobadas o áreas de formación), sin modificar sus reglas.

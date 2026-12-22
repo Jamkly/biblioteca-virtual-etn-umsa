@@ -9,6 +9,18 @@ export function requirements(code,t,data){
  const pre=data.requires[code]||[];
  return {pre:code==='ETN-1039'&&t==='sistemas'?[]:pre,co:code==='ETN-1039'&&t==='sistemas'?pre:[],special:data.special[code]};
 }
+// Direct curricular links are different from special requirements based on overall progress.
+export function courseRelations(selected,t,subjects,data){
+ const r=requirements(selected,t,data),p=plan(subjects,t);
+ const unlocks=[],parallel=[];
+ for(const s of p){
+  if(s.code===selected)continue;
+  const next=requirements(s.code,t,data);
+  if(next.pre.includes(selected))unlocks.push(s.code);
+  if(next.co.includes(selected))parallel.push(s.code);
+ }
+ return {prerequisites:r.pre,corequisites:r.co,unlocks,parallel};
+}
 function baseStatus(code,t,subjects,data,progress,confirmed){
  const r=requirements(code,t,data), passed=subjects.filter(s=>progress[s.code]==='passed');
  const approved=passed.length, specialized=passed.filter(s=>s.mentions&&semester(s,t)>=7&&semester(s,t)<=9&&!['ETN-840','REC-92'].includes(s.code)).length;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {plan,requirements,status,overlaps,conflicts,metrics,layout,solve,eligibleCourses,draftSchedule} from './site/herramientas/logic.mjs';
+import {plan,requirements,status,overlaps,conflicts,metrics,layout,solve,eligibleCourses,draftSchedule,courseRelations} from './site/herramientas/logic.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
 const {subjects}=read('./catalog.config.json');
 const rules=read('./site/herramientas/datos/requisitos.json');
@@ -40,3 +40,18 @@ assert(co.includes('ETN-921')&&co.includes('ETN-1039'));
 const partial=draftSchedule(['ETN-506','ETN-601','FIS-100'],sessions);
 assert(partial.missing.includes('FIS-100'));assert.equal(conflicts(partial.sessions).length,0);assert(partial.sessions.some(s=>s.code==='ETN-601'));
 console.log('Boceto: aprobadas, materias habilitadas, correquisitos y horarios parciales: OK.');
+
+// Direct links respect the chosen mention; special conditions never become fake graph links.
+for(const track of ['control','telecomunicaciones','sistemas']){
+ const r=courseRelations('ETN-506',track,subjects,rules);
+ assert.deepEqual(r.prerequisites,['MAT-315']);
+ for(const code of ['ETN-702','ETN-703','ETN-806'])assert(r.unlocks.includes(code));
+ assert(!r.unlocks.includes('ETN-1040'));
+ const floating=plan(subjects,track).filter(s=>requirements(s.code,track,rules).special).map(s=>s.code);
+ assert.deepEqual(floating.sort(),['ETN-340','ETN-640','ETN-840','ETN-906','ETN-1040','REC-92'].sort());
+}
+assert(courseRelations('ETN-921','control',subjects,rules).unlocks.includes('ETN-1039'));
+assert(!courseRelations('ETN-921','sistemas',subjects,rules).unlocks.includes('ETN-1039'));
+assert(courseRelations('ETN-921','sistemas',subjects,rules).parallel.includes('ETN-1039'));
+assert(courseRelations('ETN-1039','sistemas',subjects,rules).corequisites.includes('ETN-921'));
+console.log('Relaciones directas por mención, correquisitos y materias flotantes: OK.');

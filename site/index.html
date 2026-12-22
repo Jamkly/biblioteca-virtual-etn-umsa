@@ -9,10 +9,10 @@
   <script>
     (() => {
       const root = document.documentElement;
-      const aliases={recursos:'inicio',explorar:'materias','mi-horario':'horarios','pensum-interactivo':'pensum'};
+      const aliases={'mi-horario':'horarios','pensum-interactivo':'pensum'};
       const requested=location.hash.slice(1);
       const page=aliases[requested]||requested;
-      root.dataset.page=['inicio','materias','catalogo','horarios','pensum','colabora'].includes(page)?page:(new URL(location.href).searchParams.has('materia')?'catalogo':'inicio');
+      root.dataset.page=['horarios','pensum'].includes(page)?page:'inicio';
       try {
         const theme=localStorage.getItem('etn-theme');
         if(['light','dark','violet','pcb','amber'].includes(theme))root.dataset.theme=theme;
@@ -141,18 +141,18 @@
       <iframe id="scheduleTool" data-src="/herramientas/horarios/?embed=1" title="Mi horario personalizado" loading="lazy"></iframe>
       <noscript><a href="/herramientas/horarios/">Abrir Mi horario</a></noscript>
     </section>
-    <div class="workspace" id="explorar" data-library-route>
-      <section data-route="materias" id="materias" class="subjects panel" aria-labelledby="subjects-title">
+    <div class="workspace" id="explorar" data-route="inicio">
+      <section id="materias" class="subjects panel" aria-labelledby="subjects-title">
         <div class="section-heading">
           <div><p class="overline" id="planName">PLAN DE ESTUDIOS</p><h2 id="subjects-title">Encuentra tu semestre</h2></div><a class="text-button source-pensum" href="#pensum">Ver pensum ↗</a>
         </div>
         <div class="mention-filter main-mention"><div><label for="mentionFilter">Mención</label><select id="mentionFilter"><option value="">Todas las menciones</option><option value="control">Control</option><option value="telecomunicaciones">Telecomunicaciones</option><option value="sistemas">Sistemas de Computación</option></select></div><p id="mentionNote">Los semestres 1.º a 6.º son comunes a las tres menciones.</p></div>
-        <div class="route-search"><label for="subjectSearch">Buscar materia</label><input type="search" id="subjectSearch" placeholder="Nombre o sigla…"><a class="text-button" href="#catalogo">Ir a documentos →</a></div><div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
+        <div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
         <div class="semester-signal-wrap" aria-hidden="true"><svg id="semesterSignal" class="semester-signal" preserveAspectRatio="none"><path id="semesterSignalPath" /></svg><span>SEÑAL · SEMESTRE SELECCIONADO</span></div>
         <div class="subject-toolbar"><div><h3 id="subjectListTitle">Materias con recursos</h3><span class="count" id="subjectMatches"></span></div><label class="available-toggle"><input type="checkbox" id="availableOnly" checked> Solo con material o programa</label><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>
         <div class="subject-list" id="subjectGrid"></div>
       </section>
-      <section data-route="catalogo" id="catalogo" class="catalog panel" aria-labelledby="catalog-title">
+      <section id="catalogo" class="catalog panel" aria-labelledby="catalog-title">
         <div class="catalog-banner">
           <div class="catalog-banner-content"><p class="overline" id="catalogContext">TODOS LOS SEMESTRES</p><h2 id="catalog-title" tabindex="-1">Biblioteca de documentos</h2><p id="catalogSubtitle">Consulta y descarga los recursos disponibles.</p></div>
           <div class="catalog-banner-side"><span class="count" id="resultCount" role="status" aria-live="polite"></span><button type="button" id="shareSubject" class="secondary" hidden>Copiar enlace ↗</button></div>
@@ -178,7 +178,7 @@
           </details>
         </section>
         <div id="subjectCategories" class="subject-categories" hidden></div>
-        <div class="route-search"><label for="catalogSearch">Buscar</label><input type="search" id="catalogSearch" placeholder="Materia o documento…"><a class="text-button" href="#materias">← Explorar semestres</a></div><div class="filters">
+        <div class="filters">
           <label>Materia<select id="subjectFilter"><option value="">Todas las materias</option></select></label>
           <label>Tipo de recurso<select id="typeFilter"><option value="">Todos los tipos</option></select></label>
           <label>Ordenar<select id="sort"><option value="name">Nombre (A–Z)</option><option value="reverse">Nombre (Z–A)</option><option value="size">Mayor tamaño</option></select></label>
@@ -229,8 +229,8 @@
       <iframe id="pensumTool" data-src="/herramientas/pensum/?embed=1" title="Pensum interactivo" loading="lazy"></iframe>
       <noscript><a href="/herramientas/pensum/">Abrir pensum interactivo</a></noscript>
     </section>
-    <section data-route="colabora" class="contributors" aria-labelledby="contributors-title"><div class="section-heading"><div><p class="overline">HECHO POR ESTUDIANTES</p><h2 id="contributors-title">Contribuidores</h2></div></div><div class="contributors-grid"><article><span>01 · CONTRIBUIDOR</span><h3>Ramiro Nina Yujra</h3><p>Biblioteca estudiantil</p></article><article><span>02 · CONTRIBUIDOR</span><h3>Benjamin Gabriel Mamani Villca</h3><p>Biblioteca estudiantil</p></article><article><span>03 · CONTRIBUIDORA</span><h3>Alejandra Heidi Escobar Mamani</h3><p>Biblioteca estudiantil</p></article></div></section>
-    <section data-route="colabora" id="colabora" class="collab">
+    <section data-route="inicio" class="contributors" aria-labelledby="contributors-title"><div class="section-heading"><div><p class="overline">HECHO POR ESTUDIANTES</p><h2 id="contributors-title">Contribuidores</h2></div></div><div class="contributors-grid"><article><span>01 · CONTRIBUIDOR</span><h3>Ramiro Nina Yujra</h3><p>Biblioteca estudiantil</p></article><article><span>02 · CONTRIBUIDOR</span><h3>Benjamin Gabriel Mamani Villca</h3><p>Biblioteca estudiantil</p></article><article><span>03 · CONTRIBUIDORA</span><h3>Alejandra Heidi Escobar Mamani</h3><p>Biblioteca estudiantil</p></article></div></section>
+    <section data-route="inicio" id="colabora" class="collab">
       <div><h2>Construyamos la biblioteca entre todos.</h2><p>Comparte material propio o autorizado con los responsables del repositorio.</p></div>
       <a href="https://github.com/Jamkly/biblioteca-virtual-etn-umsa/issues/new" target="_blank" rel="noopener noreferrer" class="secondary">Proponer material <span aria-hidden="true">↗</span></a>
     </section>

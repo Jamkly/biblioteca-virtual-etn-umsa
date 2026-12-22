@@ -152,16 +152,13 @@ main#inicio,.footer{position:relative;z-index:1}
 @media(max-width:1050px){.nav{height:auto;min-height:0;flex-wrap:wrap;padding-block:12px;gap:10px}.nav nav{order:3;flex:1 0 100%;justify-content:space-between}}
 @media(max-width:560px){.nav nav{justify-content:flex-start;gap:8px 15px;flex-wrap:wrap}.tools-nav summary{padding:8px 0}.tools-nav-dropdown{right:auto;left:0}.tools-section-actions{justify-content:flex-start;gap:6px 12px}.tool-shortcut{font-size:12px}}
 
-/* Navegación por vistas: las herramientas se integran debajo de sus PDF. */
-html[data-page="inicio"] [data-route]:not([data-route="inicio"]),html[data-page="materias"] [data-route]:not([data-route="materias"]),html[data-page="catalogo"] [data-route]:not([data-route="catalogo"]),html[data-page="horarios"] [data-route]:not([data-route="horarios"]),html[data-page="pensum"] [data-route]:not([data-route="pensum"]),html[data-page="colabora"] [data-route]:not([data-route="colabora"]){display:none!important}
-html[data-page]:not([data-page="materias"]):not([data-page="catalogo"]) [data-library-route]{display:none!important}
+/* Inicio, semestres y documentos forman una única vista; solo horarios y pensum son independientes. */
+html[data-page="inicio"] [data-route]:not([data-route="inicio"]),html[data-page="horarios"] [data-route]:not([data-route="horarios"]),html[data-page="pensum"] [data-route]:not([data-route="pensum"]){display:none!important}
 html[data-page]:not([data-page="inicio"]) .content-shell{padding-top:26px;min-height:calc(100vh - 190px)}
-html[data-page="materias"] .workspace,html[data-page="catalogo"] .workspace,html[data-page="horarios"] .schedules,html[data-page="pensum"] .schedules{margin-top:0}
-html[data-page="materias"] .subjects,html[data-page="catalogo"] .catalog{margin-top:0}
+html[data-page="horarios"] .schedules,html[data-page="pensum"] .schedules{margin-top:0}
 html[data-page="inicio"] .resources{grid-template-columns:repeat(2,minmax(0,1fr))}
 .embedded-tool{margin:28px 0 12px;scroll-margin-top:100px}
 .embedded-tool iframe{width:100%;height:800px;display:block;border:0;background:transparent}
-.route-search{display:flex;align-items:center;gap:12px;margin:12px 0 16px;flex-wrap:wrap}.route-search label{font-size:13px;font-weight:700;color:var(--muted)}.route-search input{min-width:140px;flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--ink);font:inherit}
 .nav nav .semester-quick{padding:8px 4px;margin-left:-19px;font-size:18px;line-height:1}
 @media(max-width:1350px){.nav nav .semester-quick{margin-left:-10px}}
-@media(max-width:600px){html[data-page="inicio"] .resources{grid-template-columns:1fr}.embedded-tool{margin-top:20px}.route-search input{flex-basis:65%}.nav nav .semester-quick{margin-left:-11px}}
+@media(max-width:600px){html[data-page="inicio"] .resources{grid-template-columns:1fr}.embedded-tool{margin-top:20px}.nav nav .semester-quick{margin-left:-11px}}
