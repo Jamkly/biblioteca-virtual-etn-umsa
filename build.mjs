@@ -135,3 +135,9 @@ for(const subject of subjects.values()) (subject.programs??=[]).sort((a,b)=>Numb
 const catalog={plan:config.plan,mentions:config.mentions,subjects:[...subjects.values()],documents};
 await writeFile(join(out,'assets','catalog.js'),'window.ETN_CATALOG = '+JSON.stringify(catalog,null,2)+';\n');
 console.log('Catálogo generado: '+catalog.subjects.length+' materias, '+documents.length+' documentos, '+programs.length+' programas analíticos en '+catalog.subjects.filter(s=>s.programs.length).length+' materias.');
+// Datos mínimos para las herramientas, sin descargar el catálogo completo de documentos.
+await mkdir(join(out,'herramientas','datos'),{recursive:true});
+await writeFile(join(out,'herramientas','datos','materias.json'),JSON.stringify({
+  mentions:catalog.mentions,
+  subjects:catalog.subjects.filter(s=>s.semester).map(({code,name,semester,mentions,names,practiceHours,programs})=>({code,name,semester,mentions,names,practiceHours,hasProgram:programs.length>0}))
+}));

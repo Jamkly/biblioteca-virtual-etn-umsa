@@ -42,6 +42,7 @@
         <a href="#catalogo">Documentos</a>
         <a href="#horarios">Horarios</a>
         <a href="#pensum">Pensum</a>
+        <details class="tools-nav"><summary>Herramientas <span aria-hidden="true">⌄</span></summary><div class="tools-nav-dropdown"><a href="./herramientas/pensum/">Pensum interactivo</a><a href="./herramientas/horarios/">Mi horario</a></div></details>
       </nav>
       <div class="nav-tools">
         <button id="appearanceToggle" class="appearance-toggle" type="button" aria-label="Apariencia y visualización" aria-haspopup="dialog" title="Apariencia y visualización">
@@ -126,7 +127,7 @@
       </a>
     </section>
     <section id="horarios" class="schedules panel" aria-labelledby="schedules-title">
-      <div class="section-heading"><div><p class="overline">I / 2026 · TEORÍA Y LABORATORIO</p><h2 id="schedules-title">Horarios por semestre</h2></div><a class="text-button" id="scheduleDownload" download="Horario-UMSA-2026.pdf" href="./horarios/horarios-I-2026.pdf">Descargar horario ↧</a></div>
+      <div class="section-heading"><div><p class="overline">I / 2026 · TEORÍA Y LABORATORIO</p><h2 id="schedules-title">Horarios por semestre</h2></div><div class="tools-section-actions"><a class="tool-shortcut" href="./herramientas/horarios/">Crear mi horario ↗</a><a class="text-button" id="scheduleDownload" download="Horario-UMSA-2026.pdf" href="./horarios/horarios-I-2026.pdf">Descargar horario ↧</a></div></div>
       <p class="schedule-intro">Consulta los últimos horarios proporcionados de Ingeniería Electrónica. Elige el semestre y, si corresponde, la mención.</p>
       <div class="schedule-controls"><div class="schedule-term-picker"><label for="scheduleTerm">Semestre</label><select id="scheduleTerm"><option value="1">1.º semestre</option><option value="2">2.º semestre</option><option value="3">3.º semestre</option><option value="4">4.º semestre</option><option value="5">5.º semestre</option><option value="6">6.º semestre</option><option value="7">7.º semestre</option><option value="8">8.º semestre</option><option value="9">9.º semestre</option><option value="10">10.º semestre</option></select></div><div class="schedule-term-picker" id="scheduleTrackWrap" hidden><label for="scheduleTrack">Mención</label><select id="scheduleTrack"><option value="control">Control</option><option value="computacion">Sistemas de Computación</option><option value="telecom">Telecomunicaciones</option></select></div><span class="schedule-current" id="scheduleCurrent">1.º semestre</span></div>
       <div class="schedule-viewer"><div class="schedule-loading" id="scheduleLoading">Cargando horario…</div><canvas id="scheduleCanvas" role="img" aria-label="Horario semanal del semestre seleccionado"></canvas></div>
@@ -193,7 +194,7 @@
     <section id="pensum" class="schedules pensum panel" aria-labelledby="pensum-title">
       <div class="section-heading">
         <div><p class="overline">INGENIERÍA ELECTRÓNICA · UMSA</p><h2 id="pensum-title">Plan de estudios</h2></div>
-        <a class="text-button" href="./pensum/plan-de-estudios.pdf" download="Plan-de-estudios-ETN.pdf">Descargar pensum ↧</a>
+        <div class="tools-section-actions"><a class="tool-shortcut" href="./herramientas/pensum/">Explorar pensum interactivo ↗</a><a class="text-button" href="./pensum/plan-de-estudios.pdf" download="Plan-de-estudios-ETN.pdf">Descargar pensum ↧</a></div>
       </div>
       <p class="schedule-intro">Consulta las asignaturas, horas y prerrequisitos del documento original, incluidos los semestres comunes y las tres menciones.</p>
       <div class="schedule-controls pensum-controls">

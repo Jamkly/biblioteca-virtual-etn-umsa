@@ -1,0 +1,2629 @@
+{
+  "term": "I / 2026",
+  "source": "/horarios/horarios-I-2026.pdf",
+  "sourceSha": "484a792afdf751b075011d9eccbcca45f3fa4794",
+  "rowsRead": 268,
+  "sessions": [
+    {
+      "id": "s-6a91657a755b",
+      "code": "ETN-1000",
+      "group": "A",
+      "day": 0,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Nava",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        11
+      ]
+    },
+    {
+      "id": "s-e27a778c6d46",
+      "code": "ETN-1000",
+      "group": "A",
+      "day": 1,
+      "start": 570,
+      "end": 750,
+      "teacher": "Aux. Choque",
+      "room": "Lab. Control",
+      "kind": "auxiliar",
+      "pages": [
+        11
+      ]
+    },
+    {
+      "id": "s-83eace807479",
+      "code": "ETN-1000",
+      "group": "A",
+      "day": 2,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Nava",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        11
+      ]
+    },
+    {
+      "id": "s-34a1b32be395",
+      "code": "ETN-1001",
+      "group": "A",
+      "day": 0,
+      "start": 885,
+      "end": 975,
+      "teacher": "Ing. Contreras",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "id": "s-9d9560917810",
+      "code": "ETN-1001",
+      "group": "A",
+      "day": 2,
+      "start": 885,
+      "end": 975,
+      "teacher": "Ing. Contreras",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "id": "s-f9a340cde3ff",
+      "code": "ETN-1010",
+      "group": "A",
+      "day": 1,
+      "start": 1050,
+      "end": 1140,
+      "teacher": "Ing. Tarquino",
+      "room": "Lab. Sistemas",
+      "kind": "teoria",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "id": "s-b139dea8d73b",
+      "code": "ETN-1010",
+      "group": "A",
+      "day": 2,
+      "start": 1005,
+      "end": 1095,
+      "teacher": "Ing. Tarquino",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "id": "s-3fdb86d886e3",
+      "code": "ETN-1011",
+      "group": "A",
+      "day": 4,
+      "start": 630,
+      "end": 720,
+      "teacher": "Ing. Caba",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-7c1d30ae2afa",
+      "code": "ETN-1011",
+      "group": "A",
+      "day": 4,
+      "start": 720,
+      "end": 810,
+      "teacher": "Ing. Caba",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-d0f8b559916f",
+      "code": "ETN-1011",
+      "group": "A",
+      "day": 4,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Paravicini",
+      "room": "Lab. Tele",
+      "kind": "practica",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-ae294979c025",
+      "code": "ETN-1012",
+      "group": "A",
+      "day": 0,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Gutierrez",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "s-3c07062cdb77",
+      "code": "ETN-1012",
+      "group": "A",
+      "day": 1,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Gutierrez",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "s-7833f62e18a2",
+      "code": "ETN-1015",
+      "group": "A",
+      "day": 1,
+      "start": 750,
+      "end": 930,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-260032602542",
+      "code": "ETN-1015",
+      "group": "A",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-ad41e6901687",
+      "code": "ETN-1015",
+      "group": "A",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-6f52d73f4905",
+      "code": "ETN-1015",
+      "group": "B",
+      "day": 1,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Laura",
+      "room": "Lab. Sistemas",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-e1db336317b6",
+      "code": "ETN-1015",
+      "group": "B",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Laura",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-4f8ab713381d",
+      "code": "ETN-1015",
+      "group": "B",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Laura",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-763e6069f09d",
+      "code": "ETN-1016",
+      "group": "A",
+      "day": 0,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Campero",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-ea780d21f153",
+      "code": "ETN-1016",
+      "group": "A",
+      "day": 1,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Campero",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-49134951187a",
+      "code": "ETN-1022",
+      "group": "A",
+      "day": 5,
+      "start": 480,
+      "end": 660,
+      "teacher": "Ing. Paravicini",
+      "room": "Lab. Sistemas",
+      "kind": "teoria",
+      "pages": [
+        10
+      ]
+    },
+    {
+      "id": "s-60370a098dc2",
+      "code": "ETN-1024",
+      "group": "A",
+      "day": 0,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Campero",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-e889c9155cc0",
+      "code": "ETN-1024",
+      "group": "A",
+      "day": 1,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Campero",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-266452bfe8cd",
+      "code": "ETN-1034",
+      "group": "A",
+      "day": 0,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Nava",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        13
+      ]
+    },
+    {
+      "id": "s-88ebc30b00d8",
+      "code": "ETN-1034",
+      "group": "A",
+      "day": 1,
+      "start": 570,
+      "end": 720,
+      "teacher": "Ing. Nava",
+      "room": "Lab. Control",
+      "kind": "practica",
+      "pages": [
+        13
+      ]
+    },
+    {
+      "id": "s-9bff6a3eaf16",
+      "code": "ETN-1034",
+      "group": "A",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Nava",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        13
+      ]
+    },
+    {
+      "id": "s-273b1c4c0a1c",
+      "code": "ETN-1036",
+      "group": "A",
+      "day": 2,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "s-c6b2e27db1a2",
+      "code": "ETN-1036",
+      "group": "A",
+      "day": 4,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "s-ff2159cb629f",
+      "code": "ETN-1037",
+      "group": "A",
+      "day": 0,
+      "start": 480,
+      "end": 660,
+      "teacher": "Ing. Jurado",
+      "room": "Sala Comp.",
+      "kind": "practica",
+      "pages": [
+        13
+      ]
+    },
+    {
+      "id": "s-e461e2378d2f",
+      "code": "ETN-1037",
+      "group": "A",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Jurado",
+      "room": "Lab. Tele",
+      "kind": "teoria",
+      "pages": [
+        13
+      ]
+    },
+    {
+      "id": "s-62e6e9c1dd21",
+      "code": "ETN-1037",
+      "group": "A",
+      "day": 4,
+      "start": 555,
+      "end": 645,
+      "teacher": "Ing. Jurado",
+      "room": "Lab. Tele",
+      "kind": "teoria",
+      "pages": [
+        13
+      ]
+    },
+    {
+      "id": "s-c78df7ecb9f0",
+      "code": "ETN-1038",
+      "group": "A",
+      "day": 0,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Campero",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-a7a5e7957cc6",
+      "code": "ETN-1038",
+      "group": "A",
+      "day": 0,
+      "start": 810,
+      "end": 1020,
+      "teacher": "Ing. Campero",
+      "room": "Lab. Tele",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-6a7281ab150c",
+      "code": "ETN-1038",
+      "group": "A",
+      "day": 0,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Campero",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-c8a2ffc05b00",
+      "code": "ETN-1038",
+      "group": "A",
+      "day": 3,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Campero",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-6b6add950334",
+      "code": "ETN-1038",
+      "group": "A",
+      "day": 3,
+      "start": 1050,
+      "end": 1170,
+      "teacher": "Aux. Pacheco",
+      "room": "Aula 306",
+      "kind": "auxiliar",
+      "pages": [
+        15
+      ]
+    },
+    {
+      "id": "s-f5f3f58f2723",
+      "code": "ETN-1039",
+      "group": "A",
+      "day": 2,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Amestegui",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "s-9820e0983033",
+      "code": "ETN-1039",
+      "group": "A",
+      "day": 4,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        11,
+        13
+      ]
+    },
+    {
+      "id": "s-236bd122677a",
+      "code": "ETN-1040",
+      "group": "A",
+      "day": 1,
+      "start": 660,
+      "end": 750,
+      "teacher": "Ing. Campero",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-66f95089f875",
+      "code": "ETN-1040",
+      "group": "A",
+      "day": 3,
+      "start": 555,
+      "end": 645,
+      "teacher": "Ing. Campero",
+      "room": "Aula Doc.",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-d5a14a0b95f0",
+      "code": "ETN-1040",
+      "group": "B",
+      "day": 0,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Caba",
+      "room": "Aula Doc.",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-62b97f8a831d",
+      "code": "ETN-1040",
+      "group": "B",
+      "day": 0,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Caba",
+      "room": "Aula Doc.",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-3be828ffbe68",
+      "code": "ETN-1040",
+      "group": "C",
+      "day": 3,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Jurado",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-7e8581dd11ae",
+      "code": "ETN-1040",
+      "group": "C",
+      "day": 4,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Jurado",
+      "room": "Lab. Tele",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-ab53ad64f3d4",
+      "code": "ETN-1040",
+      "group": "D",
+      "day": 1,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. León",
+      "room": "Aula Doc.",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-d07db8ec0dab",
+      "code": "ETN-1040",
+      "group": "D",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. León",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-0006e71906ed",
+      "code": "ETN-1040",
+      "group": "E",
+      "day": 0,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Nava",
+      "room": "Aula Doc.",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-04c4420e6ef5",
+      "code": "ETN-1040",
+      "group": "E",
+      "day": 2,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Nava",
+      "room": "Aula Doc.",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-984b44fcb160",
+      "code": "ETN-1040",
+      "group": "F",
+      "day": 0,
+      "start": 960,
+      "end": 1080,
+      "teacher": "Ing. Valle",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-415e9abf4ce6",
+      "code": "ETN-1040",
+      "group": "F",
+      "day": 5,
+      "start": 600,
+      "end": 720,
+      "teacher": "Ing. Valle",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-2e50ecc924cb",
+      "code": "ETN-1050",
+      "group": "A",
+      "day": 0,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Callisaya",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "id": "s-9a77656689a7",
+      "code": "ETN-1050",
+      "group": "A",
+      "day": 1,
+      "start": 750,
+      "end": 930,
+      "teacher": "Ing. Miranda",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "id": "s-27f693a0726c",
+      "code": "ETN-1050",
+      "group": "A",
+      "day": 4,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Callisaya",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        14
+      ]
+    },
+    {
+      "id": "s-745e06dde221",
+      "code": "ETN-2000",
+      "group": "A",
+      "day": 5,
+      "start": 420,
+      "end": 630,
+      "teacher": "Ing. Flores",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        17
+      ]
+    },
+    {
+      "id": "s-080fea15d838",
+      "code": "ETN-302",
+      "group": "A",
+      "day": 1,
+      "start": 990,
+      "end": 1110,
+      "teacher": "Aux. Valenzuela",
+      "room": "Aula 307",
+      "kind": "auxiliar",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-2c251923f671",
+      "code": "ETN-302",
+      "group": "A",
+      "day": 2,
+      "start": 660,
+      "end": 750,
+      "teacher": "Ing. Aguilera",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-4a57b7a86b23",
+      "code": "ETN-302",
+      "group": "A",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Aguilera",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-fa90a413f7f8",
+      "code": "ETN-302",
+      "group": "B",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Aguilera",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-ec883a6473a5",
+      "code": "ETN-302",
+      "group": "B",
+      "day": 2,
+      "start": 870,
+      "end": 990,
+      "teacher": "Aux. Chambi",
+      "room": "Lab. Sistemas",
+      "kind": "auxiliar",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-01f936e58ac3",
+      "code": "ETN-302",
+      "group": "B",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Aguilera",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-1ba51e629ffd",
+      "code": "ETN-307",
+      "group": "A",
+      "day": 1,
+      "start": 675,
+      "end": 765,
+      "teacher": "Lic. Zota",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-b350e0080faa",
+      "code": "ETN-307",
+      "group": "A",
+      "day": 2,
+      "start": 765,
+      "end": 855,
+      "teacher": "Lic. Zota",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-369e05da6a69",
+      "code": "ETN-307",
+      "group": "A",
+      "day": 3,
+      "start": 870,
+      "end": 990,
+      "teacher": "Aux. Mamani",
+      "room": "Aula 305",
+      "kind": "auxiliar",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-4b47a088cbb1",
+      "code": "ETN-307",
+      "group": "A",
+      "day": 4,
+      "start": 900,
+      "end": 1080,
+      "teacher": "Ing. Mamani",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-913da30b9d23",
+      "code": "ETN-307",
+      "group": "B",
+      "day": 2,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Huanca",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-afe891220dfa",
+      "code": "ETN-307",
+      "group": "B",
+      "day": 4,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Huanca",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-078bec9fe9b9",
+      "code": "ETN-340",
+      "group": "A",
+      "day": 1,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Quiroga",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-814d8722a2d8",
+      "code": "ETN-340",
+      "group": "A",
+      "day": 4,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Quiroga",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-a693f6727fe4",
+      "code": "ETN-340",
+      "group": "B",
+      "day": 1,
+      "start": 450,
+      "end": 540,
+      "teacher": "Ing. Flores",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-e45d2bb6e8b1",
+      "code": "ETN-340",
+      "group": "B",
+      "day": 3,
+      "start": 450,
+      "end": 540,
+      "teacher": "Ing. Flores",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-98be5b1d0a33",
+      "code": "ETN-401",
+      "group": "A",
+      "day": 1,
+      "start": 450,
+      "end": 540,
+      "teacher": "Ing. Rosas",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "id": "s-bb0148da694d",
+      "code": "ETN-401",
+      "group": "A",
+      "day": 2,
+      "start": 870,
+      "end": 960,
+      "teacher": "Ing. Rosas",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "id": "s-63d0dad1eb87",
+      "code": "ETN-401",
+      "group": "A",
+      "day": 2,
+      "start": 1080,
+      "end": 1200,
+      "teacher": "Aux. Machaca",
+      "room": "Aula 306",
+      "kind": "auxiliar",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "id": "s-6f58551de54f",
+      "code": "ETN-402",
+      "group": "A",
+      "day": 0,
+      "start": 690,
+      "end": 780,
+      "teacher": "Ing. Tarquino",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-e77bdae983d2",
+      "code": "ETN-402",
+      "group": "A",
+      "day": 1,
+      "start": 870,
+      "end": 960,
+      "teacher": "Ing. Tarquino",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-d73ed603dfb1",
+      "code": "ETN-404",
+      "group": "A",
+      "day": 1,
+      "start": 960,
+      "end": 1080,
+      "teacher": "Ing. Uberhuaga",
+      "room": "Aula Elt",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-2469f46e6b2a",
+      "code": "ETN-404",
+      "group": "A",
+      "day": 2,
+      "start": 930,
+      "end": 1020,
+      "teacher": "Ing. Uberhuaga",
+      "room": "Aula Elt",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-4f84a3a8e43a",
+      "code": "ETN-404",
+      "group": "A",
+      "day": 4,
+      "start": 600,
+      "end": 780,
+      "teacher": "Ing. Tarqui",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-d55d6aded051",
+      "code": "ETN-404",
+      "group": "B",
+      "day": 1,
+      "start": 1080,
+      "end": 1260,
+      "teacher": "Ing. Harriague",
+      "room": "Aula Elt",
+      "kind": "practica",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-b12f4a00c491",
+      "code": "ETN-406",
+      "group": "A",
+      "day": 2,
+      "start": 870,
+      "end": 960,
+      "teacher": "Ing. Vicente",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-23f9affee3da",
+      "code": "ETN-406",
+      "group": "A",
+      "day": 4,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Vicente",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-883d4733e4c9",
+      "code": "ETN-406",
+      "group": "B",
+      "day": 0,
+      "start": 480,
+      "end": 570,
+      "teacher": "Ing. Aguilera",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-776ba64e58ff",
+      "code": "ETN-406",
+      "group": "B",
+      "day": 2,
+      "start": 990,
+      "end": 1080,
+      "teacher": "Ing. Aguilera",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        3
+      ]
+    },
+    {
+      "id": "s-60d55752843a",
+      "code": "ETN-501",
+      "group": "A",
+      "day": 1,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Busch",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-8f0f79b9c216",
+      "code": "ETN-501",
+      "group": "A",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Busch",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-34e494fa358a",
+      "code": "ETN-502",
+      "group": "A",
+      "day": 3,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Torrez",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-ad7503541951",
+      "code": "ETN-502",
+      "group": "A",
+      "day": 4,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Torrez",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-6e8e5f117ae8",
+      "code": "ETN-503",
+      "group": "A",
+      "day": 0,
+      "start": 1050,
+      "end": 1230,
+      "teacher": "Ing. Choque",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-76a010c52f82",
+      "code": "ETN-503",
+      "group": "A",
+      "day": 2,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Choque",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-6d7221456efd",
+      "code": "ETN-503",
+      "group": "A",
+      "day": 3,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Choque",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-99b60c263020",
+      "code": "ETN-503",
+      "group": "B",
+      "day": 0,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-23f9fbda05d8",
+      "code": "ETN-503",
+      "group": "B",
+      "day": 1,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-a2af21609ea8",
+      "code": "ETN-503",
+      "group": "B",
+      "day": 3,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-37b725e162f2",
+      "code": "ETN-503",
+      "group": "B",
+      "day": 3,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Oropeza",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-cadffc5b1a5e",
+      "code": "ETN-503",
+      "group": "B",
+      "day": 3,
+      "start": 870,
+      "end": 960,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-a32185b198d5",
+      "code": "ETN-505",
+      "group": "A",
+      "day": 2,
+      "start": 675,
+      "end": 765,
+      "teacher": "Lic. Zota",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-f4f69754eec5",
+      "code": "ETN-505",
+      "group": "A",
+      "day": 3,
+      "start": 675,
+      "end": 765,
+      "teacher": "Lic. Zota",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-19188a0383b0",
+      "code": "ETN-505",
+      "group": "A",
+      "day": 4,
+      "start": 885,
+      "end": 1005,
+      "teacher": "Aux. Chino",
+      "room": "Aula 306",
+      "kind": "auxiliar",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-aa3fe3abf0e2",
+      "code": "ETN-506",
+      "group": "A",
+      "day": 1,
+      "start": 720,
+      "end": 840,
+      "teacher": "Aux. Plata",
+      "room": "Aula 308",
+      "kind": "auxiliar",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-a1b5cddab8a0",
+      "code": "ETN-506",
+      "group": "A",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Sanabria",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-2d8f269f5a9b",
+      "code": "ETN-506",
+      "group": "A",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Sanabria",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-4692335d896f",
+      "code": "ETN-507",
+      "group": "A",
+      "day": 4,
+      "start": 480,
+      "end": 570,
+      "teacher": "Lic. Medina",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "id": "s-b01612844d0c",
+      "code": "ETN-507",
+      "group": "A",
+      "day": 5,
+      "start": 480,
+      "end": 570,
+      "teacher": "Lic. Medina",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "id": "s-208de94f8392",
+      "code": "ETN-507",
+      "group": "B",
+      "day": 5,
+      "start": 480,
+      "end": 660,
+      "teacher": "Ing. Amusquivar",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "id": "s-82f051de633a",
+      "code": "ETN-601",
+      "group": "A",
+      "day": 0,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-7006023d28f8",
+      "code": "ETN-601",
+      "group": "A",
+      "day": 0,
+      "start": 1020,
+      "end": 1140,
+      "teacher": "Aux. Alvarez",
+      "room": "Aula 306",
+      "kind": "auxiliar",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-b5c83c937308",
+      "code": "ETN-601",
+      "group": "A",
+      "day": 2,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-b0d4318cdf8d",
+      "code": "ETN-601",
+      "group": "A",
+      "day": 2,
+      "start": 660,
+      "end": 780,
+      "teacher": "Aux. Bustillos",
+      "room": "Aula 308",
+      "kind": "auxiliar",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-9af7694d9336",
+      "code": "ETN-601",
+      "group": "A",
+      "day": 2,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Oropeza",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-3a1515114607",
+      "code": "ETN-601",
+      "group": "A",
+      "day": 2,
+      "start": 870,
+      "end": 960,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-470eb8c81b04",
+      "code": "ETN-601",
+      "group": "A",
+      "day": 4,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Oropeza",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-b1963c3050f2",
+      "code": "ETN-601",
+      "group": "B",
+      "day": 1,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Oropeza",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-8b379c613f5a",
+      "code": "ETN-603",
+      "group": "A",
+      "day": 0,
+      "start": 660,
+      "end": 780,
+      "teacher": "Ing. Rios",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-59e78474f2bb",
+      "code": "ETN-603",
+      "group": "A",
+      "day": 0,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Rios",
+      "room": "Lab. Sistemas",
+      "kind": "practica",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-c79482dd313c",
+      "code": "ETN-603",
+      "group": "A",
+      "day": 2,
+      "start": 1035,
+      "end": 1200,
+      "teacher": "Ing. Rios",
+      "room": "Aula Mtr",
+      "kind": "practica",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-e9404578b2ef",
+      "code": "ETN-603",
+      "group": "A",
+      "day": 3,
+      "start": 660,
+      "end": 780,
+      "teacher": "Ing. Rios",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-d4171c0465b5",
+      "code": "ETN-603",
+      "group": "A",
+      "day": 4,
+      "start": 660,
+      "end": 780,
+      "teacher": "Aux. Quispe",
+      "room": "Aula 307",
+      "kind": "auxiliar",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-4ca097a096c4",
+      "code": "ETN-606",
+      "group": "A",
+      "day": 1,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Balderrama",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-e3892fde5475",
+      "code": "ETN-606",
+      "group": "A",
+      "day": 1,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Balderrama",
+      "room": "Lab. Control",
+      "kind": "practica",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-1ef90b576013",
+      "code": "ETN-606",
+      "group": "A",
+      "day": 3,
+      "start": 480,
+      "end": 570,
+      "teacher": "Ing. Balderrama",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-ef0367790fb3",
+      "code": "ETN-607",
+      "group": "A",
+      "day": 1,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Mayori",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-62c3495142ce",
+      "code": "ETN-607",
+      "group": "A",
+      "day": 2,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Mayori",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "s-0d3c83984c12",
+      "code": "ETN-640",
+      "group": "A",
+      "day": 2,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Balderrama",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-ab32238da4ff",
+      "code": "ETN-640",
+      "group": "A",
+      "day": 3,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Balderrama",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-61cfea23b711",
+      "code": "ETN-702",
+      "group": "A",
+      "day": 0,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-2de02f4cd75f",
+      "code": "ETN-702",
+      "group": "A",
+      "day": 1,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Amestegui",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-209dbfe1f955",
+      "code": "ETN-702",
+      "group": "A",
+      "day": 3,
+      "start": 930,
+      "end": 1050,
+      "teacher": "Aux. Tambo",
+      "room": "Aula 306",
+      "kind": "auxiliar",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-16587907eb7d",
+      "code": "ETN-702",
+      "group": "A",
+      "day": 4,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Sanabria",
+      "room": "Lab. Control",
+      "kind": "practica",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-0a1b63371253",
+      "code": "ETN-703",
+      "group": "A",
+      "day": 0,
+      "start": 900,
+      "end": 990,
+      "teacher": "Ing. Cala",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-9e34aa88f4b2",
+      "code": "ETN-703",
+      "group": "A",
+      "day": 2,
+      "start": 900,
+      "end": 990,
+      "teacher": "Ing. Cala",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-af6da3681295",
+      "code": "ETN-703",
+      "group": "A",
+      "day": 3,
+      "start": 1050,
+      "end": 1230,
+      "teacher": "Ing. Condori",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-1b2cfedac28d",
+      "code": "ETN-704",
+      "group": "A",
+      "day": 1,
+      "start": 1020,
+      "end": 1140,
+      "teacher": "Aux. Espino",
+      "room": "Aula 306",
+      "kind": "auxiliar",
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "s-c38dcfa10dae",
+      "code": "ETN-704",
+      "group": "A",
+      "day": 3,
+      "start": 660,
+      "end": 750,
+      "teacher": "Ing. Borja",
+      "room": "Lab. Sistemas",
+      "kind": "teoria",
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "s-c2423efef3aa",
+      "code": "ETN-704",
+      "group": "A",
+      "day": 4,
+      "start": 660,
+      "end": 750,
+      "teacher": "Ing. Borja",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "s-d2736878fdb6",
+      "code": "ETN-704",
+      "group": "A",
+      "day": 5,
+      "start": 510,
+      "end": 690,
+      "teacher": "Ing. Borja",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "s-76979147faf5",
+      "code": "ETN-801",
+      "group": "A",
+      "day": 0,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Ramírez",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-54cb58aeef82",
+      "code": "ETN-801",
+      "group": "A",
+      "day": 0,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Ramírez",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-93fd12588710",
+      "code": "ETN-801",
+      "group": "A",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Ramírez",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-6d611b236921",
+      "code": "ETN-801",
+      "group": "A",
+      "day": 4,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Ramírez",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-f6a2f51423c5",
+      "code": "ETN-805",
+      "group": "A",
+      "day": 1,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Quiroga",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-f0ee203c46c7",
+      "code": "ETN-805",
+      "group": "A",
+      "day": 4,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Quiroga",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "id": "s-224bb4c850e3",
+      "code": "ETN-806",
+      "group": "A",
+      "day": 2,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Tarqui",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-adb9616f348d",
+      "code": "ETN-806",
+      "group": "A",
+      "day": 3,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Tarqui",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-ade152fce582",
+      "code": "ETN-806",
+      "group": "A",
+      "day": 4,
+      "start": 1020,
+      "end": 1140,
+      "teacher": "Aux. Bustillos",
+      "room": "Aula 305",
+      "kind": "auxiliar",
+      "pages": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "s-f2e9b95fe2b0",
+      "code": "ETN-814",
+      "group": "A",
+      "day": 0,
+      "start": 1050,
+      "end": 1140,
+      "teacher": "Ing. Tito",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "s-23b5d00a81b1",
+      "code": "ETN-814",
+      "group": "A",
+      "day": 2,
+      "start": 630,
+      "end": 810,
+      "teacher": "Ing. Tito",
+      "room": "Lab. Tele",
+      "kind": "practica",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "s-9c0c47a4ab33",
+      "code": "ETN-814",
+      "group": "A",
+      "day": 4,
+      "start": 450,
+      "end": 540,
+      "teacher": "Ing. Tito",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "s-b6eeb39ba3f1",
+      "code": "ETN-821",
+      "group": "A",
+      "day": 0,
+      "start": 660,
+      "end": 840,
+      "teacher": "Ing. León",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-031d2239981a",
+      "code": "ETN-821",
+      "group": "A",
+      "day": 0,
+      "start": 1050,
+      "end": 1140,
+      "teacher": "Ing. León",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-1e66a91e9677",
+      "code": "ETN-821",
+      "group": "A",
+      "day": 2,
+      "start": 660,
+      "end": 840,
+      "teacher": "Ing. León",
+      "room": "Lab. Etn",
+      "kind": "practica",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-3d25c961b6a3",
+      "code": "ETN-821",
+      "group": "A",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. León",
+      "room": "Aula 304",
+      "kind": "teoria",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-a7359d04cb22",
+      "code": "ETN-821",
+      "group": "A",
+      "day": 3,
+      "start": 780,
+      "end": 900,
+      "teacher": "Aux. Herrera",
+      "room": "Aula 307",
+      "kind": "auxiliar",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "s-8ee3f483c9db",
+      "code": "ETN-825",
+      "group": "A",
+      "day": 0,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. León",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "id": "s-248c3ee0b60e",
+      "code": "ETN-825",
+      "group": "A",
+      "day": 3,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. León",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "id": "s-3da3547d1b39",
+      "code": "ETN-832",
+      "group": "A",
+      "day": 2,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Balderrama",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "s-bc7bd178729c",
+      "code": "ETN-832",
+      "group": "A",
+      "day": 3,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Balderrama",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "s-d43193fc0f18",
+      "code": "ETN-832",
+      "group": "A",
+      "day": 3,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Balderrama",
+      "room": "Lab. Control",
+      "kind": "practica",
+      "pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "s-9d7030db84b7",
+      "code": "ETN-840",
+      "group": "A",
+      "day": 3,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Quiroga",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-361b7b15ff11",
+      "code": "ETN-840",
+      "group": "A",
+      "day": 4,
+      "start": 885,
+      "end": 975,
+      "teacher": "Ing. Quiroga",
+      "room": "Aula Mtr",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-4195771fe437",
+      "code": "ETN-902",
+      "group": "A",
+      "day": 0,
+      "start": 570,
+      "end": 660,
+      "teacher": "Ing. Nava",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "s-96e9a9519f13",
+      "code": "ETN-902",
+      "group": "A",
+      "day": 1,
+      "start": 540,
+      "end": 660,
+      "teacher": "Aux. Plata",
+      "room": "Lab. Control",
+      "kind": "auxiliar",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "s-0f09129e1278",
+      "code": "ETN-902",
+      "group": "A",
+      "day": 2,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Nava",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "s-f5b2585b8289",
+      "code": "ETN-903",
+      "group": "A",
+      "day": 2,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Sanabria",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-206236106b6d",
+      "code": "ETN-903",
+      "group": "A",
+      "day": 2,
+      "start": 1080,
+      "end": 1200,
+      "teacher": "Aux. Flores",
+      "room": "Aula 307",
+      "kind": "auxiliar",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-6f1fb688a53d",
+      "code": "ETN-903",
+      "group": "A",
+      "day": 3,
+      "start": 840,
+      "end": 1020,
+      "teacher": "Ing. Sanabria",
+      "room": "Sala Comp.",
+      "kind": "practica",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-8c55c7a78a68",
+      "code": "ETN-903",
+      "group": "A",
+      "day": 4,
+      "start": 465,
+      "end": 555,
+      "teacher": "Ing. Sanabria",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "id": "s-6b6008f1f283",
+      "code": "ETN-906",
+      "group": "A",
+      "day": 4,
+      "start": 1080,
+      "end": 1170,
+      "teacher": "Ing. Flores",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-193e10fceff2",
+      "code": "ETN-906",
+      "group": "A",
+      "day": 5,
+      "start": 630,
+      "end": 720,
+      "teacher": "Ing. Flores",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s-459641e7e23e",
+      "code": "ETN-911",
+      "group": "A",
+      "day": 0,
+      "start": 630,
+      "end": 810,
+      "teacher": "Ing. Aguilera",
+      "room": "Lab. Tele",
+      "kind": "practica",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "s-90e4c698f6d6",
+      "code": "ETN-911",
+      "group": "A",
+      "day": 4,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Mamani",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "s-9c7a9b487890",
+      "code": "ETN-911",
+      "group": "A",
+      "day": 5,
+      "start": 660,
+      "end": 750,
+      "teacher": "Ing. Mamani",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "s-b1c40f146c59",
+      "code": "ETN-913",
+      "group": "A",
+      "day": 0,
+      "start": 870,
+      "end": 1050,
+      "teacher": "Ing. Caceres",
+      "room": "Sala Comp.",
+      "kind": "practica",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "s-20f0285fe473",
+      "code": "ETN-913",
+      "group": "A",
+      "day": 1,
+      "start": 735,
+      "end": 825,
+      "teacher": "Ing. Caceres",
+      "room": "Aula 307",
+      "kind": "teoria",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "s-7e0b7226fb5f",
+      "code": "ETN-913",
+      "group": "A",
+      "day": 5,
+      "start": 555,
+      "end": 645,
+      "teacher": "Ing. Caceres",
+      "room": "Aula 305",
+      "kind": "teoria",
+      "pages": [
+        12
+      ]
+    },
+    {
+      "id": "s-39d7ee2fdac0",
+      "code": "ETN-921",
+      "group": "A",
+      "day": 2,
+      "start": 870,
+      "end": 1050,
+      "teacher": "Ing. Sanabria",
+      "room": "Sala Comp.",
+      "kind": "teoria",
+      "pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "s-734ff9e5cf54",
+      "code": "ETN-933",
+      "group": "A",
+      "day": 0,
+      "start": 660,
+      "end": 840,
+      "teacher": "Ing. Bustillos",
+      "room": "Lab. Control",
+      "kind": "practica",
+      "pages": [
+        10
+      ]
+    },
+    {
+      "id": "s-41fe0a8381cd",
+      "code": "ETN-933",
+      "group": "A",
+      "day": 2,
+      "start": 675,
+      "end": 765,
+      "teacher": "Ing. Laredo",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        10
+      ]
+    },
+    {
+      "id": "s-be89be7f7276",
+      "code": "ETN-933",
+      "group": "A",
+      "day": 4,
+      "start": 780,
+      "end": 870,
+      "teacher": "Ing. Laredo",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        10
+      ]
+    },
+    {
+      "id": "s-0d7eb6678787",
+      "code": "ETN-935",
+      "group": "A",
+      "day": 3,
+      "start": 660,
+      "end": 840,
+      "teacher": "Ing. Zambrana",
+      "room": "Aula 306",
+      "kind": "teoria",
+      "pages": [
+        13,
+        15
+      ]
+    },
+    {
+      "id": "s-a9a2062afe71",
+      "code": "REC-92",
+      "group": "A",
+      "day": 1,
+      "start": 945,
+      "end": 1035,
+      "teacher": "Ing. Villanueva",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "s-ad3ba885a0ab",
+      "code": "REC-92",
+      "group": "A",
+      "day": 3,
+      "start": 945,
+      "end": 1035,
+      "teacher": "Ing. Villanueva",
+      "room": "Aula 308",
+      "kind": "teoria",
+      "pages": [
+        13,
+        14,
+        15
+      ]
+    }
+  ]
+}

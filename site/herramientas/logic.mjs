@@ -1,0 +1,52 @@
+export const tracks={control:'Control',telecomunicaciones:'Telecomunicaciones',sistemas:'Sistemas de Computación'};
+export const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+export const semester=(s,t)=>s.mentions?s.mentions[t]||null:s.semester;
+export const name=(s,t)=>s.names?.[t]||s.name;
+export const plan=(subjects,t)=>subjects.filter(s=>semester(s,t)).sort((a,b)=>semester(a,t)-semester(b,t));
+export const minutes=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+export const overlaps=(a,b)=>a.day===b.day&&a.start<b.end&&b.start<a.end;
+export function requirements(code,t,data){
+ const pre=data.requires[code]||[];
+ return {pre:code==='ETN-1039'&&t==='sistemas'?[]:pre,co:code==='ETN-1039'&&t==='sistemas'?pre:[],special:data.special[code]};
+}
+export function status(code,t,subjects,data,progress,confirmed){
+ const r=requirements(code,t,data), passed=subjects.filter(s=>progress[s.code]==='passed');
+ const approved=passed.length, specialized=passed.filter(s=>s.mentions&&semester(s,t)>=7&&semester(s,t)<=9&&!['ETN-840','REC-92'].includes(s.code)).length;
+ let specialOk=true;
+ if(r.special)specialOk=r.special.manual?!!confirmed[code]:r.special.count?approved>=r.special.count:specialized>=r.special.mentionCount;
+ const available=r.pre.every(c=>progress[c]==='passed')&&specialOk;
+ const conditional=r.co.some(c=>progress[c]!=='passed'&&progress[c]!=='current');
+ return {state:progress[code]==='passed'?'passed':progress[code]==='current'?'current':!available?'locked':conditional?'conditional':'available',specialOk,approved,specialized,available,conditional};
+}
+export function conflicts(sessions){
+ const pairs=[];for(let i=0;i<sessions.length;i++)for(let j=i+1;j<sessions.length;j++)if(overlaps(sessions[i],sessions[j]))pairs.push([sessions[i],sessions[j]]);
+ return pairs;
+}
+export function metrics(sessions){
+ let time=0,gaps=0;for(let d=0;d<6;d++){const rows=sessions.filter(s=>s.day===d).sort((a,b)=>a.start-b.start);let end=null;for(const row of rows){if(end===null){time+=row.end-row.start;end=row.end;}else if(row.start>end){gaps+=row.start-end;time+=row.end-row.start;end=row.end;}else if(row.end>end){time+=row.end-end;end=row.end;}}}return {time,gaps};
+}
+export function layout(sessions){
+ const result=[];for(let d=0;d<6;d++){let batch=[],end=0;const finish=()=>{const cols=[];for(const s of batch){let i=cols.findIndex(n=>n<=s.start);if(i<0)i=cols.length;cols[i]=s.end;result.push({...s,col:i,cluster:batch});}for(const s of result.filter(s=>s.cluster===batch)){s.columns=cols.length;delete s.cluster;}batch=[];end=0;};
+ for(const r of sessions.filter(s=>s.day===d).sort((a,b)=>a.start-b.start||b.end-a.end)){if(batch.length&&r.start>=end)finish();batch.push(r);end=Math.max(end,r.end);}if(batch.length)finish();}return result;
+}
+export function choices(rows,includeAux=false){
+ const theory=rows.filter(r=>r.kind==='teoria'),practice=rows.filter(r=>r.kind==='practica'),aux=rows.filter(r=>r.kind==='auxiliar');
+ const groups=[...new Set(theory.map(r=>r.group))];if(!groups.length)groups.push(...new Set(rows.map(r=>r.group)));
+ const result=[];
+ for(const group of groups){
+ const base=theory.filter(r=>r.group===group);
+ const labs=practice.length?[...practice.filter(r=>r.group===group),...practice.filter(r=>r.group!==group)].map(r=>[r]):[[]];
+ const auxs=includeAux&&aux.length?[...aux.filter(r=>r.group===group),...aux.filter(r=>r.group!==group)].map(r=>[r]):[[]];
+ for(const lab of labs)for(const a of auxs){const set=[...base,...lab,...a];if(set.length&&!conflicts(set).length)result.push(set);}
+ }
+ return result;
+}
+export function solve(codes,all,fixed=[],includeAux=false,limit=30000){
+ if(conflicts(fixed).length)return {reason:'fixed'};
+ const items=codes.map(code=>({code,options:choices(all.filter(r=>r.code===code),includeAux).filter(o=>!o.some(s=>fixed.some(f=>overlaps(s,f))))})).sort((a,b)=>a.options.length-b.options.length);
+ const missing=items.find(i=>!i.options.length);if(missing)return {reason:'no-options',code:missing.code};
+ let steps=0,limitHit=false;
+ function rec(i,selected){if(++steps>limit){limitHit=true;return null;}if(i===items.length)return selected;
+ for(const option of items[i].options){if(option.some(s=>selected.some(a=>overlaps(s,a))))continue;const result=rec(i+1,[...selected,...option]);if(result)return result;if(limitHit)break;}return null;}
+ const result=rec(0,[...fixed]);return result?{sessions:result}:{reason:limitHit?'limit':'no-solution'};
+}

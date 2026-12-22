@@ -1,0 +1,22 @@
+{
+ "source":"/pensum/plan-de-estudios.pdf",
+ "requires":{
+ "FIS-102":["FIS-100"],"MAT-102":["MAT-101"],"MAT-103":["MAT-100"],"MAT-218":["MAT-101"],"ETN-401":["MAT-100"],
+ "FIS-200":["FIS-102"],"MAT-207":["MAT-102"],"MAT-313":["MAT-102"],"ETN-302":["MAT-218"],"ETN-406":["FIS-102"],"ETN-307":["MAT-103"],
+ "MAT-315":["MAT-207"],"ETN-402":["ETN-302"],"ETN-404":["ETN-406"],"ETN-501":["FIS-200"],"ETN-503":["ETN-302"],"ETN-505":["ETN-307"],"ETN-607":["ETN-340"],
+ "ETN-502":["ETN-501"],"ETN-506":["MAT-315"],"ETN-601":["ETN-503"],"ETN-603":["ETN-503"],"ETN-805":["ETN-505"],
+ "ETN-606":["ETN-502"],"ETN-702":["ETN-506"],"ETN-703":["ETN-506"],"ETN-821":["ETN-601"],
+ "ETN-704":["ETN-603"],"ETN-801":["ETN-821"],"ETN-806":["ETN-506"],"ETN-814":["ETN-703"],"ETN-1016":["ETN-703"],"ETN-832":["ETN-606"],"ETN-902":["ETN-702"],"ETN-825":["ETN-821"],
+ "ETN-903":["ETN-801"],"ETN-911":["ETN-1016"],"ETN-913":["ETN-814"],"ETN-1015":["ETN-806"],"ETN-921":["ETN-801"],"ETN-933":["ETN-832"],"ETN-1022":["ETN-704"],"ETN-1000":["ETN-505"],"ETN-1039":["ETN-921"],
+ "ETN-935":["ETN-903"],"ETN-1011":["ETN-911"],"ETN-1012":["ETN-1016"],"ETN-1024":["ETN-1015"],"ETN-1038":["ETN-911"],"ETN-1034":["ETN-903"],"ETN-1036":["ETN-1015"],"ETN-1037":["ETN-933"],"ETN-1050":["ETN-903"],"ETN-1010":["ETN-806"],"ETN-1001":["ETN-1000"],"ETN-2000":["ETN-840"]
+ },
+ "special":{
+ "ETN-340":{"manual":true,"label":"Aprobar 10 asignaturas del área de formación básica."},
+ "ETN-640":{"manual":true,"label":"Aprobar todas las asignaturas del área de formación básica más 6 del área de formación profesional."},
+ "ETN-840":{"mentionCount":2,"label":"Aprobar al menos 2 asignaturas de la mención."},
+ "REC-92":{"mentionCount":1,"label":"Aprobar al menos 1 asignatura de la mención."},
+ "ETN-906":{"count":48,"label":"48 asignaturas aprobadas."},
+ "ETN-1040":{"count":40,"label":"40 asignaturas aprobadas del plan de la mención."}
+ },
+ "notes":{"ETN-702":"El pensum escribe MAT-506; el programa analítico identifica el requisito como ETN-506 (Señales y Sistemas).","ETN-1039":"En Sistemas de Computación, ETN-921 es correquisito; en Control, es prerrequisito.","ETN-1050":"El pensum indica ETN-903 como prerrequisito; el programa lo identifica como correquisito. Se conserva el criterio del pensum.","ETN-1040":"Se interpreta como 40 asignaturas del plan completo de la mención elegida; confirma el criterio oficial."}
+}
