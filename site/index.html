@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./assets/fusion.css">
   <script src="./assets/catalog.js" defer></script>
   <script src="./assets/art.js" defer></script>
+  <script src="./assets/programs.js" defer></script>
   <script src="./assets/app.js" defer></script>
   <script src="./assets/extras.js" defer></script>
 </head>
@@ -97,6 +98,7 @@
           <div><strong id="subjectCount">—</strong><span>Materias del pensum</span></div>
           <div><strong id="semesterCount">—</strong><span>Semestres</span></div>
           <div><strong id="documentCount">—</strong><span>Documentos disponibles</span></div>
+          <div><strong id="programSubjectCount">—</strong><span>Materias con programa analítico</span></div>
         </div>
       </div>
     </section>
@@ -138,7 +140,7 @@
         <div class="mention-filter main-mention"><div><label for="mentionFilter">Mención</label><select id="mentionFilter"><option value="">Todas las menciones</option><option value="control">Control</option><option value="telecomunicaciones">Telecomunicaciones</option><option value="sistemas">Sistemas de Computación</option></select></div><p id="mentionNote">Los semestres 1.º a 6.º son comunes a las tres menciones.</p></div>
         <div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
         <div class="semester-signal-wrap" aria-hidden="true"><svg id="semesterSignal" class="semester-signal" preserveAspectRatio="none"><path id="semesterSignalPath" /></svg><span>SEÑAL · SEMESTRE SELECCIONADO</span></div>
-        <div class="subject-toolbar"><div><h3 id="subjectListTitle">Materias con material</h3><span class="count" id="subjectMatches"></span></div><label class="available-toggle"><input type="checkbox" id="availableOnly" checked> Solo materias con material</label><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>
+        <div class="subject-toolbar"><div><h3 id="subjectListTitle">Materias con recursos</h3><span class="count" id="subjectMatches"></span></div><label class="available-toggle"><input type="checkbox" id="availableOnly" checked> Solo con material o programa</label><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>
         <div class="subject-list" id="subjectGrid"></div>
       </section>
       <section id="catalogo" class="catalog panel" aria-labelledby="catalog-title">
@@ -146,6 +148,27 @@
           <div class="catalog-banner-content"><p class="overline" id="catalogContext">TODOS LOS SEMESTRES</p><h2 id="catalog-title" tabindex="-1">Biblioteca de documentos</h2><p id="catalogSubtitle">Consulta y descarga los recursos disponibles.</p></div>
           <div class="catalog-banner-side"><span class="count" id="resultCount" role="status" aria-live="polite"></span><button type="button" id="shareSubject" class="secondary" hidden>Copiar enlace ↗</button></div>
         </div>
+        <section id="programSection" class="program-section" aria-label="Programa analítico de la materia" hidden>
+          <div id="programPending" class="program-pending" hidden><span class="program-symbol" aria-hidden="true">▤</span><div><h3>Programa analítico</h3><p>Aún no se ha publicado el programa de esta materia.</p></div><span class="program-status pending">Pendiente</span></div>
+          <details id="programDetails" class="program-details">
+            <summary><span class="program-symbol" aria-hidden="true">▤</span><span class="program-summary-text"><strong id="programHeading">Programa analítico</strong><small id="programSummary">Objetivos, contenidos y bibliografía</small></span><span id="programStatus" class="program-status">Disponible</span><span class="program-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="program-content">
+              <p id="programNote" class="program-note" hidden></p>
+              <label id="programChoiceWrap" class="program-choice" hidden>Documento<select id="programChoice"></select></label>
+              <div class="program-controls">
+                <div class="program-pages">
+                  <button type="button" class="secondary" id="programPrev" aria-label="Página anterior del programa">←</button>
+                  <span id="programPageLabel" aria-live="polite">Página 1</span>
+                  <button type="button" class="secondary" id="programNext" aria-label="Página siguiente del programa">→</button>
+                </div>
+                <div class="program-zoom"><button type="button" class="secondary" id="programZoomOut" aria-label="Reducir zoom">−</button><button type="button" class="secondary" id="programZoomReset" aria-label="Restablecer zoom">100 %</button><button type="button" class="secondary" id="programZoomIn" aria-label="Aumentar zoom">+</button></div>
+              </div>
+              <div id="programViewer" class="program-viewer" aria-busy="false"><div id="programLoading" class="program-loading" role="status">Cargando programa…</div><canvas id="programCanvas" role="img" aria-label="Página del programa analítico" hidden></canvas></div>
+              <div class="program-actions"><a id="programFull" class="secondary" target="_blank" rel="noopener noreferrer">Abrir PDF completo ↗</a><a id="programDownload" class="download" download>Descargar PDF ↓</a></div>
+            </div>
+          </details>
+        </section>
+        <div id="subjectCategories" class="subject-categories" hidden></div>
         <div class="filters">
           <label>Materia<select id="subjectFilter"><option value="">Todas las materias</option></select></label>
           <label>Tipo de recurso<select id="typeFilter"><option value="">Todos los tipos</option></select></label>

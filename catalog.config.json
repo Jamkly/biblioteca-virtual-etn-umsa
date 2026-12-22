@@ -71,7 +71,8 @@
       "code": "MAT-218",
       "name": "Análisis de Variable Complejo",
       "semester": 2,
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El apartado Asignatura del original contiene una errata; el título, la sigla y el contenido corresponden a variable compleja."
     },
     {
       "code": "ETN-401",
@@ -89,7 +90,8 @@
       "code": "MAT-207",
       "name": "Ecuaciones Diferenciales",
       "semester": 3,
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El encabezado del original dice Álgebra; la identificación y los contenidos corresponden a Ecuaciones Diferenciales."
     },
     {
       "code": "MAT-313",
@@ -119,7 +121,8 @@
       "code": "ETN-340",
       "name": "Proyecto I",
       "semester": 3,
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El encabezado del original dice Teoría de Redes I; la identificación y los contenidos corresponden a Proyecto I."
     },
     {
       "code": "MAT-315",
@@ -242,7 +245,8 @@
         "telecomunicaciones": 7,
         "sistemas": 7
       },
-      "practiceHours": 4
+      "practiceHours": 4,
+      "programNote": "El documento recibido identifica la mención Sistemas de Computación; no se recibieron otras versiones por mención."
     },
     {
       "code": "ETN-806",
@@ -291,7 +295,8 @@
         "telecomunicaciones": 7,
         "sistemas": 7
       },
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El documento recibido identifica la mención Telecomunicaciones."
     },
     {
       "code": "ETN-825",
@@ -311,7 +316,8 @@
         "telecomunicaciones": 8,
         "sistemas": 8
       },
-      "practiceHours": 4
+      "practiceHours": 4,
+      "programNote": "El documento recibido identifica la mención Control."
     },
     {
       "code": "ETN-921",
@@ -398,7 +404,8 @@
         "control": 9,
         "telecomunicaciones": 9
       },
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El documento recibido identifica la mención Telecomunicaciones."
     },
     {
       "code": "ETN-1034",
@@ -417,7 +424,8 @@
         "control": 9,
         "sistemas": 9
       },
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El documento recibido identifica la mención Sistemas de Computación."
     },
     {
       "code": "ETN-1037",
@@ -436,7 +444,8 @@
         "control": 9,
         "sistemas": 8
       },
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El programa recibido indica noveno semestre; el pensum general ubica esta sigla en distinto semestre según la mención."
     },
     {
       "code": "REC-92",
@@ -456,7 +465,8 @@
       "mentions": {
         "telecomunicaciones": 9
       },
-      "practiceHours": 4
+      "practiceHours": 4,
+      "programNote": "El documento de laboratorio incluye una frase inicial sobre bases de datos ajena a la materia; se conserva sin modificar."
     },
     {
       "code": "ETN-1012",
@@ -470,7 +480,8 @@
         "telecomunicaciones": "Telefonía",
         "sistemas": "Telefonía y Comunicaciones Móviles"
       },
-      "practiceHours": 0
+      "practiceHours": 0,
+      "programNote": "El documento recibido identifica la mención Telecomunicaciones."
     },
     {
       "code": "ETN-1024",

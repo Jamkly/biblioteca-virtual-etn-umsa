@@ -10,6 +10,10 @@ const out = join(root, 'dist');
 const config = JSON.parse(await readFile(join(root, 'catalog.config.json'), 'utf8'));
 const allowed = new Set(['pdf','doc','docx','ppt','pptx','xls','xlsx','zip','rar','7z','txt','png','jpg','jpeg','mp4','csv','odt','ods','odp']);
 const documents = [];
+const programs = [];
+const clean = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const programFile = name => /^(?:plan de estudios|programa analitico)(?:\s*[-–—]\s*(.+))?$/.exec(clean(basename(name,extname(name))));
+const programTracks = {"control":"control","telecomunicaciones":"telecomunicaciones","sistemas de computacion":"sistemas"};
 const subjectKey = code => code.trim().toUpperCase().replace(/\s+/g,'-');
 const subjects = new Map(config.subjects.map(s=>[subjectKey(s.code),{...s,code:subjectKey(s.code)}]));
 if (subjects.size !== config.subjects.length) throw Error('Código de materia duplicado en el pensum');
@@ -68,6 +72,23 @@ async function scan(dir, code, name, type) {
     if (!entry.isFile()) continue;
     const format=extname(entry.name).slice(1).toLowerCase();
     if(!allowed.has(format)) continue;
+    // Los programas se detectan únicamente en la raíz de cada materia, nunca dentro de las categorías.
+    const program=type===null && programFile(entry.name);
+    if(program){
+      if(format!=='pdf'){console.warn('Programa pendiente de convertir a PDF: '+relative(root,path));continue;}
+      const subject=subjects.get(key), suffix=program[1]||'';
+      const formatLabel=suffix ? basename(entry.name,extname(entry.name)).split(/\s*[-–—]\s*/).slice(1).join(' - ') : 'Programa general';
+      const bytes=(await stat(path)).size;
+      if(bytes>25*1024*1024)throw Error('Programa supera 25 MiB: '+relative(root,path));
+      const source=relative(root,path);
+      const destination=join('materiales',source),target=join(out,destination);
+      const pdf=await PDFDocument.load(await readFile(path),{updateMetadata:false});
+      await mkdir(dirname(target),{recursive:true});await cp(path,target);
+      const item={id:source.split(sep).join('/'),label:formatLabel,filename:entry.name,bytes,pages:pdf.getPageCount(),
+        url:'./'+destination.split(sep).map(encodeURIComponent).join('/'),
+        track:programTracks[suffix]||null,kind:suffix==='laboratorio'?'lab':'general'};
+      (subject.programs??=[]).push(item);programs.push(item);continue;
+    }
     const source=relative(root,path);
     const destination=join('materiales',source);
     const target=join(out,destination);
@@ -110,6 +131,7 @@ for(const entry of await entries(materials)) {
   const name=subjects.get(code)?.name || parts.join(' - ').trim() || code;
   await scan(join(materials,entry.name),code,name,null);
 }
+for(const subject of subjects.values()) (subject.programs??=[]).sort((a,b)=>Number(a.kind==='lab')-Number(b.kind==='lab')||a.label.localeCompare(b.label,'es'));
 const catalog={plan:config.plan,mentions:config.mentions,subjects:[...subjects.values()],documents};
 await writeFile(join(out,'assets','catalog.js'),'window.ETN_CATALOG = '+JSON.stringify(catalog,null,2)+';\n');
-console.log('Catálogo generado: '+catalog.subjects.length+' materias, '+documents.length+' documentos.');
+console.log('Catálogo generado: '+catalog.subjects.length+' materias, '+documents.length+' documentos, '+programs.length+' programas analíticos en '+catalog.subjects.filter(s=>s.programs.length).length+' materias.');
