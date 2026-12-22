@@ -16,177 +16,212 @@
     {
       "code": "FIS-100",
       "name": "Física Básica I y Laboratorio",
-      "semester": 1
+      "semester": 1,
+      "practiceHours": 4
     },
     {
       "code": "MAT-100",
       "name": "Álgebra",
-      "semester": 1
+      "semester": 1,
+      "practiceHours": 0
     },
     {
       "code": "MAT-101",
       "name": "Cálculo I",
-      "semester": 1
+      "semester": 1,
+      "practiceHours": 0
     },
     {
       "code": "QMC-100",
       "name": "Química General y Laboratorio",
-      "semester": 1
+      "semester": 1,
+      "practiceHours": 4
     },
     {
       "code": "MEC-101",
       "name": "Dibujo Técnico",
-      "semester": 1
+      "semester": 1,
+      "practiceHours": 0
     },
     {
       "code": "ETN-507",
       "name": "Historia Crítica de América Latina y Bolivia",
-      "semester": 1
+      "semester": 1,
+      "practiceHours": 0
     },
     {
       "code": "FIS-102",
       "name": "Física Básica II y Laboratorio",
-      "semester": 2
+      "semester": 2,
+      "practiceHours": 4
     },
     {
       "code": "MAT-102",
       "name": "Cálculo II",
-      "semester": 2
+      "semester": 2,
+      "practiceHours": 0
     },
     {
       "code": "MAT-103",
       "name": "Álgebra Lineal y Teoría Matricial",
-      "semester": 2
+      "semester": 2,
+      "practiceHours": 0
     },
     {
       "code": "MAT-218",
       "name": "Análisis de Variable Complejo",
-      "semester": 2
+      "semester": 2,
+      "practiceHours": 0
     },
     {
       "code": "ETN-401",
       "name": "Probabilidad y Estadística",
-      "semester": 2
+      "semester": 2,
+      "practiceHours": 0
     },
     {
       "code": "FIS-200",
       "name": "Física Básica III y Laboratorio",
-      "semester": 3
+      "semester": 3,
+      "practiceHours": 4
     },
     {
       "code": "MAT-207",
       "name": "Ecuaciones Diferenciales",
-      "semester": 3
+      "semester": 3,
+      "practiceHours": 0
     },
     {
       "code": "MAT-313",
       "name": "Análisis Vectorial y Tensorial",
-      "semester": 3
+      "semester": 3,
+      "practiceHours": 0
     },
     {
       "code": "ETN-302",
       "name": "Teoría de Redes I",
-      "semester": 3
+      "semester": 3,
+      "practiceHours": 0
     },
     {
       "code": "ETN-406",
       "name": "Tecnología de los Componentes",
-      "semester": 3
+      "semester": 3,
+      "practiceHours": 0
     },
     {
       "code": "ETN-307",
       "name": "Programación",
-      "semester": 3
+      "semester": 3,
+      "practiceHours": 0
     },
     {
       "code": "ETN-340",
       "name": "Proyecto I",
-      "semester": 3
+      "semester": 3,
+      "practiceHours": 0
     },
     {
       "code": "MAT-315",
       "name": "Transformadas Integrales",
-      "semester": 4
+      "semester": 4,
+      "practiceHours": 0
     },
     {
       "code": "ETN-402",
       "name": "Teoría de Redes II",
-      "semester": 4
+      "semester": 4,
+      "practiceHours": 0
     },
     {
       "code": "ETN-404",
       "name": "Mediciones Eléctricas",
-      "semester": 4
+      "semester": 4,
+      "practiceHours": 4
     },
     {
       "code": "ETN-501",
       "name": "Física del Estado Sólido",
-      "semester": 4
+      "semester": 4,
+      "practiceHours": 0
     },
     {
       "code": "ETN-503",
       "name": "Electrónica I",
-      "semester": 4
+      "semester": 4,
+      "practiceHours": 4
     },
     {
       "code": "ETN-505",
       "name": "Programación y Métodos Numéricos",
-      "semester": 4
+      "semester": 4,
+      "practiceHours": 0
     },
     {
       "code": "ETN-607",
       "name": "Mecánica Aplicada",
-      "semester": 4
+      "semester": 4,
+      "practiceHours": 0
     },
     {
       "code": "ETN-502",
       "name": "Campos Electromagnéticos",
-      "semester": 5
+      "semester": 5,
+      "practiceHours": 0
     },
     {
       "code": "ETN-506",
       "name": "Análisis de Sistemas Lineales",
-      "semester": 5
+      "semester": 5,
+      "practiceHours": 0
     },
     {
       "code": "ETN-601",
       "name": "Sistemas Digitales I",
-      "semester": 5
+      "semester": 5,
+      "practiceHours": 4
     },
     {
       "code": "ETN-603",
       "name": "Electrónica II",
-      "semester": 5
+      "semester": 5,
+      "practiceHours": 4
     },
     {
       "code": "ETN-805",
       "name": "Investigación de Operaciones",
-      "semester": 5
+      "semester": 5,
+      "practiceHours": 0
     },
     {
       "code": "ETN-606",
       "name": "Conversión Electromagnética de Energía",
-      "semester": 6
+      "semester": 6,
+      "practiceHours": 4
     },
     {
       "code": "ETN-702",
       "name": "Sistemas de Control I",
-      "semester": 6
+      "semester": 6,
+      "practiceHours": 4
     },
     {
       "code": "ETN-703",
       "name": "Teoría de Telecomunicaciones I",
-      "semester": 6
+      "semester": 6,
+      "practiceHours": 4
     },
     {
       "code": "ETN-821",
       "name": "Sistemas Digitales II",
-      "semester": 6
+      "semester": 6,
+      "practiceHours": 4
     },
     {
       "code": "ETN-640",
       "name": "Proyecto II",
-      "semester": 6
+      "semester": 6,
+      "practiceHours": 0
     },
     {
       "code": "ETN-704",
@@ -195,7 +230,8 @@
       "mentions": {
         "control": 7,
         "telecomunicaciones": 7
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-801",
@@ -205,7 +241,8 @@
         "control": 7,
         "telecomunicaciones": 7,
         "sistemas": 7
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-806",
@@ -215,7 +252,8 @@
         "control": 7,
         "telecomunicaciones": 7,
         "sistemas": 7
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-832",
@@ -224,7 +262,8 @@
       "mentions": {
         "control": 7,
         "sistemas": 7
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-902",
@@ -232,7 +271,8 @@
       "semester": 7,
       "mentions": {
         "control": 7
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-814",
@@ -240,7 +280,8 @@
       "semester": 7,
       "mentions": {
         "telecomunicaciones": 7
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-1016",
@@ -249,7 +290,8 @@
       "mentions": {
         "telecomunicaciones": 7,
         "sistemas": 7
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-825",
@@ -257,7 +299,8 @@
       "semester": 7,
       "mentions": {
         "sistemas": 7
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-903",
@@ -267,7 +310,8 @@
         "control": 8,
         "telecomunicaciones": 8,
         "sistemas": 8
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-921",
@@ -276,7 +320,8 @@
       "mentions": {
         "control": 8,
         "sistemas": 8
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-933",
@@ -284,7 +329,8 @@
       "semester": 8,
       "mentions": {
         "control": 8
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-1015",
@@ -294,7 +340,8 @@
         "control": 8,
         "telecomunicaciones": 8,
         "sistemas": 8
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1022",
@@ -302,7 +349,8 @@
       "semester": 8,
       "mentions": {
         "control": 8
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-840",
@@ -312,7 +360,8 @@
         "control": 8,
         "telecomunicaciones": 8,
         "sistemas": 8
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-911",
@@ -320,7 +369,8 @@
       "semester": 8,
       "mentions": {
         "telecomunicaciones": 8
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-913",
@@ -328,7 +378,8 @@
       "semester": 8,
       "mentions": {
         "telecomunicaciones": 8
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-1000",
@@ -336,7 +387,8 @@
       "semester": 8,
       "mentions": {
         "sistemas": 8
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-935",
@@ -345,7 +397,8 @@
       "mentions": {
         "control": 9,
         "telecomunicaciones": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1034",
@@ -353,7 +406,8 @@
       "semester": 9,
       "mentions": {
         "control": 9
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-1036",
@@ -362,7 +416,8 @@
       "mentions": {
         "control": 9,
         "sistemas": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1037",
@@ -370,7 +425,8 @@
       "semester": 9,
       "mentions": {
         "control": 9
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-1039",
@@ -379,7 +435,8 @@
       "mentions": {
         "control": 9,
         "sistemas": 8
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "REC-92",
@@ -389,7 +446,8 @@
         "control": 9,
         "telecomunicaciones": 9,
         "sistemas": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1011",
@@ -397,7 +455,8 @@
       "semester": 9,
       "mentions": {
         "telecomunicaciones": 9
-      }
+      },
+      "practiceHours": 4
     },
     {
       "code": "ETN-1012",
@@ -410,7 +469,8 @@
       "names": {
         "telecomunicaciones": "Telefonía",
         "sistemas": "Telefonía y Comunicaciones Móviles"
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1024",
@@ -418,7 +478,8 @@
       "semester": 9,
       "mentions": {
         "telecomunicaciones": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1038",
@@ -426,7 +487,8 @@
       "semester": 9,
       "mentions": {
         "telecomunicaciones": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1050",
@@ -434,7 +496,8 @@
       "semester": 9,
       "mentions": {
         "sistemas": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1010",
@@ -442,7 +505,8 @@
       "semester": 9,
       "mentions": {
         "sistemas": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1001",
@@ -450,7 +514,8 @@
       "semester": 9,
       "mentions": {
         "sistemas": 9
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-906",
@@ -460,7 +525,8 @@
         "control": 10,
         "telecomunicaciones": 10,
         "sistemas": 10
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-1040",
@@ -470,7 +536,8 @@
         "control": 10,
         "telecomunicaciones": 10,
         "sistemas": 10
-      }
+      },
+      "practiceHours": 0
     },
     {
       "code": "ETN-2000",
@@ -478,7 +545,8 @@
       "semester": 10,
       "mentions": {
         "sistemas": 10
-      }
+      },
+      "practiceHours": 0
     }
   ]
 }

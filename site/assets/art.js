@@ -135,7 +135,7 @@ const pick = name => rules.find(([re]) => re.test(plain(name)))?.[1] || 'superfi
 
 function colors() { const s = getComputedStyle(document.documentElement), probe = document.createElement('i'); document.body.append(probe);
   const get = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; }; const c = { blue: get('--accent'), hot: get('--trace'), ink: get('--highlight'), bg: get('--hero-bg') }; probe.remove(); return c; }
-function fit(canvas) { const d = min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } return [canvas.getContext('2d'), w, h, d]; }
+function fit(canvas, maxDensity = 2) { const d = min(devicePixelRatio || 1, maxDensity), w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } return [canvas.getContext('2d'), w, h, d]; }
 function draw(canvas, subject, t, c, scale = .47) {
   const [g, w, h, d] = fit(canvas); if (!w) return; const s = min(h * scale, w * .4);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(d * s, 0, 0, d * s, d * w / 2, d * h / 2); g.lineCap = g.lineJoin = 'round';
@@ -149,7 +149,7 @@ function background(canvas, hero = false) {
   let px = 0, mx = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; }, { passive: true });
   return (t, c) => {
-    const [g, w, h, d] = fit(canvas); if (!w || !h) return;
+    const [g, w, h, d] = fit(canvas, 1.5); if (!w || !h) return;
     px += (mx - px) * .035;
     const light = !document.documentElement.dataset.theme || document.documentElement.dataset.theme === 'light';
     const mobile = w < 700, n = hero ? (mobile ? 13 : 20) : (mobile ? 10 : 17);

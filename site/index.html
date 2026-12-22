@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10263e">
+  <meta name="theme-color" content="#101a28">
   <meta name="description" content="Biblioteca virtual estudiantil de Ingeniería Electrónica de la UMSA. Material académico gratuito, organizado por materia y semestre.">
   <title>Biblioteca ETN · UMSA</title>
   <script>
@@ -85,20 +85,11 @@
           <a class="hero-link" href="#materias">Explorar los semestres <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-side">
-          <div class="board-stage">
-            <div class="instrument">
-              <div class="instrument-top"><span id="scopeTitle">OSCILOSCOPIO · SENOIDAL</span><i></i></div>
-              <div class="scope-display">
-                <svg viewBox="0 0 320 112" preserveAspectRatio="none" fill="none">
-                  <path class="scope-baseline" d="M0 56H320"/>
-                  <path class="scope-trace" d="M0 56 Q10 3 20 56 T40 56 T60 56 T80 56 T100 56 T120 56 T140 56 T160 56 T180 56 T200 56 T220 56 T240 56 T260 56 T280 56 T300 56 T320 56"/>
-                </svg>
-                <div class="scope-scan"></div>
-              </div>
-              <div class="instrument-bottom"><span class="instrument-chip">ETN</span><span id="scopeLabel">SEÑAL SIMULADA<br>INSTRUMENTACIÓN</span></div>
-            </div>
-          </div>
-          <div class="visit-counter" aria-live="polite"><div class="counter-top"><span class="counter-led"></span><span>VISITAS A LA BIBLIOTECA</span></div><strong id="visitDigits" aria-label="Visitas registradas">—</strong><small id="visitStatus">Conecta Cloudflare D1 para activar el contador</small></div>
+          <section class="visit-counter" aria-labelledby="visitTitle">
+            <div class="counter-top"><span class="counter-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><h2 id="visitTitle">Visitas a la biblioteca</h2><span class="counter-subtitle">Registro acumulado</span></div></div>
+            <div class="counter-readout"><strong id="visitDigits" aria-label="Visitas registradas">—</strong></div>
+            <div class="counter-bottom"><span class="counter-state" id="visitState" data-state="loading"><i class="counter-led" aria-hidden="true"></i><small id="visitStatus" role="status">Consultando visitas…</small></span><span class="counter-unit">VISITAS</span></div>
+          </section>
         </div>
       </div>
       <div class="hero-stats">
@@ -226,8 +217,8 @@
       <fieldset class="setting-group">
         <legend>Tema de la interfaz</legend>
         <div class="theme-grid">
-          <button type="button" data-theme-choice="light" class="theme-choice" aria-pressed="true"><span class="theme-swatch sw-light" aria-hidden="true"><i></i><i></i><i></i></span><strong>Claro</strong><small>Campus</small></button>
-          <button type="button" data-theme-choice="dark" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-dark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Oscuro</strong><small>Laboratorio</small></button>
+          <button type="button" data-theme-choice="light" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-light" aria-hidden="true"><i></i><i></i><i></i></span><strong>Claro</strong><small>Campus</small></button>
+          <button type="button" data-theme-choice="dark" class="theme-choice" aria-pressed="true"><span class="theme-swatch sw-dark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Oscuro</strong><small>Laboratorio</small></button>
           <button type="button" data-theme-choice="violet" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-violet" aria-hidden="true"><i></i><i></i><i></i></span><strong>Neón</strong><small>Violeta</small></button>
           <button type="button" data-theme-choice="pcb" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-pcb" aria-hidden="true"><i></i><i></i><i></i></span><strong>PCB</strong><small>Verde circuito</small></button>
           <button type="button" data-theme-choice="amber" class="theme-choice" aria-pressed="false"><span class="theme-swatch sw-amber" aria-hidden="true"><i></i><i></i><i></i></span><strong>Ámbar</strong><small>Instrumentación</small></button>
@@ -249,14 +240,6 @@
           <button type="button" data-effect-choice="off" aria-pressed="false">Sin movimiento</button>
         </div>
         <p id="settingsMotionNote" class="setting-note">Activa o reduce los efectos de navegación y encendido.</p>
-      </fieldset>
-      <fieldset class="setting-group">
-        <legend>Señal del osciloscopio</legend>
-        <div class="setting-segments" role="group" aria-label="Señal del osciloscopio">
-          <button type="button" data-wave-choice="sine" aria-pressed="true">Senoidal</button>
-          <button type="button" data-wave-choice="square" aria-pressed="false">Cuadrada</button>
-          <button type="button" data-wave-choice="triangle" aria-pressed="false">Triangular</button>
-        </div>
       </fieldset>
     </div>
     <div class="settings-foot"><span>Se guarda en este navegador.</span><button id="resetAppearance" type="button" class="text-button">Restablecer</button></div>

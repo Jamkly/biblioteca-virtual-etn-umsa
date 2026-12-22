@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0, lastTime=0, palette=null, background=null, pageBackground=null, heroVisible=true, targetX=.5, markerX=.5;
+  let frame=0, lastTime=0, palette=null, background=null, pageBackground=null, heroVisible=true, waveVisible=true, targetX=.5, markerX=.5;
   let currentSemester=1, artCache=new Map(), rafActive=false, scheduleDoc=null, scheduleJob=0;
   const source='./horarios/horarios-I-2026.pdf';
   const pages={1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:10,9:13,10:16};
@@ -55,12 +55,12 @@
     if(!palette)return;
     if(heroVisible)background?.(time,palette);
     pageBackground?.(time,palette);
-    drawSemesterWave(time);
+    if(waveVisible)drawSemesterWave(time);
   }
   function tick(ts){
     if(!safeMotion()||document.hidden){rafActive=false;return;}
     const subtle=document.documentElement.dataset.effects==='subtle';
-    if(ts-lastTime>=(subtle?66:33)){
+    if(ts-lastTime>=(subtle?66:41)){
       lastTime=ts;
       drawAmbient(ts/1000*(subtle ? .55:1));
     }
@@ -85,13 +85,15 @@
         heroVisible=entries[0].isIntersecting;
         if(heroVisible&&!safeMotion())drawAmbient(2);
       }).observe(document.querySelector('.hero'));
+      new IntersectionObserver(entries=>{waveVisible=entries[0].isIntersecting;if(waveVisible&&!safeMotion())drawSemesterWave(2);}).observe($('semesterSignal'));
     }
     drawAmbient(0);syncAmbient();
   }
   function observeUI(){
+    let previousTheme=document.documentElement.dataset.theme;
     const observer=new MutationObserver(()=>{
-      palette=getPalette();
-      redrawArts();
+      const theme=document.documentElement.dataset.theme;
+      if(theme!==previousTheme){previousTheme=theme;palette=getPalette();redrawArts();}
       syncAmbient();
     });
     observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','data-effects']});
@@ -101,26 +103,30 @@
     reduced.addEventListener('change',syncAmbient);
     document.addEventListener('visibilitychange',syncAmbient);
   }
-  function numeral(n){return String(n).padStart(5,'0').replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+  function numeral(n){return n<100000?String(n).padStart(5,'0'):new Intl.NumberFormat('es-BO').format(n);}
   async function visits(){
-    const status=$('visitStatus'),digits=$('visitDigits');
+    const status=$('visitStatus'),digits=$('visitDigits'),state=$('visitState');
     let last='';try{last=localStorage.getItem('etn-visit-day')||'';}catch{}
     const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/La_Paz'});
     try{
       const response=await fetch('./api/visitas',{method:last===today?'GET':'POST',cache:'no-store'});
       if(!response.ok)throw Error('Sin conexión D1');
       const value=await response.json();
-      if(!Number.isFinite(value.total))throw Error('Respuesta inválida');
+      if(!Number.isSafeInteger(value.total)||value.total<0)throw Error('Respuesta inválida');
       try{localStorage.setItem('etn-visit-day',today)}catch{}
-      const final=numeral(value.total);status.textContent='Visitas registradas · Estadística general';
-      if(!safeMotion()){digits.textContent=final;return}
+      const final=numeral(value.total);
+      state.dataset.state='ready';status.textContent='Registro actualizado';
+      digits.dataset.wide=String(final.length>7);
+      digits.setAttribute('aria-label',value.total+' visitas registradas');
+      if(!safeMotion()||document.hidden){digits.textContent=final;return}
       const start=performance.now(),n=value.total;
       function count(time){
-        const f=Math.min(1,(time-start)/850),k=1-Math.pow(1-f,3);
+        if(!safeMotion()||document.hidden){digits.textContent=final;return}
+        const f=Math.min(1,(time-start)/650),k=1-Math.pow(1-f,3);
         digits.textContent=numeral(Math.round(n*k));
         if(f<1)requestAnimationFrame(count);
       }requestAnimationFrame(count);
-    }catch{digits.textContent='—';status.textContent='Contador disponible al vincular DB en Cloudflare D1';}
+    }catch{digits.textContent='—';state.dataset.state='error';status.textContent='No se pudo consultar el contador';}
   }
   let pdfModule;function pdfLib(){return pdfModule??=import('./pdf/pdf.js');}
   async function pdfDocument(){
