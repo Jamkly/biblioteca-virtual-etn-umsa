@@ -9,6 +9,10 @@
   <script>
     (() => {
       const root = document.documentElement;
+      const aliases={recursos:'inicio',explorar:'materias','mi-horario':'horarios','pensum-interactivo':'pensum'};
+      const requested=location.hash.slice(1);
+      const page=aliases[requested]||requested;
+      root.dataset.page=['inicio','materias','catalogo','horarios','pensum','colabora'].includes(page)?page:(new URL(location.href).searchParams.has('materia')?'catalogo':'inicio');
       try {
         const theme=localStorage.getItem('etn-theme');
         if(['light','dark','violet','pcb','amber'].includes(theme))root.dataset.theme=theme;
@@ -38,11 +42,11 @@
       </a>
       <nav aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
-        <button id="semesterMenuToggle" type="button" aria-expanded="false" aria-controls="semesterMenu">Semestres <span class="nav-chevron" aria-hidden="true">⌄</span></button>
+        <a href="#materias">Semestres</a><button id="semesterMenuToggle" class="semester-quick" type="button" aria-label="Menú rápido de semestres" aria-expanded="false" aria-controls="semesterMenu"><span class="nav-chevron" aria-hidden="true">⌄</span></button>
         <a href="#catalogo">Documentos</a>
         <a href="#horarios">Horarios</a>
         <a href="#pensum">Pensum</a>
-        <details class="tools-nav"><summary>Herramientas <span aria-hidden="true">⌄</span></summary><div class="tools-nav-dropdown"><a href="./herramientas/pensum/">Pensum interactivo</a><a href="./herramientas/horarios/">Mi horario</a></div></details>
+
       </nav>
       <div class="nav-tools">
         <button id="appearanceToggle" class="appearance-toggle" type="button" aria-label="Apariencia y visualización" aria-haspopup="dialog" title="Apariencia y visualización">
@@ -68,7 +72,7 @@
     <div class="header-progress" aria-hidden="true"></div>
   </header>
   <main id="inicio">
-    <section class="hero" aria-labelledby="hero-title">
+    <section data-route="inicio" class="hero" aria-labelledby="hero-title">
       <div class="hero-image" aria-hidden="true"></div>
       <canvas id="ambientBg" class="ambient-bg" aria-hidden="true"></canvas>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -104,13 +108,13 @@
       </div>
     </section>
     <div class="shell content-shell">
-    <aside class="free-banner" aria-label="Material gratuito">
+    <aside data-route="inicio" class="free-banner" aria-label="Material gratuito">
       <span class="free-mark" aria-hidden="true">$<i></i></span>
       <div><strong>ESTE MATERIAL ES GRATUITO. NO SE COBRA.</strong><p>Si alguien te lo vendió, solicita la devolución de tu dinero. Compartir conocimiento no tiene precio.</p></div>
 
     </aside>
-    <section id="recursos" class="resources" aria-label="Recursos académicos">
-      <a class="resource-link" href="#pensum">
+    <section data-route="inicio" id="recursos" class="resources" aria-label="Recursos académicos">
+      <a class="resource-link" href="#horarios"><span class="resource-icon" aria-hidden="true">▦</span><span><strong>Horarios y Mi horario</strong><small>Consulta y organiza tus clases</small></span><span class="resource-arrow" aria-hidden="true">↗</span></a><a class="resource-link" href="#pensum">
         <span class="resource-icon" aria-hidden="true">▤</span>
         <span><strong>Plan de estudios</strong><small>Consulta el documento del plan de estudios</small></span>
         <span class="resource-arrow" aria-hidden="true">↗</span>
@@ -126,25 +130,29 @@
         <span class="resource-arrow" aria-hidden="true">↗</span>
       </a>
     </section>
-    <section id="horarios" class="schedules panel" aria-labelledby="schedules-title">
-      <div class="section-heading"><div><p class="overline">I / 2026 · TEORÍA Y LABORATORIO</p><h2 id="schedules-title">Horarios por semestre</h2></div><div class="tools-section-actions"><a class="tool-shortcut" href="./herramientas/horarios/">Crear mi horario ↗</a><a class="text-button" id="scheduleDownload" download="Horario-UMSA-2026.pdf" href="./horarios/horarios-I-2026.pdf">Descargar horario ↧</a></div></div>
+    <section data-route="horarios" id="horarios" class="schedules panel" aria-labelledby="schedules-title">
+      <div class="section-heading"><div><p class="overline">I / 2026 · TEORÍA Y LABORATORIO</p><h2 id="schedules-title">Horarios por semestre</h2></div><div class="tools-section-actions"><a class="tool-shortcut" href="#mi-horario">Crear mi horario ↓</a><a class="text-button" id="scheduleDownload" download="Horario-UMSA-2026.pdf" href="./horarios/horarios-I-2026.pdf">Descargar horario ↧</a></div></div>
       <p class="schedule-intro">Consulta los últimos horarios proporcionados de Ingeniería Electrónica. Elige el semestre y, si corresponde, la mención.</p>
       <div class="schedule-controls"><div class="schedule-term-picker"><label for="scheduleTerm">Semestre</label><select id="scheduleTerm"><option value="1">1.º semestre</option><option value="2">2.º semestre</option><option value="3">3.º semestre</option><option value="4">4.º semestre</option><option value="5">5.º semestre</option><option value="6">6.º semestre</option><option value="7">7.º semestre</option><option value="8">8.º semestre</option><option value="9">9.º semestre</option><option value="10">10.º semestre</option></select></div><div class="schedule-term-picker" id="scheduleTrackWrap" hidden><label for="scheduleTrack">Mención</label><select id="scheduleTrack"><option value="control">Control</option><option value="computacion">Sistemas de Computación</option><option value="telecom">Telecomunicaciones</option></select></div><span class="schedule-current" id="scheduleCurrent">1.º semestre</span></div>
       <div class="schedule-viewer"><div class="schedule-loading" id="scheduleLoading">Cargando horario…</div><canvas id="scheduleCanvas" role="img" aria-label="Horario semanal del semestre seleccionado"></canvas></div>
       <div class="schedule-actions"><button type="button" id="schedulePrev" class="secondary">← Anterior</button><span id="schedulePageLabel">Página 1 de 18 · I / 2026</span><button type="button" id="scheduleNext" class="secondary">Siguiente →</button><a id="scheduleFull" href="./horarios/horarios-I-2026.pdf" target="_blank" rel="noopener noreferrer" class="secondary">Ver PDF completo ↗</a></div>
     </section>
-    <div class="workspace" id="explorar">
-      <section id="materias" class="subjects panel" aria-labelledby="subjects-title">
+    <section class="embedded-tool" id="mi-horario" data-route="horarios" aria-label="Mi horario personalizado">
+      <iframe id="scheduleTool" data-src="/herramientas/horarios/?embed=1" title="Mi horario personalizado" loading="lazy"></iframe>
+      <noscript><a href="/herramientas/horarios/">Abrir Mi horario</a></noscript>
+    </section>
+    <div class="workspace" id="explorar" data-library-route>
+      <section data-route="materias" id="materias" class="subjects panel" aria-labelledby="subjects-title">
         <div class="section-heading">
           <div><p class="overline" id="planName">PLAN DE ESTUDIOS</p><h2 id="subjects-title">Encuentra tu semestre</h2></div><a class="text-button source-pensum" href="#pensum">Ver pensum ↗</a>
         </div>
         <div class="mention-filter main-mention"><div><label for="mentionFilter">Mención</label><select id="mentionFilter"><option value="">Todas las menciones</option><option value="control">Control</option><option value="telecomunicaciones">Telecomunicaciones</option><option value="sistemas">Sistemas de Computación</option></select></div><p id="mentionNote">Los semestres 1.º a 6.º son comunes a las tres menciones.</p></div>
-        <div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
+        <div class="route-search"><label for="subjectSearch">Buscar materia</label><input type="search" id="subjectSearch" placeholder="Nombre o sigla…"><a class="text-button" href="#catalogo">Ir a documentos →</a></div><div class="semester-grid" id="semesterGrid" aria-label="Filtrar por semestre"></div>
         <div class="semester-signal-wrap" aria-hidden="true"><svg id="semesterSignal" class="semester-signal" preserveAspectRatio="none"><path id="semesterSignalPath" /></svg><span>SEÑAL · SEMESTRE SELECCIONADO</span></div>
         <div class="subject-toolbar"><div><h3 id="subjectListTitle">Materias con recursos</h3><span class="count" id="subjectMatches"></span></div><label class="available-toggle"><input type="checkbox" id="availableOnly" checked> Solo con material o programa</label><button id="allSubjects" class="text-button" type="button">Ver todas</button></div>
         <div class="subject-list" id="subjectGrid"></div>
       </section>
-      <section id="catalogo" class="catalog panel" aria-labelledby="catalog-title">
+      <section data-route="catalogo" id="catalogo" class="catalog panel" aria-labelledby="catalog-title">
         <div class="catalog-banner">
           <div class="catalog-banner-content"><p class="overline" id="catalogContext">TODOS LOS SEMESTRES</p><h2 id="catalog-title" tabindex="-1">Biblioteca de documentos</h2><p id="catalogSubtitle">Consulta y descarga los recursos disponibles.</p></div>
           <div class="catalog-banner-side"><span class="count" id="resultCount" role="status" aria-live="polite"></span><button type="button" id="shareSubject" class="secondary" hidden>Copiar enlace ↗</button></div>
@@ -170,7 +178,7 @@
           </details>
         </section>
         <div id="subjectCategories" class="subject-categories" hidden></div>
-        <div class="filters">
+        <div class="route-search"><label for="catalogSearch">Buscar</label><input type="search" id="catalogSearch" placeholder="Materia o documento…"><a class="text-button" href="#materias">← Explorar semestres</a></div><div class="filters">
           <label>Materia<select id="subjectFilter"><option value="">Todas las materias</option></select></label>
           <label>Tipo de recurso<select id="typeFilter"><option value="">Todos los tipos</option></select></label>
           <label>Ordenar<select id="sort"><option value="name">Nombre (A–Z)</option><option value="reverse">Nombre (Z–A)</option><option value="size">Mayor tamaño</option></select></label>
@@ -191,10 +199,10 @@
         <noscript><p class="error">Activa JavaScript para utilizar el buscador y el catálogo.</p></noscript>
       </section>
     </div>
-    <section id="pensum" class="schedules pensum panel" aria-labelledby="pensum-title">
+    <section data-route="pensum" id="pensum" class="schedules pensum panel" aria-labelledby="pensum-title">
       <div class="section-heading">
         <div><p class="overline">INGENIERÍA ELECTRÓNICA · UMSA</p><h2 id="pensum-title">Plan de estudios</h2></div>
-        <div class="tools-section-actions"><a class="tool-shortcut" href="./herramientas/pensum/">Explorar pensum interactivo ↗</a><a class="text-button" href="./pensum/plan-de-estudios.pdf" download="Plan-de-estudios-ETN.pdf">Descargar pensum ↧</a></div>
+        <div class="tools-section-actions"><a class="tool-shortcut" href="#pensum-interactivo">Explorar pensum interactivo ↓</a><a class="text-button" href="./pensum/plan-de-estudios.pdf" download="Plan-de-estudios-ETN.pdf">Descargar pensum ↧</a></div>
       </div>
       <p class="schedule-intro">Consulta las asignaturas, horas y prerrequisitos del documento original, incluidos los semestres comunes y las tres menciones.</p>
       <div class="schedule-controls pensum-controls">
@@ -217,8 +225,12 @@
       <div class="schedule-viewer pensum-viewer" id="pensumViewer" aria-busy="false"><div class="schedule-loading" id="pensumLoading" role="status">Cargando pensum…</div><canvas id="pensumCanvas" width="595" height="842" role="img" aria-label="Página seleccionada del plan de estudios"></canvas></div>
       <div class="schedule-actions"><span>Documento original · 9 páginas</span><a id="pensumFull" href="./pensum/plan-de-estudios.pdf#page=1" target="_blank" rel="noopener noreferrer" class="secondary">Ver PDF completo ↗</a></div>
     </section>
-    <section class="contributors" aria-labelledby="contributors-title"><div class="section-heading"><div><p class="overline">HECHO POR ESTUDIANTES</p><h2 id="contributors-title">Contribuidores</h2></div></div><div class="contributors-grid"><article><span>01 · CONTRIBUIDOR</span><h3>Ramiro Nina Yujra</h3><p>Biblioteca estudiantil</p></article><article><span>02 · CONTRIBUIDOR</span><h3>Benjamin Gabriel Mamani Villca</h3><p>Biblioteca estudiantil</p></article><article><span>03 · CONTRIBUIDORA</span><h3>Alejandra Heidi Escobar Mamani</h3><p>Biblioteca estudiantil</p></article></div></section>
-    <section id="colabora" class="collab">
+    <section class="embedded-tool" id="pensum-interactivo" data-route="pensum" aria-label="Pensum interactivo">
+      <iframe id="pensumTool" data-src="/herramientas/pensum/?embed=1" title="Pensum interactivo" loading="lazy"></iframe>
+      <noscript><a href="/herramientas/pensum/">Abrir pensum interactivo</a></noscript>
+    </section>
+    <section data-route="colabora" class="contributors" aria-labelledby="contributors-title"><div class="section-heading"><div><p class="overline">HECHO POR ESTUDIANTES</p><h2 id="contributors-title">Contribuidores</h2></div></div><div class="contributors-grid"><article><span>01 · CONTRIBUIDOR</span><h3>Ramiro Nina Yujra</h3><p>Biblioteca estudiantil</p></article><article><span>02 · CONTRIBUIDOR</span><h3>Benjamin Gabriel Mamani Villca</h3><p>Biblioteca estudiantil</p></article><article><span>03 · CONTRIBUIDORA</span><h3>Alejandra Heidi Escobar Mamani</h3><p>Biblioteca estudiantil</p></article></div></section>
+    <section data-route="colabora" id="colabora" class="collab">
       <div><h2>Construyamos la biblioteca entre todos.</h2><p>Comparte material propio o autorizado con los responsables del repositorio.</p></div>
       <a href="https://github.com/Jamkly/biblioteca-virtual-etn-umsa/issues/new" target="_blank" rel="noopener noreferrer" class="secondary">Proponer material <span aria-hidden="true">↗</span></a>
     </section>

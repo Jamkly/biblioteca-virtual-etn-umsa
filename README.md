@@ -22,3 +22,9 @@ Para probar localmente: `npm install` y `npm run build`.
 - `site/herramientas/datos/horarios.json`: bloques transcritos del PDF oficial I/2026, con referencia de página. Los minutos se cuentan desde las 00:00 y el día 0 es lunes. `kind` distingue teoría, práctica estimada y auxiliar. Para actualizar el período, reemplazar este JSON (IDs únicos, código del catálogo, paralelo, día, inicio, fin, docente, aula, modalidad y páginas) junto con el PDF y sus referencias a continuación. No se extraen automáticamente los horarios de un PDF nuevo en el build; revisar la modalidad y posibles alternativas de laboratorio al actualizar.
 - `build.mjs` genera `herramientas/datos/materias.json` desde el mismo catálogo, sin cargar los documentos de la biblioteca.
 - Pruebas de reglas y lógica: `node test-tools.mjs`. El avance y horarios se guardan en el navegador del estudiante, sin cuentas ni D1.
+
+### Navegación y boceto automático
+
+La biblioteca usa vistas por hash: `#inicio`, `#materias`, `#catalogo`, `#horarios`, `#pensum` y `#colabora`. Los enlaces `#mi-horario` y `#pensum-interactivo` bajan directamente a las herramientas integradas debajo del PDF correspondiente. Se cargan cuando se visita esa vista; los enlaces a las herramientas independientes siguen funcionando.
+
+Mi horario calcula el boceto desde las materias aprobadas, las confirmaciones especiales y la mención del pensum. Incluye materias no aprobadas cuyos requisitos están cumplidos; los correquisitos deben poder cursarse simultáneamente. Si el PDF no contiene un horario o no se encuentra una combinación compatible, mantiene la materia como pendiente de asignar. Los cambios manuales se conservan como horario personalizado y no son sustituidos por el avance: al aplicar el boceto se guarda una copia recuperable del horario de trabajo. Las propuestas guardadas por nombre permanecen intactas.

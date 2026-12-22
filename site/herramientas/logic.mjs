@@ -9,14 +9,25 @@ export function requirements(code,t,data){
  const pre=data.requires[code]||[];
  return {pre:code==='ETN-1039'&&t==='sistemas'?[]:pre,co:code==='ETN-1039'&&t==='sistemas'?pre:[],special:data.special[code]};
 }
-export function status(code,t,subjects,data,progress,confirmed){
+function baseStatus(code,t,subjects,data,progress,confirmed){
  const r=requirements(code,t,data), passed=subjects.filter(s=>progress[s.code]==='passed');
  const approved=passed.length, specialized=passed.filter(s=>s.mentions&&semester(s,t)>=7&&semester(s,t)<=9&&!['ETN-840','REC-92'].includes(s.code)).length;
  let specialOk=true;
  if(r.special)specialOk=r.special.manual?!!confirmed[code]:r.special.count?approved>=r.special.count:specialized>=r.special.mentionCount;
  const available=r.pre.every(c=>progress[c]==='passed')&&specialOk;
- const conditional=r.co.some(c=>progress[c]!=='passed'&&progress[c]!=='current');
- return {state:progress[code]==='passed'?'passed':progress[code]==='current'?'current':!available?'locked':conditional?'conditional':'available',specialOk,approved,specialized,available,conditional};
+ return {available,specialOk,approved,specialized};
+}
+export function status(code,t,subjects,data,progress,confirmed){
+ const r=requirements(code,t,data),base=baseStatus(code,t,subjects,data,progress,confirmed);
+ // A correquisite must be completed or also eligible now, not merely present in the plan.
+ const coreqOk=r.co.every(c=>progress[c]==='passed'||(subjects.some(s=>s.code===c)&&baseStatus(c,t,subjects,data,progress,confirmed).available));
+ const available=base.available&&coreqOk,conditional=r.co.some(c=>progress[c]!=='passed'&&progress[c]!=='current');
+ return {...base,available,conditional,state:progress[code]==='passed'?'passed':progress[code]==='current'?'current':!available?'locked':conditional?'conditional':'available'};
+}
+export function eligibleCourses(subjects,t,rules,progress={},confirmed={}){
+ const p=plan(subjects,t);
+ return p.filter(s=>progress[s.code]!=='passed'&&status(s.code,t,p,rules,progress,confirmed).available);
+
 }
 export function conflicts(sessions){
  const pairs=[];for(let i=0;i<sessions.length;i++)for(let j=i+1;j<sessions.length;j++)if(overlaps(sessions[i],sessions[j]))pairs.push([sessions[i],sessions[j]]);
@@ -49,4 +60,19 @@ export function solve(codes,all,fixed=[],includeAux=false,limit=30000){
  function rec(i,selected){if(++steps>limit){limitHit=true;return null;}if(i===items.length)return selected;
  for(const option of items[i].options){if(option.some(s=>selected.some(a=>overlaps(s,a))))continue;const result=rec(i+1,[...selected,...option]);if(result)return result;if(limitHit)break;}return null;}
  const result=rec(0,[...fixed]);return result?{sessions:result}:{reason:limitHit?'limit':'no-solution'};
+}
+
+// Drafts keep every eligible subject on the roster even when the PDF cannot place it.
+export function draftSchedule(codes,rows){
+ const missing=codes.filter(code=>!rows.some(r=>r.code===code));
+ const schedulable=codes.filter(code=>!missing.includes(code));
+ const all=solve(schedulable,rows,[],false,12000);
+ if(all.sessions)return {sessions:all.sessions,missing,unplaced:[]};
+ // Prefer earlier semesters (input order); do not silently introduce conflicts.
+ let sessions=[],unplaced=[];
+ for(const code of schedulable){
+  const pick=choices(rows.filter(r=>r.code===code)).find(option=>!option.some(a=>sessions.some(b=>overlaps(a,b))));
+  if(pick)sessions.push(...pick);else unplaced.push(code);
+ }
+ return {sessions,missing,unplaced};
 }

@@ -1,5 +1,5 @@
 import {$,common,data,read,save,esc,material,notice,fail} from '../common.js';
-import {semester,name,plan,requirements,status} from '../logic.mjs';
+import {semester,name,plan,requirements,status,eligibleCourses} from '../logic.mjs';
 common();
 let subjects=[],req,selected,progress=read('etn-pensum-progress-v1',{}),confirmed=read('etn-pensum-confirmed-v1',{});
 const labels={passed:'Aprobada',current:'En curso',available:'Disponible',conditional:'Disponible con correquisito',locked:'Requisitos pendientes'};
@@ -13,6 +13,8 @@ function render(){
  if(!map.has(selected))selected=list[0]?.code;
  const count=list.filter(s=>progress[s.code]==='passed').length, current=list.filter(s=>progress[s.code]==='current').length, available=list.filter(s=>['available','conditional'].includes(state(s.code).state)).length, pct=Math.round(count/list.length*100)||0;
  $('summary').innerHTML='<div class="stat"><strong>'+pct+'%</strong><span>'+count+' / '+list.length+' materias aprobadas</span><div class="progress" role="progressbar" aria-label="Avance" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div></div><div class="stat"><strong>'+count+'</strong><span>Aprobadas</span></div><div class="stat"><strong>'+current+'</strong><span>En curso</span></div><div class="stat"><strong>'+available+'</strong><span>Disponibles*</span></div>';
+ const eligible=eligibleCourses(subjects,track(),req,progress,confirmed);
+ $('planNext').hidden=false;$('nextText').textContent=eligible.length?eligible.length+' materias que puedes cursar según tu avance. Se preparará un boceto en Mi horario.':'No hay materias pendientes habilitadas según tu avance.';
  const r=requirements(selected,track(),req), deps=list.filter(s=>{const r=requirements(s.code,track(),req);return [...r.pre,...r.co].includes(selected)});
  const related=new Set([...r.pre,...r.co,...deps.map(s=>s.code)]);
  const query=$('search').value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
@@ -22,11 +24,13 @@ function render(){
  (r.co.length?'<div class="special">Correquisito: '+r.co.map(esc).join(', ')+'. Se cursa en paralelo si aún no está aprobado.</div>':'')+
  (special?'<div class="special"><strong>Condición especial</strong><p>'+esc(special.label)+'</p>'+(special.manual?'<label class="check"><input type="checkbox" id="confirmReq" '+(confirmed[selected]?'checked':'')+'> Confirmo que cumplo este requisito.</label><small>El pensum no identifica aquí la clasificación exacta de las áreas; verifícala antes de confirmar.</small>': '<small>'+ (special.count?st.approved+' / '+special.count+' aprobadas en este plan':st.specialized+' / '+special.mentionCount+' de especialidad (estimación de semestres 7–9; excluye las condiciones especiales)')+'</small>')+'</div>':'')+
  (req.notes[selected]?'<p class="info muted">'+esc(req.notes[selected])+'</p>':'')+
- '<div class="info"><p class="muted">Las conexiones indican requisitos directos, no garantizan inscripción automática. *Disponible incluye correquisitos por cursar.</p><div class="actions"><a class="primary-link" href="'+material(s.code,track(),s)+'">Ver '+(s.hasProgram?'programa y materiales':'materiales')+' ↗</a><a href="../horarios/?materia='+encodeURIComponent(s.code)+'&mencion='+track()+'">Planificar horario ↗</a></div></div>';
+ '<div class="info"><p class="muted">Las conexiones indican requisitos directos, no garantizan inscripción automática. *Disponible incluye correquisitos por cursar.</p><div class="actions"><a class="primary-link" href="'+material(s.code,track(),s)+'">Ver '+(s.hasProgram?'programa y materiales':'materiales')+' ↗</a><a target="_top" href="/?planificar='+encodeURIComponent(s.code)+'&mencion='+track()+'#mi-horario">Planificar horario ↗</a></div></div>';
 }
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-code]');if(b)select(b.dataset.code,true)});
 $('detail').addEventListener('click',e=>{const node=e.target.closest('[data-code]'),btn=e.target.closest('[data-status]');if(node)select(node.dataset.code);if(btn){if(btn.dataset.status==='pending')delete progress[selected];else progress[selected]=btn.dataset.status;if(!save('etn-pensum-progress-v1',progress))notice('No se pudo guardar en este navegador.','danger');render()}});
 $('detail').addEventListener('change',e=>{if(e.target.id==='confirmReq'){confirmed[selected]=e.target.checked;save('etn-pensum-confirmed-v1',confirmed);render()}});
-$('track').onchange=()=>render();$('search').oninput=()=>render();
+$('track').onchange=()=>{save('etn-pensum-track-v1',track());render()};$('search').oninput=()=>render();
 $('reset').onclick=()=>{if(confirm('¿Borrar el avance registrado y las confirmaciones de todas las menciones?')){progress={};confirmed={};save('etn-pensum-progress-v1',progress);save('etn-pensum-confirmed-v1',confirmed);render();notice('Avance restablecido.')}};
-try{const [c,r]=await Promise.all([data('materias'),data('requisitos')]);subjects=c.subjects;req=r;const url=new URL(location.href);if([...$('track').options].some(o=>o.value===url.searchParams.get('mencion')))$('track').value=url.searchParams.get('mencion');selected=url.searchParams.get('materia');notice('');render()}catch(e){fail(e)}
+try{const [c,r]=await Promise.all([data('materias'),data('requisitos')]);subjects=c.subjects;req=r;const url=new URL(location.href);const previousTrack=read('etn-pensum-track-v1',track());if([...$('track').options].some(o=>o.value===previousTrack))$('track').value=previousTrack;if([...$('track').options].some(o=>o.value===url.searchParams.get('mencion')))$('track').value=url.searchParams.get('mencion');selected=url.searchParams.get('materia');save('etn-pensum-track-v1',track());notice('');render()}catch(e){fail(e)}
+
+window.addEventListener('storage',e=>{if(!req)return;if(e.key==='etn-pensum-progress-v1'||e.key==='etn-pensum-confirmed-v1'){progress=read('etn-pensum-progress-v1',{});confirmed=read('etn-pensum-confirmed-v1',{});render();}if(e.key==='etn-pensum-track-v1'){const t=read('etn-pensum-track-v1',track());if([...$('track').options].some(o=>o.value===t)){$('track').value=t;render()}}});

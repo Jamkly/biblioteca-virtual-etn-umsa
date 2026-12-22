@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {plan,requirements,status,overlaps,conflicts,metrics,layout,solve} from './site/herramientas/logic.mjs';
+import {plan,requirements,status,overlaps,conflicts,metrics,layout,solve,eligibleCourses,draftSchedule} from './site/herramientas/logic.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
 const {subjects}=read('./catalog.config.json');
 const rules=read('./site/herramientas/datos/requisitos.json');
@@ -22,3 +22,21 @@ assert(overlaps(a,b));assert(!overlaps(b,c));assert.equal(conflicts([a,b,c,d]).l
 const result=solve(['ETN-506','ETN-601'],sessions);assert(result.sessions);assert.equal(conflicts(result.sessions).length,0);assert(result.sessions.some(s=>s.code==='ETN-601'&&s.kind==='practica'));
 assert.equal(solve(['FIS-100'],sessions).reason,'no-options');assert.equal(solve([],sessions,[a,b]).reason,'fixed');
 console.log('Pruebas de las tres menciones, requisitos, conflictos, distribución y búsqueda: OK.');
+
+// The draft includes only pending courses whose actual prerequisites are satisfied.
+for(const track of ['control','telecomunicaciones','sistemas']){
+ const first=eligibleCourses(subjects,track,rules,{},{}).map(s=>s.code);
+ assert(first.includes('MAT-101'));assert(!first.includes('MAT-102'));
+ const progress={'MAT-101':'passed','FIS-100':'current'};
+ const next=eligibleCourses(subjects,track,rules,progress,{}).map(s=>s.code);
+ assert(!next.includes('MAT-101'));assert(next.includes('MAT-102'));assert(!next.includes('FIS-102'));
+ assert(!next.includes('ETN-340'));
+ const candidate=draftSchedule(next,sessions);assert.equal(conflicts(candidate.sessions).length,0);
+ assert(next.every(code=>candidate.sessions.some(s=>s.code===code)||candidate.missing.includes(code)||candidate.unplaced.includes(code)));
+}
+assert(!eligibleCourses(subjects,'sistemas',rules,{},{}).some(s=>s.code==='ETN-1039'));
+const co=eligibleCourses(subjects,'sistemas',rules,{'ETN-801':'passed'},{}).map(s=>s.code);
+assert(co.includes('ETN-921')&&co.includes('ETN-1039'));
+const partial=draftSchedule(['ETN-506','ETN-601','FIS-100'],sessions);
+assert(partial.missing.includes('FIS-100'));assert.equal(conflicts(partial.sessions).length,0);assert(partial.sessions.some(s=>s.code==='ETN-601'));
+console.log('Boceto: aprobadas, materias habilitadas, correquisitos y horarios parciales: OK.');

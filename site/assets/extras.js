@@ -141,7 +141,7 @@
     loading.hidden=false;
     $('schedulePageLabel').textContent=`Página ${pageNumber} de 18 · I / 2026`;
     try{
-      const doc=await pdfDocument();if(job!==scheduleJob)return;
+      const doc=await pdfDocument();if(job!==scheduleJob||$("horarios").hidden)return;
       const page=await doc.getPage(pageNumber);if(job!==scheduleJob)return;
       const dpr=Math.min(devicePixelRatio||1,2),width=Math.max(320,canvas.parentElement.clientWidth-26);
       const base=page.getViewport({scale:1}),scale=Math.min(2.7,(width/base.width))*dpr;
@@ -163,7 +163,7 @@
     $('scheduleCurrent').textContent=`${semester}.º semestre${semester>=7?' · '+name:''}`;
     $('scheduleFull').href=source+'#page='+page;
     $('scheduleDownload').href=source;
-    renderSchedule(page);
+    if(!$("horarios").hidden)renderSchedule(page);
   }
   function schedules(){
     $('scheduleTerm').addEventListener('change',syncSchedule);
@@ -171,7 +171,7 @@
     $('schedulePrev').addEventListener('click',()=>{$('scheduleTerm').value=String(Math.max(1,Number($('scheduleTerm').value)-1));syncSchedule()});
     $('scheduleNext').addEventListener('click',()=>{$('scheduleTerm').value=String(Math.min(10,Number($('scheduleTerm').value)+1));syncSchedule()});
     const obs=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){obs.disconnect();syncSchedule()}
+      if(entries.some(e=>e.isIntersecting))syncSchedule()
     },{rootMargin:'250px'});
     obs.observe($('horarios'));
   }
@@ -189,6 +189,7 @@
     return pensumDocPromise;
   }
   async function renderPensum({resetScroll=true}={}){
+    if($("pensum").hidden)return;
     pensumStarted=true;
     const select=$('pensumPage'),n=Number(select.value),canvas=$('pensumCanvas');
     const viewer=$('pensumViewer'),loading=$('pensumLoading'),job=++pensumJob;
@@ -200,7 +201,7 @@
     viewer.setAttribute('aria-busy','true');loading.textContent='Cargando pensum…';loading.hidden=false;
     try{
       const doc=await pensumDocument();if(job!==pensumJob)return;
-      const page=await doc.getPage(n);if(job!==pensumJob)return;
+      const page=await doc.getPage(n);if(job!==pensumJob||$("pensum").hidden)return;
       const base=page.getViewport({scale:1});
       const width=Math.min(780,Math.max(1,viewer.clientWidth-28));
       const viewport=page.getViewport({scale:width/base.width*Math.min(devicePixelRatio||1,2)});
@@ -227,7 +228,7 @@
     if('IntersectionObserver' in window){
       const observer=new IntersectionObserver(entries=>{
         if(entries.some(e=>e.isIntersecting)){
-          observer.disconnect();if(!pensumStarted)renderPensum();
+          renderPensum({resetScroll:!pensumStarted});
         }
       },{rootMargin:'200px'});
       observer.observe($('pensum'));
