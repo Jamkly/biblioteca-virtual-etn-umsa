@@ -60,3 +60,15 @@ html.embedded .foot{margin-bottom:0}
 .course .floating-tag{font-size:10px;line-height:1.2;padding:2px 4px;border:1px dashed color-mix(in srgb,var(--muted) 65%,var(--edge));border-radius:4px;color:var(--muted);font-weight:550}
 .node.rel-opens,.node.rel-needs,.node.rel-coreq{border-color:var(--relation);background:color-mix(in srgb,var(--relation) 10%,var(--sub))}
 .node.rel-opens{box-shadow:0 0 0 1px color-mix(in srgb,var(--relation) 40%,transparent)}
+
+/* Búsqueda tolerante y pendientes de asignación visibles en cualquier tema. */
+.search-result{margin:0 0 10px;color:var(--accent);font-size:12px;font-weight:700}
+.course.search-match{outline:2px solid var(--accent);outline-offset:1px}
+.subject-card.unassigned{border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--sub))}
+.subject-card summary .card-count{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:4px}
+.card-pending,.card-clash{padding:2px 6px;border:1px solid currentColor;border-radius:5px;line-height:1.4;font-size:10px;font-weight:800;letter-spacing:.3px}
+.card-pending{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--panel))}
+.card-clash{color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--panel))}
+.schedule-stats .pending-stat{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--panel))}
+.schedule-stats .pending-stat b{color:var(--warn)}
+.draft-codes span.unscheduled{background:color-mix(in srgb,var(--warn) 10%,var(--panel))}

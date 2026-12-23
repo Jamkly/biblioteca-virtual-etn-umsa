@@ -690,7 +690,7 @@ if(!catalog||!Array.isArray(catalog.documents)||!Array.isArray(catalog.subjects)
   subjectByCode=new Map(subjects.map(s=>[s.code,s]));
   for(const doc of catalog.documents)counts.set(doc.subject,(counts.get(doc.subject)||0)+1);
   const semesters=[...new Set(subjects.flatMap(s=>semestersFor(s,'')).filter(Number.isInteger))].sort((a,b)=>a-b);semesterValues=semesters;
-  countUp($('subjectCount'),subjects.length);countUp($('documentCount'),catalog.documents.length);countUp($('semesterCount'),semesters.length);countUp($('programSubjectCount'),subjects.filter(hasProgram).length);
+  countUp($('subjectCount'),subjects.length);countUp($('documentCount'),catalog.documents.length);countUp($('semesterCount'),semesters.length);
   syncMentionControls();renderSemesterGrid();
   if(mention)availableOnly.checked=false;
   renderSubjectOptions();

@@ -1,5 +1,5 @@
 import {$,common,data,read,save,esc,options,notice,fail} from '../common.js';
-import {days,tracks,semester,name,plan,minutes,conflicts,metrics,layout,solve,eligibleCourses,draftSchedule} from '../logic.mjs';
+import {days,tracks,semester,name,plan,minutes,conflicts,metrics,layout,solve,eligibleCourses,draftSchedule,matchesCourse} from '../logic.mjs';
 common();
 let subjects=[],rows=[],byCode=new Map(),byId=new Map(),term='',rules=null,draft=null,state=read('etn-schedule-v1',{codes:[],ids:[],manual:[],mode:'auto'}),profiles=read('etn-schedule-profiles-v1',[]);
 const track=()=>$('track').value, colors=['#42cabb','#789df5','#ecb76b','#d59cf7','#f4879b','#88d47b','#68c8f5','#e2d66d','#b4a1f5','#ffad85'];
@@ -17,12 +17,12 @@ function refreshDraft(){
 function renderDraft(){
  if(!draft)return;
  $('draftPanel').hidden=false;
- const auto=state.mode==='auto', placed=new Set(draft.sessions.map(r=>r.code)), pending=draft.codes.filter(c=>!placed.has(c));
+ const auto=state.mode==='auto', placed=new Set(draft.sessions.map(r=>r.code)), pending=draft.codes.filter(c=>!placed.has(c)), cross=conflicts(draft.sessions).length;
  $('draftMode').textContent=auto?'Mostrando boceto automático':'Mostrando horario personalizado';
- $('draftMessage').textContent=tracks[draft.track]+' · '+draft.codes.length+' materias habilitadas y no aprobadas · '+placed.size+' con bloques colocados. '+(auto?'Se actualiza al cambiar el avance del pensum.':'Tu horario personalizado se conserva; el boceto se actualiza por separado.');
+ $('draftMessage').textContent=tracks[draft.track]+' · '+draft.codes.length+' materias habilitadas y no aprobadas · '+placed.size+' con bloques colocados'+(pending.length?' · '+pending.length+' por asignar':'')+' · '+cross+' '+(cross===1?'cruce':'cruces')+'. '+(auto?'Se actualiza al cambiar el avance del pensum.':'Tu horario personalizado se conserva; el boceto se actualiza por separado.');
  $('draftCount').textContent='Ver '+draft.codes.length+' materias habilitadas'+(pending.length?' ('+pending.length+' sin bloques)':'');
- $('draftCodes').innerHTML=draft.codes.map(c=>'<span class="'+(!placed.has(c)?'unscheduled':'')+'" title="'+esc(name(byCode.get(c),draft.track))+'">'+esc(c)+' · '+esc(name(byCode.get(c),draft.track))+(draft.progress[c]==='current'?' (en curso)':'')+(!placed.has(c)?' · por asignar':'')+'</span>').join('')||'<span>No hay materias pendientes habilitadas.</span>';
- $('draftWarning').textContent=[draft.missing.length?'Sin horario oficial: '+draft.missing.join(', ')+'. Añade sus bloques manualmente.':'',draft.unplaced.length?'Sin combinación compatible en el boceto: '+draft.unplaced.join(', ')+'. Elige sus bloques y verifica cruces.':'','El boceto no sustituye la inscripción ni confirma cupos, cargas máximas o paralelos de laboratorio.'].filter(Boolean).join(' ');
+ $('draftCodes').innerHTML=draft.codes.map(c=>'<span class="'+(!placed.has(c)?'unscheduled':'')+'" title="'+esc(name(byCode.get(c),draft.track))+'">'+esc(c)+' · '+esc(name(byCode.get(c),draft.track))+(draft.progress[c]==='current'?' (en curso)':'')+(!placed.has(c)?' · <b>POR ASIGNAR</b>':'')+'</span>').join('')||'<span>No hay materias pendientes habilitadas.</span>';
+ $('draftWarning').textContent=[draft.missing.length?'Sin horario oficial: '+draft.missing.join(', ')+'. Añade sus bloques manualmente.':'',draft.unplaced.length?'Sin bloques de clase utilizables: '+draft.unplaced.join(', ')+'. Elige sus bloques o añádelos manualmente.':'',cross?'Se conservaron las materias con cruces para que puedas cambiar paralelos o decidir cuáles cursar.':'','El boceto no sustituye la inscripción ni confirma cupos, cargas máximas o paralelos de laboratorio.'].filter(Boolean).join(' ');
  $('applyDraft').textContent=auto?'Regenerar boceto':'Usar boceto del pensum';
  $('restoreCustom').hidden=!auto||!read('etn-schedule-custom-v1',null);
 }
@@ -43,7 +43,6 @@ $('restoreCustom').onclick=()=>{const saved=read('etn-schedule-custom-v1',null);
 window.addEventListener('storage',event=>{if(['etn-pensum-progress-v1','etn-pensum-confirmed-v1','etn-pensum-track-v1'].includes(event.key))updateDraftFromPensum()});
 window.addEventListener('pageshow',()=>{if(rules)updateDraftFromPensum()});
 const kind={teoria:'Teoría',practica:'Práctica / lab.*',auxiliar:'Auxiliar'};
-const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
 function sane(){state.codes=[...new Set((state.codes||[]).filter(c=>byCode.has(c)))];state.ids=[...new Set((state.ids||[]).filter(id=>byId.has(id)&&state.codes.includes(byId.get(id).code)))];state.manual=(state.manual||[]).filter(r=>byCode.has(r.code)&&r.day>=0&&r.day<6&&r.start>=0&&r.end<=1440&&r.start<r.end&&state.codes.includes(r.code))}
 function persist(){state.track=track();if(!save('etn-schedule-v1',state))notice('No se pudo guardar en este navegador.','danger')}
 const selected=()=>[...state.ids.map(id=>byId.get(id)).filter(Boolean),...state.manual];
@@ -51,27 +50,32 @@ const color=c=>colors[state.codes.indexOf(c)%colors.length]||colors[0];
 const fullName=c=>name(byCode.get(c),track());
 const duration=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min';
 function pick(){
- const query=normalize($('courseSearch').value.trim()), sem=$('sem').value, old=$('courseSelect').value;
- const entries=plan(subjects,track()).filter(s=>(!sem||semester(s,track())===Number(sem))&&!state.codes.includes(s.code)&&normalize(s.code+' '+name(s,track())).includes(query));
+ const query=$('courseSearch').value.trim(), sem=$('sem').value, old=$('courseSelect').value;
+ const entries=plan(subjects,track()).filter(s=>(!sem||semester(s,track())===Number(sem))&&!state.codes.includes(s.code)&&matchesCourse(s.code,name(s,track()),query));
  $('courseSelect').innerHTML=entries.map(s=>'<option value="'+s.code+'">'+esc(s.code+' · '+name(s,track()))+(rows.some(r=>r.code===s.code)?'':' (manual)')+'</option>').join('')||'<option value="">Sin resultados</option>';
  if(entries.some(s=>s.code===old))$('courseSelect').value=old;
  $('add').disabled=!$('courseSelect').value;
  const oldManual=$('manualCode').value;$('manualCode').innerHTML=plan(subjects,track()).concat(subjects.filter(s=>state.codes.includes(s.code)&&!semester(s,track()))).map(s=>'<option value="'+s.code+'">'+esc(s.code+' · '+name(s,track()))+'</option>').join('');if([...$('manualCode').options].some(o=>o.value===oldManual))$('manualCode').value=oldManual;
 }
 function renderCards(){
+ const clashCodes=new Set(conflicts(selected()).flat().map(r=>r.code));
  $('courseList').innerHTML=state.codes.map(c=>{
  let all=rows.filter(r=>r.code===c), groups=[...new Set(all.map(r=>r.group))].sort(), picked=all.filter(r=>state.ids.includes(r.id)), selectedTheory=[...new Set(picked.filter(r=>r.kind==='teoria').map(r=>r.group))], selectedGroup=selectedTheory.length===1?selectedTheory[0]:'';
+ const count=picked.length+state.manual.filter(r=>r.code===c).length,pending=count===0;
+ const cardState=pending?' unassigned':clashCodes.has(c)?' has-clash':'';
+ const badge=pending?'<span class="card-pending"><span aria-hidden="true">⚠</span> POR ASIGNAR</span>':clashCodes.has(c)?'<span class="card-clash">Con cruce</span>':'';
  const check=r=>'<label class="block-check"><input type="checkbox" data-id="'+r.id+'" '+(state.ids.includes(r.id)?'checked':'')+'><span><b>'+esc(days[r.day].slice(0,3)+' '+minutes(r.start)+'–'+minutes(r.end))+'</b> · '+esc(r.group)+' · '+esc(kind[r.kind])+'<small>'+esc([r.teacher,r.room].filter(Boolean).join(' · '))+'</small></span></label>';
- return '<details class="subject-card" data-card="'+c+'"><summary><strong style="color:'+color(c)+'">'+esc(c)+'</strong> · '+esc(fullName(c))+'<small class="card-count">'+(picked.length+state.manual.filter(r=>r.code===c).length)+' bloques'+(!picked.length&&!state.manual.some(r=>r.code===c)?' · Por asignar':'')+'</small></summary><div class="subject-top"><small>'+picked.length+' bloques seleccionados'+(!semester(byCode.get(c),track())?' · Fuera de la mención actual':'')+'</small><button class="icon-button" data-remove="'+c+'" aria-label="Quitar '+c+'" title="Quitar materia">×</button></div>'+(!groups.length?'<p class="muted">No aparece en el horario oficial. Añade sus bloques manualmente.</p><button data-manual="'+c+'">Añadir bloque manual</button>':'<label class="label" for="group-'+c+'">Paralelo de teoría (selección rápida)</label><select id="group-'+c+'" data-group="'+c+'"><option value="">Personalizar bloques</option>'+groups.map(g=>'<option'+(g===selectedGroup?' selected':'')+' value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</select><details '+(picked.length?'':'open')+'><summary class="label">Ver / ajustar todos los bloques ('+all.length+')</summary>'+all.map(check).join('')+'</details><button data-manual="'+c+'" style="margin-top:7px;font-size:12px">Bloque manual</button>')+'</details>';
+ return '<details class="subject-card'+cardState+'" data-card="'+c+'"><summary><strong style="color:'+color(c)+'">'+esc(c)+'</strong> · '+esc(fullName(c))+'<small class="card-count">'+count+' '+(count===1?'bloque':'bloques')+badge+'</small></summary><div class="subject-top"><small>'+picked.length+' bloques seleccionados'+(!semester(byCode.get(c),track())?' · Fuera de la mención actual':'')+'</small><button class="icon-button" data-remove="'+c+'" aria-label="Quitar '+c+'" title="Quitar materia">×</button></div>'+(!groups.length?'<p class="muted">No aparece en el horario oficial. Añade sus bloques manualmente.</p><button data-manual="'+c+'">Añadir bloque manual</button>':'<label class="label" for="group-'+c+'">Paralelo de teoría (selección rápida)</label><select id="group-'+c+'" data-group="'+c+'"><option value="">Personalizar bloques</option>'+groups.map(g=>'<option'+(g===selectedGroup?' selected':'')+' value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</select><details '+(picked.length?'':'open')+'><summary class="label">Ver / ajustar todos los bloques ('+all.length+')</summary>'+all.map(check).join('')+'</details><button data-manual="'+c+'" style="margin-top:7px;font-size:12px">Bloque manual</button>')+'</details>';
  }).join('')||'<p class="empty">Selecciona una o más materias para comenzar.</p>';
 }
 let range={start:420,end:1260},rendered=[],clashIds=new Set();
 function renderWeek(){
  const ss=selected(),pairs=conflicts(ss),m=metrics(ss);
+ const placed=new Set(ss.map(r=>r.code)),pending=state.codes.filter(c=>!placed.has(c)).length;
  clashIds=new Set(pairs.flat().map(r=>r.id));range={start:ss.length?Math.floor(Math.min(...ss.map(r=>r.start))/60)*60:420,end:ss.length?Math.ceil(Math.max(...ss.map(r=>r.end))/60)*60:1260};
  if(range.end-range.start<240)range.end=Math.min(1440,range.start+240);
  const hrs=(range.end-range.start)/60, hour=54;
- $('stats').innerHTML='<span><b>'+state.codes.length+'</b> materias</span><span><b>'+duration(m.time)+'</b> de clases</span><span><b>'+duration(m.gaps)+'</b> libres entre clases</span><span><b style="color:'+(pairs.length?'var(--bad)':'var(--passed)')+'">'+pairs.length+'</b> cruces</span>';
+ $('stats').innerHTML='<span><b>'+state.codes.length+'</b> materias</span><span><b>'+duration(m.time)+'</b> de clases</span><span><b>'+duration(m.gaps)+'</b> libres entre clases</span><span><b style="color:'+(pairs.length?'var(--bad)':'var(--passed)')+'">'+pairs.length+'</b> cruces</span>'+(pending?'<span class="pending-stat"><b>'+pending+'</b> por asignar</span>':'');
  $('clashes').innerHTML=pairs.length?'<strong>Conflictos detectados</strong><ul>'+pairs.slice(0,20).map(([a,b])=>'<li>'+esc(days[a.day]+': '+a.code+' '+a.group+' ↔ '+b.code+' '+b.group+' ('+minutes(Math.max(a.start,b.start))+'–'+minutes(Math.min(a.end,b.end))+')')+'</li>').join('')+'</ul>'+(pairs.length>20?'<small>Y '+(pairs.length-20)+' más.</small>':''):'';
  rendered=layout(ss);
  let html='<div class="day-head">Hora</div>'+days.map(d=>'<div class="day-head">'+d+'</div>').join('')+'<div class="axis" style="height:'+hrs*hour+'px">'+Array.from({length:hrs},(_,i)=>'<span style="top:'+i*hour+'px;--offset:'+i+'">'+minutes(range.start+i*60)+'</span>').join('')+'</div>';

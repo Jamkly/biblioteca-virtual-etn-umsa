@@ -1,5 +1,5 @@
 import {$,common,data,read,save,esc,material,notice,fail} from '../common.js';
-import {semester,name,plan,requirements,status,eligibleCourses,courseRelations} from '../logic.mjs';
+import {semester,name,plan,requirements,status,eligibleCourses,courseRelations,matchesCourse} from '../logic.mjs';
 common();
 let subjects=[],req,selected,progress=read('etn-pensum-progress-v1',{}),confirmed=read('etn-pensum-confirmed-v1',{});
 const labels={passed:'Aprobada',current:'En curso',available:'Disponible',conditional:'Disponible con correquisito',locked:'Requisitos pendientes'};
@@ -28,15 +28,16 @@ function render(){
  if(parallelCount)summary.push(parallelCount+' '+(parallelCount===1?'correquisito':'correquisitos'));
  $('relationSummary').innerHTML='<strong>'+esc(selected)+'</strong><span>'+summary.join(' · ')+'</span>';
 
- const query=$('search').value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+ const query=$('search').value.trim(), matchesList=new Set(list.filter(s=>matchesCourse(s.code,name(s,track()),query)).map(s=>s.code));
+ const searchResult=$('searchResult');searchResult.hidden=!query;searchResult.textContent=matchesList.size?matchesList.size+' '+(matchesList.size===1?'coincidencia · '+[...matchesList][0]:'coincidencias'):'No se encontraron materias en esta mención.';
  $('grid').innerHTML=Array.from({length:10},(_,i)=>{
   const rows=list.filter(s=>semester(s,track())===i+1);
   return '<div class="term"><h3>'+String(i+1).padStart(2,'0')+' · Semestre</h3>'+rows.map(s=>{
    const st=state(s.code).state,relation=relations.get(s.code),floating=!!requirements(s.code,track(),req).special;
-   const matches=(s.code+' '+name(s,track())).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(query);
+   const matches=matchesList.has(s.code);
    const focus=selected===s.code,relationLabel=relation?relationLabels[relation]:'';
    const aria=[s.code+' '+name(s,track())+' — '+labels[st],relation?relationText[relation]:'',floating?'Materia flotante: requisito especial':''].filter(Boolean).join(' · ');
-   return '<button class="course '+st+(focus?' selected':'')+(relation?' rel-'+relation:'')+(floating?' floating':'')+(!matches&&!focus&&!relation?' dim':'')+'" data-code="'+esc(s.code)+'" aria-label="'+esc(aria)+'" aria-pressed="'+focus+'"><strong>'+esc(s.code)+'</strong><span>'+esc(name(s,track()))+'</span>'+(relation||floating?'<span class="course-tags">'+(relation?'<span class="relation-tag">'+relationLabel+'</span>':'')+(floating?'<span class="floating-tag" title="'+esc(requirements(s.code,track(),req).special.label)+'">◇ Flotante</span>':'')+'</span>':'')+'</button>';
+   return '<button class="course '+st+(focus?' selected':'')+(relation?' rel-'+relation:'')+(floating?' floating':'')+(query&&matches?' search-match':'')+(!matches&&!focus&&!relation?' dim':'')+'" data-code="'+esc(s.code)+'" aria-label="'+esc(aria)+'" aria-pressed="'+focus+'"><strong>'+esc(s.code)+'</strong><span>'+esc(name(s,track()))+'</span>'+(relation||floating?'<span class="course-tags">'+(relation?'<span class="relation-tag">'+relationLabel+'</span>':'')+(floating?'<span class="floating-tag" title="'+esc(requirements(s.code,track(),req).special.label)+'">◇ Flotante</span>':'')+'</span>':'')+'</button>';
   }).join('')+'</div>';
  }).join('');
  if(focusCode)$('grid').querySelector('[data-code="'+CSS.escape(focusCode)+'"]')?.focus({preventScroll:true});

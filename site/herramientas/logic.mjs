@@ -2,6 +2,15 @@ export const tracks={control:'Control',telecomunicaciones:'Telecomunicaciones',s
 export const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 export const semester=(s,t)=>s.mentions?s.mentions[t]||null:s.semester;
 export const name=(s,t)=>s.names?.[t]||s.name;
+// Accept ETN-404, etn404, ETN 404, accented/unaccented names, and combined search words.
+const searchText=value=>String(value??'').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
+export function matchesCourse(code,title,query){
+ const terms=searchText(query);
+ if(!terms)return true;
+ const normalizedCode=searchText(code),compact=normalizedCode.replace(/ /g,'');
+ const haystack=normalizedCode+' '+compact+' '+searchText(title);
+ return compact.includes(terms.replace(/ /g,''))||terms.split(' ').every(term=>haystack.includes(term));
+}
 export const plan=(subjects,t)=>subjects.filter(s=>semester(s,t)).sort((a,b)=>semester(a,t)-semester(b,t));
 export const minutes=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 export const overlaps=(a,b)=>a.day===b.day&&a.start<b.end&&b.start<a.end;
@@ -52,7 +61,7 @@ export function layout(sessions){
  const result=[];for(let d=0;d<6;d++){let batch=[],end=0;const finish=()=>{const cols=[];for(const s of batch){let i=cols.findIndex(n=>n<=s.start);if(i<0)i=cols.length;cols[i]=s.end;result.push({...s,col:i,cluster:batch});}for(const s of result.filter(s=>s.cluster===batch)){s.columns=cols.length;delete s.cluster;}batch=[];end=0;};
  for(const r of sessions.filter(s=>s.day===d).sort((a,b)=>a.start-b.start||b.end-a.end)){if(batch.length&&r.start>=end)finish();batch.push(r);end=Math.max(end,r.end);}if(batch.length)finish();}return result;
 }
-export function choices(rows,includeAux=false){
+export function choices(rows,includeAux=false,allowInternalConflicts=false){
  const theory=rows.filter(r=>r.kind==='teoria'),practice=rows.filter(r=>r.kind==='practica'),aux=rows.filter(r=>r.kind==='auxiliar');
  const groups=[...new Set(theory.map(r=>r.group))];if(!groups.length)groups.push(...new Set(rows.map(r=>r.group)));
  const result=[];
@@ -60,7 +69,7 @@ export function choices(rows,includeAux=false){
  const base=theory.filter(r=>r.group===group);
  const labs=practice.length?[...practice.filter(r=>r.group===group),...practice.filter(r=>r.group!==group)].map(r=>[r]):[[]];
  const auxs=includeAux&&aux.length?[...aux.filter(r=>r.group===group),...aux.filter(r=>r.group!==group)].map(r=>[r]):[[]];
- for(const lab of labs)for(const a of auxs){const set=[...base,...lab,...a];if(set.length&&!conflicts(set).length)result.push(set);}
+ for(const lab of labs)for(const a of auxs){const set=[...base,...lab,...a];if(set.length&&(allowInternalConflicts||!conflicts(set).length))result.push(set);}
  }
  return result;
 }
@@ -74,17 +83,36 @@ export function solve(codes,all,fixed=[],includeAux=false,limit=30000){
  const result=rec(0,[...fixed]);return result?{sessions:result}:{reason:limitHit?'limit':'no-solution'};
 }
 
-// Drafts keep every eligible subject on the roster even when the PDF cannot place it.
+// Preserve every eligible subject, even when no fully compatible combination exists.
 export function draftSchedule(codes,rows){
  const missing=codes.filter(code=>!rows.some(r=>r.code===code));
  const schedulable=codes.filter(code=>!missing.includes(code));
  const all=solve(schedulable,rows,[],false,12000);
  if(all.sessions)return {sessions:all.sessions,missing,unplaced:[]};
- // Prefer earlier semesters (input order); do not silently introduce conflicts.
- let sessions=[],unplaced=[];
+ const options=new Map(),unplaced=[];
  for(const code of schedulable){
-  const pick=choices(rows.filter(r=>r.code===code)).find(option=>!option.some(a=>sessions.some(b=>overlaps(a,b))));
-  if(pick)sessions.push(...pick);else unplaced.push(code);
+  const course=rows.filter(r=>r.code===code),clean=choices(course);
+  // A source can itself have overlapping rows. Retain real blocks; let the calendar warn.
+  const opts=clean.length?clean:choices(course,false,true);
+  if(opts.length)options.set(code,opts);else unplaced.push(code);
  }
- return {sessions,missing,unplaced};
+ const score=(option,other)=>conflicts(option).length+option.reduce((n,a)=>n+other.filter(b=>overlaps(a,b)).length,0);
+ const selected=new Map();
+ function best(opts,other,initial=opts[0]){
+  let pick=initial,lowest=score(pick,other);
+  for(const opt of opts){const cost=score(opt,other);if(cost<lowest){pick=opt;lowest=cost;if(!cost)break}}
+  return pick;
+ }
+ // Greedy full roster, then two bounded improvement passes: fewer clashes, never fewer courses.
+ for(const [code,opts] of options)selected.set(code,best(opts,[...selected.values()].flat()));
+ for(let pass=0;pass<2;pass++){
+  let changed=false;
+  for(const [code,opts] of options){
+   const prior=selected.get(code),other=[...selected].filter(([c])=>c!==code).flatMap(([,sessions])=>sessions);
+   const pick=best(opts,other,prior);
+   if(pick!==prior){selected.set(code,pick);changed=true}
+  }
+  if(!changed)break;
+ }
+ return {sessions:[...selected.values()].flat(),missing,unplaced};
 }
